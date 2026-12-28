@@ -3,3 +3,27 @@ claude = "2.1.358"
 uv = "0.14.0"
 jq = "1.8.2"
 "pipx:check-jsonschema" = "0.40.0"
+
+[tasks.validate]
+description = "Validate the marketplace and every plugin's manifests"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+
+claude plugin validate --strict .
+
+for plugin in plugins/*/; do
+  claude plugin validate --strict "$plugin"
+done
+
+for manifest in plugins/*/plugin.json; do
+  check-jsonschema --schemafile "$(jq -er '."$schema"' "$manifest")" "$manifest"
+done
+
+shared='{name, version, description, author, homepage, repository, keywords}'
+for plugin in plugins/*/; do
+  diff -u \
+    <(jq -S "$shared" "${plugin}.claude-plugin/plugin.json") \
+    <(jq -S "$shared" "${plugin}plugin.json")
+done
+'''
