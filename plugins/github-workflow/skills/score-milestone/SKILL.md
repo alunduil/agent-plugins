@@ -1,6 +1,6 @@
 ---
 name: score-milestone
-description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0, each against its own check, and record the scores after confirmation. Runs at any time — weekly to track progress, and after the due date to record whether the objective landed and its grade. Use when asked to score, grade, or review a milestone, check progress on its key results, or record a month-end result.
+description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0, each against its own check, and record the scores after confirmation. Runs at any time — weekly to track progress, and after the due date to record whether the objective landed and its score. Use when asked to score, grade, or review a milestone, check progress on its key results, or record a month-end result.
 ---
 
 # Score milestone
@@ -17,9 +17,11 @@ As measured by:
 - [x] <key result> — <kind>, 1.0
 ```
 
-Each key result is an output or an observable state, graded 0.0–1.0
+Treat a milestone with no `Type:` line as committed.
+
+Each key result is an output or an observable state, scored 0.0–1.0
 like a progress bar. Issues are the tactical work that helps a key
-result move. Grade every key result from its own check, whatever
+result move. Score every key result from its own check, whatever
 state its issues are in.
 
 ## Find the milestones
@@ -55,8 +57,6 @@ check still fails leaves that key result where the check puts it.
 
 When a check can't be run (no access, ambiguous wording, an event
 still pending), say so and propose no score for that key result.
-After the due date, an event that didn't happen in its window scores
-as measured, usually 0.0.
 
 ## Propose scores
 
@@ -70,20 +70,18 @@ as measured, usually 0.0.
 - Replace an existing score; leave each key result's text and kind
   unchanged.
 
-Show the user, per key result: the proposed score, the previous
-score, and the evidence.
-
 ## After the due date
 
-The due date is the milestone's `due_on`. Once it has passed, also
-grade the objective:
+The due date is the milestone's `due_on`. Once it has passed:
 
-- Its score is the mean of all its key results to one decimal,
+- A key result whose event didn't happen in its window scores as
+  measured, usually 0.0.
+- The objective's score is the mean of all its key results to one decimal,
   appended as the description's last line: `Scored 0.8.` Write it
   only once every key result has a score; ask the user to settle any
   key result whose check couldn't be run.
 - A committed objective below 1.0 adds a one-line reason: `Scored
-  0.8: <reason>.` Treat a milestone with no `Type:` line as committed.
+  0.8: <reason>.`
 - Replace an existing `Scored` line.
 
 The objective landed when it scores 1.0. The score is velocity data
@@ -99,7 +97,9 @@ Write nothing until the user confirms the drafts.
    supporting milestone's. A supporting milestone copies key results
    word for word, so match them on the text before ` — <kind>`. Copy
    each matched key result's tick and score, and the `Scored` line.
-2. Show each draft with its title and URL. Wait for a yes.
+2. Show each draft with its title and URL, and per key result the
+   proposed score, the previous score, and the evidence. Wait for a
+   yes.
 3. Before each update, fetch the live description and `diff -u` it
    against the one the draft started from. If they differ, show the
    diff and ask: merge the edits in, overwrite, or stop.
