@@ -13,5 +13,6 @@ In Claude Code:
 
 ## Plugins
 
-- `alunduil-workflow`: its `score-milestone` skill scores a GitHub
-  milestone's key results against their checks.
+- `alunduil-workflow`: alunduil's own workflow conventions.
+  `score-milestone` scores a GitHub milestone's key results against
+  their checks.

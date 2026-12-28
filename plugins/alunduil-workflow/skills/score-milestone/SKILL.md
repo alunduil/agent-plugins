@@ -30,8 +30,8 @@ the repositories owned by `alunduil`, `dungeon-studio`, and
 `qua-world`.
 
 - List an owner's repositories: `gh api --paginate
-  "users/<owner>/repos?per_page=100&type=owner"`, keeping those not
-  archived and with issues enabled.
+  "users/<owner>/repos?per_page=100&type=owner"`. Skip archived
+  repositories and those with issues disabled.
 - List a repository's milestones: `gh api --paginate
   "repos/<owner>/<repo>/milestones?state=all&per_page=100"`.
 
