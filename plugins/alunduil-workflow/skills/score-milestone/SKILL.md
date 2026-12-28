@@ -93,8 +93,9 @@ Write nothing until the user confirms the drafts.
 
 1. Draft the canonical milestone's new description, then each
    supporting milestone's. A supporting milestone copies key results
-   word for word, so match them on the text before ` — <kind>`. Copy
-   each matched key result's tick and score, and the `Scored` line.
+   word for word, so match them on their text without the trailing
+   `— <kind>`. Copy each matched key result's tick and score, and the
+   `Scored` line.
 2. Show each draft with its title and URL, and per key result the
    proposed score, the previous score, and the evidence. Wait for a
    yes.
