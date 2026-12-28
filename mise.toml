@@ -1,0 +1,5 @@
+[tools]
+prek = "0.6.2"
+# The release binary. The npm package fetches its binary in an install
+# script, which npm 12 skips.
+claude = "2.1.358"

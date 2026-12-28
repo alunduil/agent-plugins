@@ -1,0 +1,139 @@
+---
+name: score-milestone
+description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Runs weekly to track progress, and after the due date to score the objective. Use when asked to score, grade, or review a milestone, check progress on its key results, or record a month-end result.
+---
+
+# Score milestone
+
+A milestone titled `YYYY-MM: <objective>` holds one objective. Its
+description lists the key results that measure it:
+
+```markdown
+Type: committed | aspirational
+
+As measured by:
+
+- [ ] <key result> — <kind>
+- [x] <key result> — <kind>, 1.0
+```
+
+Treat a milestone with no `Type:` line as committed.
+
+Each key result is an output or an observable state, scored 0.0–1.0.
+Issues are the work that moves a key result. Score every key result
+from its own check, whatever state its issues are in.
+
+## Find the milestones
+
+The user gives a milestone URL or title. Search for a title across
+the repositories owned by `alunduil`, `dungeon-studio`, and
+`qua-world`.
+
+- List an owner's repositories: `gh api --paginate
+  "users/<owner>/repos?per_page=100&type=owner"`. Skip archived
+  repositories and those with issues disabled.
+- List a repository's milestones: `gh api --paginate
+  "repos/<owner>/<repo>/milestones?state=all&per_page=100"`.
+
+A description starting `Supports: <URL>` marks a supporting milestone,
+and the URL names its canonical milestone. Score the canonical
+milestone. Its supporting milestones share its title and name it in
+their `Supports:` line.
+
+## Gather evidence
+
+For each key result, run or read the check it names:
+
+- **Command:** run it. Cite the command and the relevant output.
+- **Observable state:** query it live: a repository setting, a
+  workflow run, a deployed page, a released version. Cite the query
+  and the response.
+- **Count:** enumerate every item counted, across repositories when
+  the key result spans them. Cite the list and the fraction.
+
+Issues and pull requests in the milestone show where to look, but
+never count as evidence. When an issue has closed and its key
+result's check still fails, the check decides the score.
+
+When a check can't be run (no access, ambiguous wording, an event
+still pending), say so and propose no score for that key result.
+
+## Propose scores
+
+- Score each key result from its evidence. Use the partial-credit
+  rule the key result states; otherwise score the fraction of its
+  target reached: 9 of 12 repositories scores 0.75.
+- Tick a key result that scores 1.0, and untick any other. Rescore
+  ticked key results too, because a passing check can start failing.
+- Replace an existing score. Leave each key result's text and kind
+  unchanged.
+
+## After the due date
+
+The due date is the milestone's `due_on`. Once it has passed:
+
+- A key result whose event didn't happen in its window scores as
+  measured, usually 0.0.
+- The objective's score is the mean of all its key results to one
+  decimal, appended to the description: `Scored 0.8.`
+  Write it only once every key result has a score. Ask the user to
+  settle any key result whose check couldn't be run.
+- A committed objective below 1.0 adds its postmortem's one-line
+  reason: `Scored 0.8: <reason>.`
+- Replace an existing `Scored` line.
+
+Later months are planned from these scores, so record each as
+measured, without rounding up. Show the user how to read the
+objective's score for its type:
+
+- **Committed:** 1.0 is expected, and anything lower is a miss.
+- **Aspirational:** aspirational objectives are expected to average
+  about 0.7, with high variance. 0.7–1.0 is green, 0.4–0.6 yellow,
+  and 0.0–0.3 red. Compare the score with the month's other
+  aspirational objectives, never judge it alone.
+
+## Reflect on the result
+
+After scoring the objective, with the user:
+
+1. For a committed objective below 1.0, hold a postmortem: what kept
+   it from 1.0, and what would make 1.0 reliable next time. It
+   improves planning and assigns no blame. Its answer is the
+   `Scored` line's reason.
+2. Ask the four reflection questions from Doerr's OKR course:
+   - Did we accomplish the objective?
+   - If not, what obstacles did we face?
+   - If we could rewrite a key result we achieved in full, what
+     would we change?
+   - What have we learned that might change our approach next month?
+3. Offer a self-assessment: the user's judgement of the score, such
+   as a 0.6 against unexpected obstacles. Record it on its own line
+   after the `Scored` line, `Self-assessment: <note>.`, so the
+   measured score stays as measured.
+4. Keep every aspirational key result below 1.0 on the list until it
+   reaches 1.0. Settle with the user whether its milestone stays open
+   or a later milestone restates it. Ask the user about a committed
+   objective's key results below 1.0.
+
+## Write the scores
+
+Write nothing until the user confirms the drafts.
+
+1. Draft the canonical milestone's new description, then each
+   supporting milestone's. A supporting milestone copies key results
+   word for word, so match them on their text without the trailing
+   `— <kind>`. Copy each matched key result's tick and score, and the
+   `Scored` and `Self-assessment` lines.
+2. Show each draft with its title and URL, and per key result the
+   proposed score, the previous score, and the evidence. Wait for a
+   yes.
+3. Before each update, fetch the live description and `diff -u` it
+   against the one the draft started from. If they differ, show the
+   diff and ask: merge the edits in, overwrite, or stop.
+4. Update the canonical milestone, then each supporting one. An
+   update replaces the whole description:
+
+   ```bash
+   gh api -X PATCH "repos/<owner>/<repo>/milestones/<number>" \
+     -f description="$(cat description.md)"
+   ```

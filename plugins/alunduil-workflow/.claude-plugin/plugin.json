@@ -1,0 +1,12 @@
+{
+  "name": "alunduil-workflow",
+  "version": "0.1.0",
+  "description": "alunduil's own workflow conventions, such as running GitHub milestones as monthly OKRs.",
+  "author": {
+    "name": "Alex Brandt",
+    "url": "https://github.com/alunduil"
+  },
+  "homepage": "https://github.com/alunduil/agent-plugins",
+  "repository": "https://github.com/alunduil/agent-plugins",
+  "keywords": ["github", "milestones", "okr"]
+}
