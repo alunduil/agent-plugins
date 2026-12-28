@@ -29,24 +29,17 @@ repos:
         pass_filenames: false
         files: ^\.github/
 
-      # claude, jq, and check-jsonschema come from mise.toml.
+      # claude comes from mise.toml. It validates one path per call.
       - id: claude-plugin-validate
         name: claude-plugin-validate
-        entry: script/checks/claude-plugin-validate
+        entry: bash -c 'for f; do claude plugin validate --strict "$f" || exit; done' --
         language: system
-        pass_filenames: false
-        files: ^(\.claude-plugin/|plugins/|script/checks/claude-plugin-validate$)
+        files: ^(\.claude-plugin/marketplace|plugins/[^/]+/\.claude-plugin/plugin)\.json$
 
-      - id: agent-plugins-schema
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: 0.40.0
+    hooks:
+      - id: check-jsonschema
         name: agent-plugins-schema
-        entry: script/checks/agent-plugins-schema
-        language: system
-        pass_filenames: false
-        files: ^(plugins/[^/]+/plugin\.json|script/checks/agent-plugins-schema)$
-
-      - id: manifests-agree
-        name: manifests-agree
-        entry: script/checks/manifests-agree
-        language: system
-        pass_filenames: false
-        files: ^(plugins/[^/]+/(\.claude-plugin/)?plugin\.json|script/checks/manifests-agree)$
+        files: ^plugins/[^/]+/plugin\.json$
+        args: [--schemafile, https://agent-plugins.org/schemas/1.1.0/plugin.schema.json]

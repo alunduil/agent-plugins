@@ -1,8 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-
-cd "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
-
-for manifest in plugins/*/plugin.json; do
-  check-jsonschema --schemafile "$(jq -er '."$schema"' "$manifest")" "$manifest"
-done
