@@ -75,11 +75,11 @@ The due date is the milestone's `due_on`. Once it has passed:
 - A key result whose event didn't happen in its window scores as
   measured, usually 0.0.
 - The objective's score is the mean of all its key results to one
-  decimal, appended as the description's last line: `Scored 0.8.`
+  decimal, appended to the description: `Scored 0.8.`
   Write it only once every key result has a score. Ask the user to
   settle any key result whose check couldn't be run.
-- A committed objective below 1.0 adds a one-line reason: `Scored
-  0.8: <reason>.`
+- A committed objective below 1.0 adds its postmortem's one-line
+  reason: `Scored 0.8: <reason>.`
 - Replace an existing `Scored` line.
 
 Later months are planned from these scores, so record each as
@@ -92,10 +92,28 @@ objective's score for its type:
   and 0.0–0.3 red. Compare the score with the month's other
   aspirational objectives, never judge it alone.
 
-Name the key results below 1.0, and propose carrying them into a
-later milestone. Carry an aspirational objective's by default:
-dropping them hides a problem of priority or understanding. Carry a
-committed objective's when the user says it still matters.
+## Reflect on the result
+
+After scoring the objective, with the user:
+
+1. For a committed objective below 1.0, hold a postmortem: what kept
+   it from 1.0, and what would make 1.0 reliable next time. It
+   improves planning and assigns no blame. Its answer is the
+   `Scored` line's reason.
+2. Ask the four reflection questions from Doerr's OKR course:
+   - Did we accomplish the objective?
+   - If not, what obstacles did we face?
+   - If we could rewrite a key result we achieved in full, what
+     would we change?
+   - What have we learned that might change our approach next month?
+3. Offer a self-assessment: the user's judgement of the score, such
+   as a 0.6 against unexpected obstacles. Record it on its own line
+   after the `Scored` line, `Self-assessment: <note>.`, so the
+   measured score stays as measured.
+4. Keep every aspirational key result below 1.0 on the list until it
+   reaches 1.0. Settle with the user whether its milestone stays open
+   or a later milestone restates it. Ask the user about a committed
+   objective's key results below 1.0.
 
 ## Write the scores
 
@@ -105,7 +123,7 @@ Write nothing until the user confirms the drafts.
    supporting milestone's. A supporting milestone copies key results
    word for word, so match them on their text without the trailing
    `— <kind>`. Copy each matched key result's tick and score, and the
-   `Scored` line.
+   `Scored` and `Self-assessment` lines.
 2. Show each draft with its title and URL, and per key result the
    proposed score, the previous score, and the evidence. Wait for a
    yes.
