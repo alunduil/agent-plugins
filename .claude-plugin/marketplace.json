@@ -9,8 +9,8 @@
   },
   "plugins": [
     {
-      "name": "github-workflow",
-      "source": "./plugins/github-workflow",
+      "name": "alunduil-workflow",
+      "source": "./plugins/alunduil-workflow",
       "description": "Score GitHub milestones against their key results."
     }
   ]

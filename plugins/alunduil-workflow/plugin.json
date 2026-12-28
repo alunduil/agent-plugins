@@ -1,5 +1,6 @@
 {
-  "name": "github-workflow",
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "alunduil-workflow",
   "version": "0.1.0",
   "description": "Score GitHub milestones against their key results.",
   "author": {

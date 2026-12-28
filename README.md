@@ -8,10 +8,10 @@ In Claude Code:
 
 ```text
 /plugin marketplace add alunduil/agent-plugins
-/plugin install github-workflow@alunduil
+/plugin install alunduil-workflow@alunduil
 ```
 
 ## Plugins
 
-- `github-workflow`: its `score-milestone` skill scores a GitHub
+- `alunduil-workflow`: its `score-milestone` skill scores a GitHub
   milestone's key results against their checks.
