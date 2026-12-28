@@ -10,8 +10,7 @@
   "plugins": [
     {
       "name": "alunduil-workflow",
-      "source": "./plugins/alunduil-workflow",
-      "description": "alunduil's own workflow conventions, such as running GitHub milestones as monthly OKRs."
+      "source": "./plugins/alunduil-workflow"
     }
   ]
 }
