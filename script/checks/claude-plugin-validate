@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Validate the marketplace, then each plugin: run at the repository root,
+# `claude plugin validate` checks only marketplace.json.
+
+set -euo pipefail
+
+cd "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
+
+claude plugin validate --strict .
+
+for plugin in plugins/*/; do
+  claude plugin validate --strict "$plugin"
+done

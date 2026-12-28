@@ -30,9 +30,23 @@ repos:
         files: ^\.github/
 
       # claude, jq, and check-jsonschema come from mise.toml.
-      - id: validate-manifests
-        name: validate-manifests
-        entry: script/checks/validate-manifests
+      - id: claude-plugin-validate
+        name: claude-plugin-validate
+        entry: script/checks/claude-plugin-validate
         language: system
         pass_filenames: false
-        files: ^(\.claude-plugin/|plugins/|script/checks/validate-manifests$)
+        files: ^(\.claude-plugin/|plugins/|script/checks/claude-plugin-validate$)
+
+      - id: agent-plugins-schema
+        name: agent-plugins-schema
+        entry: script/checks/agent-plugins-schema
+        language: system
+        pass_filenames: false
+        files: ^(plugins/[^/]+/plugin\.json|script/checks/agent-plugins-schema)$
+
+      - id: manifests-agree
+        name: manifests-agree
+        entry: script/checks/manifests-agree
+        language: system
+        pass_filenames: false
+        files: ^(plugins/[^/]+/(\.claude-plugin/)?plugin\.json|script/checks/manifests-agree)$

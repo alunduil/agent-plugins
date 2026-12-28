@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Each plugin repeats its metadata in Claude Code's .claude-plugin/plugin.json
+# and the Agent Plugins plugin.json; fail when the copies differ.
+
+set -euo pipefail
+
+cd "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
+
+shared='{name, version, description, author, homepage, repository, keywords}'
+for plugin in plugins/*/; do
+  diff -u \
+    <(jq -S "$shared" "${plugin}.claude-plugin/plugin.json") \
+    <(jq -S "$shared" "${plugin}plugin.json")
+done
