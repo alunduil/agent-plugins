@@ -1,0 +1,5 @@
+[tools]
+node = "26.15.1"
+uv = "0.14.0"
+"npm:@anthropic-ai/claude-code" = "2.1.358"
+"pipx:check-jsonschema" = "0.40.0"

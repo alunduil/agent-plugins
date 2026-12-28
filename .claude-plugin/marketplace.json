@@ -1,0 +1,17 @@
+{
+  "name": "alunduil",
+  "owner": {
+    "name": "Alex Brandt",
+    "url": "https://github.com/alunduil"
+  },
+  "metadata": {
+    "description": "alunduil's Claude Code skills and hooks."
+  },
+  "plugins": [
+    {
+      "name": "github-workflow",
+      "source": "./plugins/github-workflow",
+      "description": "Plan, score, and work GitHub issues, pull requests, and milestones."
+    }
+  ]
+}
