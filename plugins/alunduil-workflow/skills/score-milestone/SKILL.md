@@ -82,10 +82,20 @@ The due date is the milestone's `due_on`. Once it has passed:
   0.8: <reason>.`
 - Replace an existing `Scored` line.
 
-The objective landed when it scores 1.0. Later months are planned
-from these scores, so record each as measured, without rounding up.
-When an objective scores below 1.0 and still matters, name the key
-results that fell short, so a later milestone can restate them.
+Later months are planned from these scores, so record each as
+measured, without rounding up. Show the user how to read the
+objective's score for its type:
+
+- **Committed:** 1.0 is expected, and anything lower is a miss.
+- **Aspirational:** aspirational objectives are expected to average
+  about 0.7, with high variance. 0.7–1.0 is green, 0.4–0.6 yellow,
+  and 0.0–0.3 red. Compare the score with the month's other
+  aspirational objectives, never judge it alone.
+
+Name the key results below 1.0, and propose carrying them into a
+later milestone. Carry an aspirational objective's by default:
+dropping them hides a problem of priority or understanding. Carry a
+committed objective's when the user says it still matters.
 
 ## Write the scores
 
