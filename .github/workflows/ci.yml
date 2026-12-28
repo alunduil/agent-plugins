@@ -26,4 +26,15 @@ jobs:
             claude plugin validate --strict "$plugin"
           done
       - name: Validate the Agent Plugins manifests
-        run: check-jsonschema --schemafile https://agent-plugins.org/schemas/1.1.0/plugin.schema.json plugins/*/plugin.json
+        run: |
+          for manifest in plugins/*/plugin.json; do
+            check-jsonschema --schemafile "$(jq -er '."$schema"' "$manifest")" "$manifest"
+          done
+      - name: Check both manifests of each plugin agree
+        run: |
+          shared='{name, version, description, author, homepage, repository, keywords}'
+          for plugin in plugins/*/; do
+            diff -u \
+              <(jq -S "$shared" "${plugin}.claude-plugin/plugin.json") \
+              <(jq -S "$shared" "${plugin}plugin.json")
+          done
