@@ -55,6 +55,8 @@ check still fails leaves that key result where the check puts it.
 
 When a check can't be run (no access, ambiguous wording, an event
 still pending), say so and propose no score for that key result.
+After the due date, an event that didn't happen in its window scores
+as measured, usually 0.0.
 
 ## Propose scores
 
@@ -76,22 +78,27 @@ score, and the evidence.
 The due date is the milestone's `due_on`. Once it has passed, also
 grade the objective:
 
-- Its score is the mean of its key results to one decimal, appended
-  as the description's last line: `Scored 0.8.`
+- Its score is the mean of all its key results to one decimal,
+  appended as the description's last line: `Scored 0.8.` Write it
+  only once every key result has a score; ask the user to settle any
+  key result whose check couldn't be run.
 - A committed objective below 1.0 adds a one-line reason: `Scored
   0.8: <reason>.` Treat a milestone with no `Type:` line as committed.
 - Replace an existing `Scored` line.
 
 The objective landed when it scores 1.0. The score is velocity data
-for ranking later months: record it as measured.
+for ranking later months: record it as measured. When an objective
+below 1.0 still matters, tell the user which key results fell short,
+so a later milestone can restate them.
 
 ## Write the scores
 
 Write nothing until the user confirms the drafts.
 
 1. Draft the canonical milestone's new description, then each
-   supporting milestone's: copy the score of every key result it
-   shares with the canonical milestone, and the `Scored` line.
+   supporting milestone's. A supporting milestone copies key results
+   word for word, so match them on the text before ` — <kind>`. Copy
+   each matched key result's tick and score, and the `Scored` line.
 2. Show each draft with its title and URL. Wait for a yes.
 3. Before each update, fetch the live description and `diff -u` it
    against the one the draft started from. If they differ, show the
