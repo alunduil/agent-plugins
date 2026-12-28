@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Validate each Agent Plugins manifest against the schema its $schema names.
-
 set -euo pipefail
 
 cd "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"

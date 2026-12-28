@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Each plugin repeats its metadata in Claude Code's .claude-plugin/plugin.json
-# and the Agent Plugins plugin.json; fail when the copies differ.
+# Claude Code and Agent Plugins each read their own manifest, and JSON can't
+# share fields between files, so each plugin carries its metadata twice.
 
 set -euo pipefail
 

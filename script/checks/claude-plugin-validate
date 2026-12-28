@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Validate the marketplace, then each plugin: run at the repository root,
-# `claude plugin validate` checks only marketplace.json.
+# `claude plugin validate` at the repository root checks only
+# marketplace.json, so each plugin needs its own run.
 
 set -euo pipefail
 
