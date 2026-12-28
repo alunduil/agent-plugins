@@ -11,7 +11,7 @@
     {
       "name": "alunduil-workflow",
       "source": "./plugins/alunduil-workflow",
-      "description": "Score GitHub milestones against their key results."
+      "description": "alunduil's own workflow conventions, such as running GitHub milestones as monthly OKRs."
     }
   ]
 }

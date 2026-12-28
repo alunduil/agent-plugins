@@ -1,7 +1,7 @@
 {
   "name": "alunduil-workflow",
   "version": "0.1.0",
-  "description": "Score GitHub milestones against their key results.",
+  "description": "alunduil's own workflow conventions, such as running GitHub milestones as monthly OKRs.",
   "author": {
     "name": "Alex Brandt",
     "url": "https://github.com/alunduil"
