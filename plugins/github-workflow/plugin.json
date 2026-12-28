@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "github-workflow",
   "version": "0.1.0",
-  "description": "Plan, score, and work GitHub issues, pull requests, and milestones.",
+  "description": "Score GitHub milestones against their key results.",
   "author": {
     "name": "Alex Brandt",
     "url": "https://github.com/alunduil"

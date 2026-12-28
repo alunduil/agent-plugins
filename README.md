@@ -1,5 +1,6 @@
-# claude-plugins
-Install alunduil's Claude Code skills and hooks on any host by adding this plugin marketplace with /plugin marketplace add.
+# agent-plugins
+
+alunduil's Claude Code plugins, installable on any host.
 
 ## Install
 
@@ -12,6 +13,5 @@ In Claude Code:
 
 ## Plugins
 
-- `github-workflow`: GitHub issue, pull request, and milestone
-  workflows. Its `score-milestone` skill scores a milestone's key
-  results against their checks.
+- `github-workflow`: its `score-milestone` skill scores a GitHub
+  milestone's key results against their checks.

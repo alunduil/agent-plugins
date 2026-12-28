@@ -5,13 +5,13 @@
     "url": "https://github.com/alunduil"
   },
   "metadata": {
-    "description": "alunduil's Claude Code skills and hooks."
+    "description": "alunduil's Claude Code plugins."
   },
   "plugins": [
     {
       "name": "github-workflow",
       "source": "./plugins/github-workflow",
-      "description": "Plan, score, and work GitHub issues, pull requests, and milestones."
+      "description": "Score GitHub milestones against their key results."
     }
   ]
 }
