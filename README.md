@@ -29,14 +29,17 @@ want:
 - `alunduil-workflow`: alunduil's own conventions, such as running
   GitHub milestones as monthly objectives and key results (OKRs).
   `plan-milestone` writes, assigns, and closes them; `score-milestone`
-  scores their key results against each one's check. The
+  scores each key result against the check it names. The
   `require-draft-pr` hook keeps Claude's PRs drafts until alunduil marks
   them ready: it blocks a GitHub MCP call that opens a PR as ready or
   marks one ready.
 - `docs`: `write-readme`, `write-contributing`, `write-adr`,
   `write-changelog`, and `write-docs` audit and write each kind of
   project document; `write-technical-prose` sets the register they
-  share.
+  share. `review-prose` has fresh subagents review the comments, docs,
+  commit messages, and names that a branch changes, one round at a
+  time. It commits each round's fixes and stops when a round has
+  nothing left to fix.
 - `vale`: `configure-vale` sets up or audits a repo's Vale config and
   works through its findings, with a starter vocabulary in
   `accept.txt`.
