@@ -35,8 +35,12 @@ issues.
 
   As measured by:
 
-  - [ ] <key result> — deliverable
-  - [ ] <key result> — observation
+  - [ ] <measure> rises from <baseline> to <target>.
+  - [ ] <measure> falls from <baseline> to <target> by <date>.
+
+  Partial credit is the share of the distance covered from the starting number.
+
+  Baselines: <where and when each baseline was measured>
 
   Non-goals: <optional, one line bounding scope>
 
@@ -87,29 +91,27 @@ The objective states the outcome at review.
 
 Key results are measurable outcomes that prove the objective.
 
-- Each states an outcome with its evidence: a command that passes, a
-  count that hits a number, an observable state. A verb like
-  consult, help, analyse, or participate marks an activity; restate
-  it as what the activity produces.
+- Each states a measure, its baseline, and its target, so anyone can
+  read its progress on any day: `<measure> rises from <baseline> to
+  <target>`. `Baselines:` records where and when each baseline was
+  measured. A finished document, a closed issue, or compliance inside
+  a date window isn't a measure of progress; restate it as the count
+  or rate it changes.
+- A verb like consult, help, analyse, or participate marks an
+  activity; restate it as what the activity produces.
 - Name the effect a user sees. A release, merge, or launch counts
   only as evidence of that effect.
 - A grader scores it 0.0–1.0 at review without asking the author.
   Name each metric's population and window: all repositories or
   non-archived ones, all-time or this month.
-  Say how partial credit is counted when it isn't obvious: for
-  example, 9 of 12 repositories scores 0.75.
+  Partial credit is the share of the distance covered from baseline
+  to target unless the milestone states another rule.
 - Together they are sufficient: 1.0 on all of them means the
   objective landed. Add or rework key results until that holds.
 - Two to four per objective.
-- Mark each one's kind. `deliverable`: closing issues finishes it.
-  `observation`: it waits on a window or an event, such as every
-  merge in a month, a certificate renewing, or an upstream release
-  opening a PR.
-- Rank an objective with an observation key result in the month its
-  window or event ends; issue throughput can't pull it earlier.
-- Date a key result that lands before the review (`by 2026-11-14`).
-  Every key result due on the last day means the plan isn't real
-  yet.
+- Date a key result when its target has a date of its own, such as a
+  release or a certificate renewal (`by 2026-11-14`). Otherwise it is
+  due with the milestone.
 
 ## Committed or aspirational
 
@@ -164,9 +166,6 @@ supporting milestone counts toward its canonical one.
   it. Committed and aspirational objectives together need somewhat
   more than the month's capacity; if they fit, the aspirational ones
   are commitments in practice.
-- Size the next ranking from the closed history: each objective's
-  type, score, and key-result kinds. Deliverable scores measure issue
-  throughput; observation scores measure what the month allowed.
 - Add a committed objective only after a ranked month where every
   committed objective scored 1.0.
 - Aspirational objectives that keep scoring 1.0 are aimed too low;
@@ -278,8 +277,8 @@ milestone *number*, not the title.
 
 1. Run the velocity check. If the ranked month already holds the
    velocity limit, surface that before creating another.
-2. Draft title, objective, type, key results with their kinds, and
-   due date. Revise until they pass every test in *Writing the
+2. Draft title, objective, type, key results with their baselines,
+   and due date. Revise until they pass every test in *Writing the
    objective*, *Writing key results*, and *Committed or
    aspirational*, then confirm with the user before creating.
 3. Assign issues that move a key result. Place their open blockers

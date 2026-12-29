@@ -13,13 +13,17 @@ Type: committed | aspirational
 
 As measured by:
 
-- [ ] <key result> — <kind>
-- [x] <key result> — <kind>, 1.0
+- [ ] <measure> rises from <baseline> to <target>. — 0.4
+- [x] <measure> falls from <baseline> to <target>. — 1.0
 ```
 
-Treat a milestone with no `Type:` line as committed.
+Treat a milestone with no `Type:` line as committed. A key result
+written before kinds were dropped ends `— deliverable` or
+`— observation`; keep the kind and append the score after it:
+`— deliverable, 1.0`.
 
-Each key result is an output or an observable state, scored 0.0–1.0.
+Each key result is a measure with a baseline and a target, scored
+0.0–1.0.
 Issues are the work that moves a key result. Score every key result
 from its own check, whatever state its issues are in.
 
@@ -65,12 +69,12 @@ decides then whether other work moves to deliver it.
 ## Propose scores
 
 - Score each key result from its evidence. Use the partial-credit
-  rule the key result states; otherwise score the fraction of its
-  target reached: 9 of 12 repositories scores 0.75.
+  rule the milestone states; otherwise score the share of the
+  distance covered from baseline to target: from 0 to 12
+  repositories, reaching 9 scores 0.75.
 - Tick a key result that scores 1.0, and untick any other. Rescore
   ticked key results too, because a passing check can start failing.
-- Replace an existing score. Leave each key result's text and kind
-  unchanged.
+- Replace an existing score. Leave each key result's text unchanged.
 
 ## After the due date
 
