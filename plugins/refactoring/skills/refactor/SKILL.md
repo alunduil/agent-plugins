@@ -132,8 +132,8 @@ was kept, and why.
 
 For each round, list the findings by class: each integrated move with
 its commit, each reversal with the ledger line or earlier commit it
-matches, and each dismissal with its reason. Then name any smell left
-on purpose, with the reason.
+matches, and each dismissal with its reason. Then list the issues filed
+for smells outside the scope.
 
 In a PR description, mention a move only as a Gotcha in the
 `create-pr` skill's format, where installed, and only where the
