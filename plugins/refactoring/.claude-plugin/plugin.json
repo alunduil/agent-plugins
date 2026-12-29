@@ -1,7 +1,7 @@
 {
   "name": "refactoring",
   "version": "0.1.0",
-  "description": "Refactor a change's code and prose with Fowler's catalogue, repeating until a pass finds nothing to change.",
+  "description": "Refactor a branch's changed code and prose, or named files, with Fowler's catalogue, repeating until a pass finds nothing to change.",
   "author": {
     "name": "Alex Brandt",
     "url": "https://github.com/alunduil"

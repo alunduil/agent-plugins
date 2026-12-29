@@ -131,8 +131,8 @@ Apply each integrated finding as one move:
 
 ### Record
 
-Add one ledger line per choice the round made: what changed, or what
-was kept, and why. Put the round's ledger lines in the body of its last
+Add one ledger line per classified finding: what changed, or what was
+kept, and why. Put the round's ledger lines in the body of its last
 commit, so `git log <merge-base>..HEAD` recovers the ledger after an
 interruption. A round with no commit is the last; its ledger lines go
 in the Report.
@@ -141,8 +141,8 @@ in the Report.
 
 - Stop at the first round with nothing to integrate. A round whose
   findings are all dismissed or reversed has nothing to integrate.
-- If a move's commit undoes an earlier round's move, revert the new
-  commit, stop, and write the Report.
+- If a move's commit undoes an earlier round's move, a reversal
+  Classify missed, revert the new commit, stop, and write the Report.
 - A "report only" request skips locating the sensors and stops after the
   first Find and Classify, reporting the findings by class. It lists
   findings outside the scope in place of filing issues.
@@ -152,7 +152,7 @@ in the Report.
 For each round, list the findings by class: each integrated move with
 its commit, each reversal with the ledger line or earlier commit it
 matches, and each dismissal with its reason. Then list the issues Scope
-filed.
+filed and the last round's ledger lines.
 
 When writing or regenerating the PR's description, mention a move only
 as a Gotcha in the `create-pr` skill's format, where installed, and only
