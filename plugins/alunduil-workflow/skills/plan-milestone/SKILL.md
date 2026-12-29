@@ -199,6 +199,22 @@ Other groupings use other tools:
 - "See also" between two issues → `#N` mention or the `link-issues`
   skill.
 
+## Faults
+
+A fault that blocks ranked work and has been reported in two issues
+is fixed in the capacity committed objectives leave free, ahead of the
+next ranked issue, with no milestone. A fault that needs more than
+that capacity, or returns after a fix, gets an objective stated as the
+service level its users see, ranked like any other.
+
+## Presenting milestones
+
+Show a sweep, a month plan, or a month-end review as an OKR planning
+session. Group milestones by month. For each one, list its objective,
+its type, its key results, then its issues by title. An issue title
+that doesn't read clearly in that list is a finding: propose a new
+title.
+
 ## Planning a month
 
 At the start of each month:
@@ -211,7 +227,16 @@ At the start of each month:
 3. Write each objective's key results, or recheck existing ones,
    until they pass every test in *Writing the objective*, *Writing
    key results*, and *Committed or aspirational*.
-4. Confirm the month's plan with the user before writing it.
+4. Give each draft to a fresh subagent with the playbook's text and
+   this skill's tests, and none of your reasoning. Ask it for every
+   fault, citing the test or playbook passage it fails. Revise and
+   repeat until it finds none.
+5. Show the month's plan to the user per *Presenting milestones*, and
+   confirm it before writing it.
+
+These tests apply to objectives planned into a month. For an
+objective already running, point out where it falls short, and
+propose a rewrite only when it carries into the next month.
 
 ## Month end
 
@@ -223,8 +248,9 @@ At the start of each month:
    Close the objective's milestones only when there are none.
    Otherwise leave them open with their issues in place, and carry
    the objective into next month's plan.
-3. Show the user the title, the open issues, and whether the
-   milestones close. Wait for a yes before closing.
+3. Show the user the review per *Presenting milestones*, with
+   whether each objective's milestones close. Wait for a yes before
+   closing.
 4. Close the supporting milestones, then the canonical one.
 5. Plan the next month.
 
@@ -311,7 +337,7 @@ milestone *number*, not the title.
    until they pass *Writing the objective*, and confirm with the user
    before creating it. Its key results wait for its month's plan.
 2. An objective added to the current month needs its key results
-   now, per *Planning a month* step 3. If the month already holds its
+   now, per *Planning a month* steps 3–5. If the month already holds its
    capacity, surface that before creating it.
 3. Assign issues per *Assigning issues*. Place their open blockers
    per *Blockers*.
