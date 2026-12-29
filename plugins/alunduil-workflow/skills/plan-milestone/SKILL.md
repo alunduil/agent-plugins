@@ -10,6 +10,10 @@ results say whether the objective landed. Write and score them to
 [Google's OKR
 playbook](https://www.whatmatters.com/resources/google-okr-playbook).
 
+Milestones cover the Inbox repositories: every non-archived
+repository with issues enabled owned by `alunduil`, `dungeon-studio`,
+or `qua-world`. Their issues are tracked on the [Inbox project](https://github.com/users/alunduil/projects/3).
+
 The month prefix ranks objectives by priority: an earlier month ranks
 higher. Work goes to the highest-ranked objective with an open,
 unblocked issue. The objective is scored on the ranked month's last
@@ -68,11 +72,16 @@ The objective states the outcome at review.
 
 - Fits in the title, and a rational observer can tell whether it
   landed.
+- Aggressive yet realistic.
 - Names a benefit to someone outside the work: the user at a host, a
   reader, a contributor. Test: could every key result score 1.0 with
   nobody better off? If so, reword it around the benefit.
-- Starts from what that person needs. Maintenance of what the repo
-  already does stays out of milestones.
+- Starts from what that person needs. An objective reachable without
+  changing current work is business as usual; reword it around what
+  its users want.
+- Maintenance that takes a significant share of the month gets an
+  objective too, stated as the service level users see, such as a
+  certificate that never expires.
 
 ## Writing key results
 
@@ -85,6 +94,8 @@ Key results are measurable outcomes that prove the objective.
 - Name the effect a user sees. A release, merge, or launch counts
   only as evidence of that effect.
 - A grader scores it 0.0–1.0 at review without asking the author.
+  Name each metric's population and window: all repositories or
+  non-archived ones, all-time or this month.
   Say how partial credit is counted when it isn't obvious: for
   example, 9 of 12 repositories scores 0.75.
 - Together they are sufficient: 1.0 on all of them means the
@@ -105,25 +116,31 @@ Key results are measurable outcomes that prove the objective.
 Set the type at creation and keep it.
 
 - **Committed:** the ranked month will deliver it; other work moves
-  to make room. Expected score 1.0. A lower score carries a one-line
-  reason.
+  to make room. Expected score 1.0. A lower score needs a postmortem
+  and a one-line reason.
 - **Aspirational:** the end state worth reaching, even without a
   clear path yet. Expected average around 0.7, with high variance.
   Test: does it meet or exceed what its users would ask for?
-  Key results short of 1.0 can carry into a later milestone.
+  Key results short of 1.0 stay on the list until they reach 1.0,
+  carried into later milestones. Dropping one for lack of progress
+  hides a priority or capacity problem.
 
-An objective qualifies as committed when every key result has at
-least one assigned issue driving it, and no assigned issue has an
-open blocker outside the Inbox repositories. Make it aspirational
-otherwise.
+Choose the type by intent: committed when other work will move to
+deliver 1.0, aspirational when the path or the capacity is unknown.
+Marking a commitment aspirational lets it slip; marking an aspiration
+committed displaces work that is committed. A committed objective
+also needs every key result to have at least one assigned issue
+driving it, and no assigned issue with an open blocker outside the
+Inbox repositories. Until it does, file the missing issues or make it
+aspirational.
 
 Treat a milestone with no `Type:` line as committed.
 
 ## Blockers
 
 Keep an issue's open blockers in its objective's milestones or in an
-earlier-ranked one. The board's Blocked column ignores milestones, so
-a blocker outside them hides the ranked work.
+earlier-ranked one. The Inbox project's Blocked column ignores
+milestones, so a blocker outside them hides the ranked work.
 
 - **Filing a blocked-by edge** on an issue in a milestone: assign a
   blocker with no milestone to the objective's milestone in the
@@ -138,18 +155,20 @@ a blocker outside them hides the ranked work.
 
 ## Velocity
 
-The limit counts distinct objectives across every repository on the
-Inbox project board, since they share one person's capacity. A
+The limit counts distinct objectives across every Inbox repository,
+since they share one person's capacity. A
 supporting milestone counts toward its canonical one.
 
 - Start at one committed objective per ranked month in total.
 - Committed objectives use most of the month's capacity, not all of
-  it. Aspirational objectives take the rest.
+  it. Committed and aspirational objectives together need somewhat
+  more than the month's capacity; if they fit, the aspirational ones
+  are commitments in practice.
 - Size the next ranking from the closed history: each objective's
   type, score, and key-result kinds. Deliverable scores measure issue
   throughput; observation scores measure what the month allowed.
-- Add an objective only after a ranked month where every committed
-  objective scored 1.0 and aspirational ones averaged 0.7 or more.
+- Add a committed objective only after a ranked month where every
+  committed objective scored 1.0.
 - Aspirational objectives that keep scoring 1.0 are aimed too low;
   aim the next one further out.
 - A repository with no ranked objective has no milestone.
@@ -163,7 +182,7 @@ otherwise.
 Other groupings use other tools:
 
 - Categorical tag (area, type, priority) → label.
-- Ongoing planning across many issues → the Inbox project board.
+- Ongoing planning across many issues → the [Inbox project](https://github.com/users/alunduil/projects/3).
 - "See also" between two issues → `#N` mention or the `link-issues`
   skill.
 
@@ -266,6 +285,9 @@ milestone *number*, not the title.
 3. Assign issues that move a key result. Place their open blockers
    per *Blockers*.
 4. During the month, score progress weekly with the
-   `score-milestone` skill. Run the drift check after editing a
-   canonical milestone.
+   `score-milestone` skill. When a committed objective can no longer
+   credibly reach 1.0 by its due date, tell the user that week with
+   the options: move other work, or accept the miss and its
+   postmortem. Run the drift check after editing a canonical
+   milestone.
 5. At month end, follow *Closing at month end*.
