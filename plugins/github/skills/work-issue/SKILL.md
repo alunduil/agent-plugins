@@ -132,7 +132,7 @@ After the draft PR opens, bring its diff to a fixed point before
 reporting the work done:
 
 1. Run the `refactor` skill, where installed.
-2. Then run the `review-prose` skill, where installed, when the diff
+2. Run the `review-prose` skill, where installed, when the diff
    touches prose. It runs second because refactoring changes the prose
    it reads.
 3. Push the skills' commits to the PR branch, then regenerate the PR
