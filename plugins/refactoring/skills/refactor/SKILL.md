@@ -123,8 +123,8 @@ was kept, and why.
 
 ## Stop
 
-- Stop at the first round with nothing to integrate. Fresh reviewers
-  keep finding something, so an empty report is not the target.
+- Stop at the first round with nothing to integrate. A round whose
+  findings are all dismissed or reversed has nothing to integrate.
 - If a move's commit undoes an earlier round's move, revert that commit,
   stop, and write the Report.
 - A "report only" request skips locating the sensors and stops after
