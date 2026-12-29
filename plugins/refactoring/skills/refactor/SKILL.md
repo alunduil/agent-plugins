@@ -136,6 +136,6 @@ on purpose, with the reason.
 
 In a PR description, mention a move only as a Gotcha in the
 `create-pr` skill's format, where installed, and only where the
-catalogue name tells the reviewer something the prose doesn't. A move
-made against an earlier commit of the same PR stays in that move's
-commit body.
+catalogue name tells the PR's reviewers something the prose doesn't. A
+move made against an earlier commit of the same PR stays in that
+move's commit body.
