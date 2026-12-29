@@ -29,8 +29,8 @@ git diff <merge-base> --
 ```
 
 For files the user names, `<merge-base>` is `HEAD` before the first
-round. Put its hash in the first round's ledger lines, so a resumed run
-can find it.
+round. Put its hash in the first round's ledger lines; a resumed run
+reads `git log` back from `HEAD` to that line.
 
 - Refactor only lines the change touches. Files the user names are in
   scope in full. File a smell outside the scope, or a finding whose fix
@@ -55,7 +55,7 @@ anchor on earlier rounds. Brief it with:
 - The reader of each file: who maintains the code, or who reads the
   document and what they already know. Include any format the repo
   requires for that document.
-- The code or prose smell list below that fits each file.
+- The code or prose smell list that fits each file.
 - The settled-decisions ledger (see Record), as "keep these as they
   are".
 - "Report findings only. Do not edit files."
