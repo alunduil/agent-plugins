@@ -149,4 +149,4 @@ reporting the work done:
 6. State intent, pick the working branch, and proceed. Commit
    incrementally for multi-step work. Open a draft PR with `Closes #<N>`;
    on a takeover, push to the existing PR's branch instead.
-7. Finish the PR with the refactor and prose-review loops.
+7. Finish the PR with the `refactor` and `review-prose` skills.
