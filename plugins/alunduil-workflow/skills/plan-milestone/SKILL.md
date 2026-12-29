@@ -47,7 +47,7 @@ key results are written or rechecked when its month is planned.
   - [ ] <measure> rises from <baseline> to <target>.
   - [ ] <measure> falls from <baseline> to <target> by <date>.
 
-  Partial credit is the share of the distance covered from the starting number.
+  Partial credit is the share of the distance covered from baseline to target.
 
   Baselines: <where and when each baseline was measured>
 
@@ -62,12 +62,16 @@ An objective with work in several repositories has one canonical
 milestone and a supporting milestone in each other repository.
 
 - **Canonical:** in the repository holding most of the work. It
-  carries the full description and is the one scored and counted.
+  carries the full description, grades the objective, and counts
+  toward velocity.
 - **Supporting:** same title and due date. Its description links the
   canonical milestone, and its key results state what its
-  repository contributes, written to *Writing key results*. A
-  contribution that only unblocks a canonical key result, such as a
-  decision another repository builds on, is a key result here:
+  repository contributes. Each states a measure, baseline, and
+  target per *Writing key results*; together they cover the
+  repository's part, not the whole objective. A contribution that
+  only unblocks a canonical key result, such as a decision another
+  repository builds on, is measured by the count it changes, such as
+  rules decided:
 
   ```markdown
   Supports: <canonical milestone URL>
@@ -75,6 +79,10 @@ milestone and a supporting milestone in each other repository.
   As measured by:
 
   - [ ] <this repository's contribution> rises from <baseline> to <target>.
+
+  Partial credit is the share of the distance covered from baseline to target.
+
+  Baselines: <where and when each baseline was measured>
   ```
 
 The canonical key results grade the objective. A supporting
@@ -118,7 +126,8 @@ Key results are measurable outcomes that prove the objective.
   Name each metric's population and window: all repositories or
   non-archived ones, all-time or this month.
   Partial credit is the share of the distance covered from baseline
-  to target unless the milestone states another rule.
+  to target, held to 0.0–1.0, unless the milestone states another
+  rule.
 - Together they are sufficient: 1.0 on all of them means the
   objective landed. Add or rework key results until that holds.
 - Two to four per objective.
@@ -128,7 +137,8 @@ Key results are measurable outcomes that prove the objective.
 
 ## Committed or aspirational
 
-Set the type at creation and keep it.
+Set the type when the objective's month is planned, and keep it
+until month end. A candidate's type is provisional.
 
 - **Committed:** the ranked month will deliver it; other work moves
   to make room. Expected score 1.0. A lower score needs a postmortem
@@ -161,8 +171,9 @@ milestones, so a blocker outside them hides the ranked work.
   blocker with no milestone to the objective's milestone in the
   blocker's repository.
 - **Blocker in a repository without the objective:** create a
-  supporting milestone there with the key result the blocker moves,
-  or record it in the canonical milestone's `Exceptions:`.
+  supporting milestone there, with the key result the blocker moves
+  once the objective's month is planned, or record it in the
+  canonical milestone's `Exceptions:`.
 - **Blocker ranked later under another objective:** move the blocker
   into this objective's milestones, or rank its objective earlier.
 - **Blocker outside the Inbox repositories:** record it in
@@ -175,14 +186,15 @@ since they share one person's capacity. A
 supporting milestone counts toward its canonical one.
 
 - The month's capacity is its throughput: the mean number of
-  objectives closed per month over the last three months, by the
-  month in their titles in `inbox_objectives closed`.
+  objectives closed per month over the last three months, or the
+  months available if fewer, by the month in their titles in
+  `inbox_objectives closed`.
 - Committed objectives use most of the month's capacity, not all of
   it. Committed and aspirational objectives together need somewhat
   more than the month's capacity; if they fit, the aspirational ones
   are commitments in practice.
-- Add a committed objective only after a ranked month where every
-  committed objective scored 1.0.
+- Plan at most one more committed objective than last month, and
+  only after a month where every committed objective scored 1.0.
 - Aspirational objectives that keep scoring 1.0 are aimed too low;
   aim the next one further out.
 - A repository with no ranked objective has no milestone.
@@ -223,16 +235,19 @@ At the start of each month:
 
 1. Run the velocity check, and size the month per *Velocity*.
 2. Take the objectives carried from last month, then the
-   highest-ranked candidates, until the month holds its capacity.
-   Rename each taken candidate's milestones to this month, with this
-   month's last day as the due date.
-3. Write each objective's key results, or recheck existing ones,
-   until they pass every test in *Writing the objective*, *Writing
-   key results*, and *Committed or aspirational*.
+   highest-ranked candidates, until committed objectives use most of
+   the capacity and all of them together somewhat exceed it, per
+   *Velocity*. Rename each taken objective's milestones to this
+   month, with this month's last day as the due date. A carried
+   objective's `Scored` line keeps last month's score.
+3. Set each objective's type, and write its key results or recheck
+   existing ones, until they pass every test in *Writing the
+   objective*, *Writing key results*, and *Committed or
+   aspirational*.
 4. Give each draft to a fresh subagent with the playbook's text and
    this skill's tests, and none of your reasoning. Ask it for every
    fault, citing the test or playbook passage it fails. Revise and
-   repeat until it finds none.
+   repeat, up to three rounds; then show the user any faults left.
 5. Show the month's plan to the user per *Presenting milestones*, and
    confirm it before writing it.
 
@@ -242,10 +257,12 @@ propose a rewrite only when it carries into the next month.
 
 ## Month end
 
-1. Grade this month's objectives with the `score-milestone` skill.
-   Grade a later-ranked objective whose issues all closed this month
-   too, and rename its milestones to this month, with this month's
-   last day as the due date.
+Run on the month's last day or after.
+
+1. Rename each later-ranked objective whose issues all closed this
+   month to this month, with this month's last day as the due date.
+   Then grade every objective titled with this month with the
+   `score-milestone` skill.
 2. List the open issues in the canonical and supporting milestones.
    Close the objective's milestones only when there are none.
    Otherwise leave them open with their issues in place, and carry
@@ -277,9 +294,9 @@ inbox_milestones() {
       def field($re; $default): (capture($re).v) // $default;
       .[] | (.description // "") as $d
       | [.title, .html_url,
-         ($d | field("^Supports: (?<v>\\S+)"; "-")),
-         ($d | field("Type: (?<v>[a-z]+)"; "committed")),
-         ($d | field("Scored (?<v>[0-9]+(\\.[0-9]+)?)"; "-"))]
+         ($d | field("^Supports: (?<v>https://github\\.com/[^/\\s]+/[^/\\s]+/milestone/[0-9]+)"; "-")),
+         ($d | field("Type: (?<v>[A-Za-z]+)"; "committed") | ascii_downcase),
+         ($d | field("(^|\\n)Scored (?<v>[0-9]+(\\.[0-9]+)?)"; "-"))]
       | @tsv'
   done | sort
 }
@@ -305,8 +322,8 @@ milestone_drift() {
     done
 }
 
-inbox_objectives open    # velocity check
-inbox_objectives closed  # past scores
+inbox_objectives open    # this month's objectives and the candidates
+inbox_objectives closed  # velocity check: throughput and past scores
 milestone_drift          # supporting milestones out of line
 
 gh api repos/:owner/:repo/milestones \
@@ -335,12 +352,14 @@ milestone *number*, not the title.
 ## Procedure
 
 1. A new objective is a candidate unless the user asks for it this
-   month. Draft its title, objective, type, and due date, revise
-   until they pass *Writing the objective*, and confirm with the user
+   month. Ask the user which objectives it ranks between; its month
+   follows from that, and its due date is that month's last day.
+   Draft its title, objective, and provisional type, revise until
+   they pass *Writing the objective*, and confirm with the user
    before creating it. Its key results wait for its month's plan.
 2. An objective added to the current month needs its key results
-   now, per *Planning a month* steps 3–5. If the month already holds its
-   capacity, surface that before creating it.
+   now, per *Planning a month* steps 3–5. If the month's plan already
+   meets *Velocity*, surface that before creating it.
 3. Assign issues per *Assigning issues*. Place their open blockers
    per *Blockers*.
 4. Each week, check in with the `score-milestone` skill. When a

@@ -34,7 +34,9 @@ each rule's source or the reason it departs.
 
 The user gives a milestone URL or title. Search for a title across
 the repositories owned by `alunduil`, `dungeon-studio`, and
-`qua-world`.
+`qua-world`. For a weekly check-in or a month-end grade with no
+milestone named, take every open objective titled with the current
+month from plan-milestone's `inbox_objectives open`.
 
 - List an owner's repositories: `gh api --paginate
   "users/<owner>/repos?per_page=100&type=owner"`. Skip archived
@@ -64,18 +66,19 @@ Issues and pull requests in the milestone show where to look, but
 never count as evidence. When an issue has closed and its key
 result's check still fails, the check decides the score.
 
-When a check can't be run (no access, ambiguous wording, an event
-still pending), say so and propose no score for that key result.
+When a check can't be run (no access, ambiguous wording), say so and
+propose no score for that key result.
 
 ## Check in weekly
 
-Before the due date, run a check-in instead of a grade. It writes
-nothing to the milestone. For each objective, report:
+Before the due date's day, run a check-in instead of a grade. It
+writes nothing to the milestone. For each objective, report:
 
 - Each key result's measure now, against its baseline and target.
 - A confidence: green on track, yellow at risk, red off track, with
   what blocks it.
-- What changed since the last check-in.
+- What changed in the last seven days: the milestone's issues closed
+  and pull requests merged.
 - The issues to work first this week, by the ranking.
 
 Flag a committed objective that can no longer credibly reach 1.0,
@@ -84,22 +87,22 @@ other work moves to deliver it.
 
 ## Propose scores
 
-Propose scores once the due date has passed.
+Propose scores on the due date's day or after.
 
 - Score each key result from its evidence. Use the partial-credit
   rule the milestone states; otherwise score the share of the
-  distance covered from baseline to target: from 0 to 12
-  repositories, reaching 9 scores 0.75.
+  distance covered from baseline to target, held to 0.0–1.0: from 0
+  to 12 repositories, reaching 9 scores 0.75.
 - Tick a key result that scores 1.0, and untick any other. Rescore
   ticked key results too, because a passing check can start failing.
 - Replace an existing score. Leave each key result's text unchanged.
 
-## After the due date
+## Grade the objective
 
-The due date is the milestone's `due_on`. Once it has passed:
+The due date is the milestone's `due_on`. On that day or after:
 
-- A key result whose event didn't happen in its window scores as
-  measured, usually 0.0.
+- A key result whose measure hasn't moved scores as measured,
+  usually 0.0.
 - The objective's score is the mean of all its key results to one
   decimal, appended to the description with the due date: `Scored
   0.8 on 2026-11-30.` Write it only once every key result has a
@@ -108,9 +111,9 @@ The due date is the milestone's `due_on`. Once it has passed:
 - A committed objective below 1.0 adds its postmortem's one-line
   reason: `Scored 0.8 on 2026-11-30: <reason>.`
 - The `Scored` line is the month's score, and velocity reads it, so
-  keep it once written. Grading a milestone that stayed open adds a
-  line after it with that month's last day: `Rescored 0.9 on
-  2026-12-31.`
+  keep it once written. A carried milestone's later grade adds a
+  line below the earlier ones with the new due date: `Rescored 0.9 on
+  2026-12-31.` Each later month adds another.
 
 Later months are planned from these scores, so record each as
 measured, without rounding up. Show the user how to read the
@@ -131,7 +134,7 @@ After scoring the objective, with the user:
    improves planning and assigns no blame. Its answer is the
    `Scored` line's reason. File an issue for each change it names,
    with the `create-issue` skill.
-2. Ask the four reflection questions from Doerr's OKR course:
+2. Ask the four reflection questions from the grading lesson:
    - Did we accomplish the objective?
    - If not, what obstacles did we face?
    - If we could rewrite a key result we achieved in full, what
