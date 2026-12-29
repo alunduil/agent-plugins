@@ -138,6 +138,6 @@ matches, and each dismissal with its reason. Then list the issues Scope
 filed.
 
 In a PR description, mention a move only as a Gotcha in the `create-pr`
-skill's format, where installed, and only where the catalogue name tells
+skill's format, where installed, and only where the move's name tells
 the PR's reviewers something the prose doesn't. Leave out of the
 description any move made against an earlier commit of the same PR.
