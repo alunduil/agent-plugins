@@ -76,6 +76,11 @@ writes nothing to the milestone. For each objective, report:
 - What changed in the last seven days: the milestone's issues closed
   and pull requests merged.
 - The issues to work first this week, by the ranking.
+- Each open issue the Inbox project hides: one shown Closed while
+  open, or one blocked by an issue outside its objective's milestones
+  or ranked later. Propose moving the blocker in, ranking its
+  objective earlier, or correcting the status, per plan-milestone's
+  *Blockers*.
 
 Flag a committed objective that can no longer credibly reach 1.0,
 with the key results holding it back, that week. Give the user the
@@ -125,21 +130,26 @@ objective's score for its type:
 
 After scoring the objective, with the user:
 
-1. For a committed objective below 1.0, hold a postmortem: what kept
-   it from 1.0, and what would make 1.0 reliable next time. It
-   improves planning and assigns no blame. Its answer is the
-   `Scored` line's reason. File an issue for each change it names,
-   with the `create-issue` skill.
-2. Ask the four reflection questions from the grading lesson:
+1. **Committed below 1.0:** hold a postmortem. It improves planning
+   and assigns no blame. Draft an answer to each of the grading
+   lesson's four questions from evidence, then confirm it with the
+   user:
    - Did we accomplish the objective?
-   - If not, what obstacles did we face?
+   - If not, what obstacles did we face? Trace each to its cause:
+     the issue, board status, blocker, or decision that held the
+     work.
    - If we could rewrite a key result we achieved in full, what
      would we change?
    - What have we learned that might change our approach next month?
-3. Offer a self-assessment: the user's judgement of the score, such
-   as a 0.6 against unexpected obstacles. Record it on its own line
-   after the `Scored` line, `Self-assessment: <note>.`, so the
-   measured score stays as measured.
+
+   The obstacles answer, in one line, is the `Scored` line's reason.
+   File an issue for each change the answers name, with the
+   `create-issue` skill.
+2. **Aspirational:** offer a self-assessment: the user's judgement of
+   the score, such as a 0.6 against unexpected obstacles. Record it
+   on its own line after the `Scored` line, `Self-assessment:
+   <note>.`, so the measured score stays as measured.
+3. **Committed at 1.0:** no reflection.
 4. Keep every aspirational key result below 1.0 on the list until it
    reaches 1.0. Settle with the user whether its milestone stays open
    or a later milestone restates it. Ask the user about a committed
