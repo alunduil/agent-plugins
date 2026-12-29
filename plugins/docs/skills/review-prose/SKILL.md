@@ -1,6 +1,6 @@
 ---
 name: review-prose
-description: Review and rewrite every piece of prose a branch or PR introduces or changes — code comments, docstrings, Markdown docs, READMEs, ADRs, skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round, and stops when a round has nothing to integrate or a fix restores a wording an earlier round replaced. Use when asked to review a PR's docs, comments, or prose, or after refactoring a branch.
+description: Review and rewrite every piece of prose a branch or PR introduces or changes — code comments, docstrings, Markdown docs, READMEs, ADRs, skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round, and stops when a round has nothing to integrate. Use when asked to review a PR's docs, comments, or prose, or after refactoring a branch.
 ---
 
 # Review prose
@@ -11,7 +11,7 @@ than documentation. An author rereading their own text sees what they
 meant to write, so fresh subagents review it, and the agent running
 this skill (the author) applies their findings.
 
-Run it after refactoring, since refactoring writes prose: extracted
+Run it after refactoring, since refactoring adds prose: extracted
 functions get docstrings. Run it again after any later edit.
 
 ## Enumerate the surfaces
@@ -38,17 +38,17 @@ in the `github` plugin writes them.
 Belongs in the tree:
 
 - Keep a comment only if it would be true and useful to a stranger in
-  18 months. Keep timeless why, non-obvious patterns, and
-  protocol details the code doesn't show.
+  18 months. Keep timeless why, non-obvious patterns, and protocol
+  details the code doesn't show.
 - Cut prose that restates what a line, command, or config already
   says.
-- Change narration ("previously", "now uses", "fixed X", "this PR")
-  moves to the commit message.
+- Move change narration ("previously", "now uses", "fixed X", "this
+  PR") to the commit message.
 - The why stays in the code that makes the decision. Cut a helper's
   docstring that restates its caller's decision.
-- Replace an inventory with the criterion behind it: a copied `if:`
-  expression, a list of the files a rule applies to, or "X is the only
-  step that does Y today" goes stale silently.
+- Replace an inventory with the criterion behind it. An inventory goes
+  stale silently: a copied `if:` expression, a list of the files a
+  rule applies to, or "X is the only step that does Y today".
 - Keep every sentence that discloses a speculation or a limit ("wider
   than the call sites that exist today"). Cutting one makes the rest
   read as grounded.
@@ -58,11 +58,13 @@ Sentences:
 - Active voice, with the acting system or person as the subject.
   Literal verbs: a control blocks or allows an actor; it doesn't
   "hold" one.
-- Each sentence parses correctly on first reading. Check relative
-  clauses for the noun they attach to, and lists for reading as the
-  sentence continuing.
+- Each sentence parses correctly on first reading. Check that each
+  relative clause attaches to the intended noun, and that no list
+  reads as a continuation of the sentence before it.
 - Every "it", "that", and "such" has one possible antecedent.
-- A line starting with `#N` renders as a Markdown heading; reword it.
+- Reword a line that starts with `#`. Git deletes it from a commit
+  message written in an editor, and `#` followed by a space renders as
+  a Markdown heading.
 - State the content itself. Cut metanarration: "the sections below",
   "as X explains", "we then looked at".
 - Spell out an acronym at first use unless every technical reader
@@ -85,15 +87,16 @@ Pages:
 
 Each round runs three subagents in parallel, each new and given
 nothing from earlier rounds except the ledger, so none anchors on an
-earlier reading. Every
-subagent reports findings only and edits nothing.
+earlier reading. Every subagent reports findings only and edits
+nothing.
 
-1. **Reviewer.** Give it the surfaces. Paste the `write-technical-prose`
-   rules and the checklist into its prompt; a subagent given only the
+1. **Reviewer.** Give it the surfaces. Load the `write-technical-prose`
+   skill, and paste its rules and the checklist into the reviewer's
+   prompt; a subagent given only the
    skill's name misses the rules. If the repo has `.vale.ini`, the
    reviewer runs Vale on the files and reports only the errors, plus
-   the warnings and suggestions it agrees with. It proposes no change
-   to quoted text, such as another program's output.
+   the warnings and suggestions it agrees with. It leaves quoted text,
+   such as another program's output, as written.
 2. **Fresh-context reader.** Give it only the prose surfaces:
    comments, docstrings, docs, skill text, commit messages, and names,
    with no code and no conversation. It reports each passage it can't
@@ -153,12 +156,13 @@ Classify every finding before applying any:
   line the branch removed (`git log -p <base>..HEAD -- <file> | grep
   '^-'`). Compare the replacement with every earlier version of the
   sentence. A replacement that restores an earlier version's claim or
-  scope counts, even in different words. Reject the finding and pin
+  scope is a reversal, even in different words. Reject the finding and pin
   the current form in the ledger.
 - **Dismiss.** Reject it with a one-line reason.
 
 Settle each meaning question from the evidence the claim cites. If the
-evidence doesn't settle it, ask the user.
+evidence doesn't settle it, ask the user. A settled meaning question
+is integrated when the claim changes and dismissed when it stands.
 
 ## Procedure
 
@@ -170,7 +174,9 @@ evidence doesn't settle it, ask the user.
 4. Run the repo's sensors (formatter, linters, tests), and fix what
    they report.
 5. If the round changed files, commit it as
-   "Apply prose review round N", so one `git revert` undoes it.
+   "Apply prose review round N", so one `git revert` undoes it. A
+   round that changed no files passes its ledger lines to the next
+   round's commit, or to the report at the fixed point.
 6. Repeat from step 2 until a round has nothing to integrate. That
    round is the fixed point. Fresh subagents always report something,
    so count only integrated findings other than commit-message ones.
@@ -188,7 +194,7 @@ End with:
   one's classification.
 - The ledger.
 - Integrated commit-message findings, as text for the squash-merge
-  message. History stays as written.
+  message. Leave the branch's commits unamended.
 - Any meaning question still open, with its evidence.
 - Why the loop stopped: the fixed point, or the oscillation that ended
   it.
