@@ -1,7 +1,7 @@
 {
   "name": "github",
   "version": "0.1.0",
-  "description": "File, link, and work GitHub issues; open and review pull requests; keep Claude's PRs drafts until the user marks them ready.",
+  "description": "File, link, and work GitHub issues; open and review pull requests.",
   "author": {
     "name": "Alex Brandt",
     "url": "https://github.com/alunduil"

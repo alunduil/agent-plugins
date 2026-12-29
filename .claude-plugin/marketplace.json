@@ -9,10 +9,6 @@
   },
   "plugins": [
     {
-      "name": "github",
-      "source": "./plugins/github"
-    },
-    {
       "name": "docs",
       "source": "./plugins/docs"
     },
@@ -29,12 +25,16 @@
       "source": "./plugins/prek"
     },
     {
-      "name": "alunduil-workflow",
-      "source": "./plugins/alunduil-workflow"
-    },
-    {
       "name": "threat-modeling",
       "source": "./plugins/threat-modeling"
+    },
+    {
+      "name": "github",
+      "source": "./plugins/github"
+    },
+    {
+      "name": "alunduil-workflow",
+      "source": "./plugins/alunduil-workflow"
     }
   ]
 }

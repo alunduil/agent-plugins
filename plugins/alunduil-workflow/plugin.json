@@ -2,12 +2,12 @@
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "alunduil-workflow",
   "version": "0.1.0",
-  "description": "alunduil's own workflow conventions, such as running GitHub milestones as monthly objectives and key results (OKRs).",
+  "description": "alunduil's own workflow conventions: GitHub milestones run as monthly objectives and key results (OKRs), and Claude's PRs stay drafts until alunduil marks them ready.",
   "author": {
     "name": "Alex Brandt",
     "url": "https://github.com/alunduil"
   },
   "homepage": "https://github.com/alunduil/agent-plugins",
   "repository": "https://github.com/alunduil/agent-plugins",
-  "keywords": ["github", "milestones", "okr"]
+  "keywords": ["github", "milestones", "okr", "pull-requests"]
 }
