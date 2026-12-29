@@ -1,6 +1,6 @@
 ---
 name: refactor
-description: Improve a change's code and prose with refactorings from Martin Fowler's catalogue, round after round, until a round finds nothing worth integrating. Use when asked to refactor or improve a PR, a branch's diff, or a document, or to apply Fowler's refactorings. Each round a fresh reviewer reports smells, each finding is integrated, rejected as a reversal, or dismissed, and each integrated move is committed alone. Pass "report only" to stop after the first round's findings.
+description: Improve a change's code and prose with refactorings from Martin Fowler's catalogue, round after round, until a round finds nothing worth integrating. Use when asked to refactor or improve a PR, a branch's diff, or a document, or to apply Fowler's refactorings. Each round, a fresh reviewer reports smells. Each finding is integrated, rejected as a reversal, or dismissed. Each integrated move is committed alone. Pass "report only" to stop after the first round's findings.
 ---
 
 # Refactor
