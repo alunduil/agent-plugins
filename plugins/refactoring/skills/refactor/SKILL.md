@@ -33,10 +33,11 @@ round.
 - Refactor only lines the change touches. Files the user names are in
   scope in full. File a smell outside the scope, or a finding whose fix
   touches a concern the change doesn't address, as a separate issue.
-- Locate the repo's sensors before the first round:
-  `.pre-commit-config.yaml`, a `justfile` or `Makefile`, the CI
+- Locate the repo's sensors before the first round: the checks it runs
+  on a change, such as tests, linters, formatters, and type checkers.
+  Look in `.pre-commit-config.yaml`, a `justfile` or `Makefile`, the CI
   workflows, and `CLAUDE.md` or `CONTRIBUTING.md`. Run them once to
-  record which checks already fail.
+  learn which checks already fail.
 
 ## Round
 
@@ -78,8 +79,8 @@ each:
 - Lazy Element, Speculative Generality, or Middle Man: Inline
   Function, Remove Dead Code, Remove Middle Man.
 - Message Chains: Hide Delegate.
-- Comments, such as one that explains a block: Extract Function, Introduce
-  Assertion.
+- Comments, such as one that explains a block: Extract Function,
+  Introduce Assertion.
 
 Prose smells, with the code refactorings that fix each, applied to
 sentences, paragraphs, and sections:
