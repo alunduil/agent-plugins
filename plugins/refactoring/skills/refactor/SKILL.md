@@ -139,8 +139,8 @@ Apply each integrated finding as one move:
 Add one ledger line per classified finding: what changed, or what was
 kept, and why. Add the round's ledger lines to the body of its last
 commit (`git commit --amend`), so `git log <merge-base>..HEAD` recovers
-the ledger after an interruption. A round with no commit is the last; its ledger lines go
-in the Report.
+the ledger after an interruption. A round with no commit is the last;
+its ledger lines go in the Report.
 
 ## Stop
 
