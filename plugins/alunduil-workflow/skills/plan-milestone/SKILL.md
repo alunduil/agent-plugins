@@ -62,20 +62,24 @@ milestone and a supporting milestone in each other repository.
 - **Canonical:** in the repository holding most of the work. It
   carries the full description and is the one scored and counted.
 - **Supporting:** same title and due date. Its description links the
-  canonical milestone and copies each key result that its
-  repository's issues move, word for word:
+  canonical milestone, and its key results state what its
+  repository contributes, written to *Writing key results*. A
+  contribution that only unblocks a canonical key result, such as a
+  decision another repository builds on, is a key result here:
 
   ```markdown
   Supports: <canonical milestone URL>
 
   As measured by:
 
-  - [ ] <key result copied from the canonical milestone>
+  - [ ] <this repository's contribution> rises from <baseline> to <target>.
   ```
 
-Edit the canonical milestone first, then bring each supporting one
-into line. `milestone_drift` lists the supporting milestones that
-differ.
+The canonical key results grade the objective. A supporting
+milestone's key results show whether its repository did its part.
+Edit the canonical milestone first, then check each supporting one
+still contributes to it. `milestone_drift` lists the supporting
+milestones whose title or due date differ.
 
 ## Writing the objective
 
@@ -256,11 +260,6 @@ inbox_objectives() {
   inbox_milestones "$1" | awk -F'\t' '$3 == "-"'
 }
 
-key_results() {
-  jq -r '.description // ""' | tr -d '\r' |
-    sed -nE 's/^- \[[ x]\] //; T; s/, [0-9]+(\.[0-9]+)?$//; p' | sort
-}
-
 milestone_get() {
   local re='^https://github\.com/([^/]+/[^/]+)/milestone/([0-9]+)$'
   gh api "$(sed -E "s#$re#repos/\\1/milestones/\\2#" <<<"$1")"
@@ -268,13 +267,13 @@ milestone_get() {
 
 milestone_drift() {
   inbox_milestones open | awk -F'\t' '$3 != "-"' |
-    while IFS=$'\t' read -r title url canonical_url _; do
+    while IFS=$'\t' read -r _ url canonical_url _; do
       canonical=$(milestone_get "$canonical_url")
       supporting=$(milestone_get "$url")
-      [[ $title == "$(jq -r .title <<<"$canonical")" ]] ||
-        echo "$url: title differs from $canonical_url"
-      comm -23 <(key_results <<<"$supporting") <(key_results <<<"$canonical") |
-        sed "s#^#$url: key result not in canonical: #"
+      for field in title due_on; do
+        [[ $(jq -r ".$field" <<<"$supporting") == "$(jq -r ".$field" <<<"$canonical")" ]] ||
+          echo "$url: $field differs from $canonical_url"
+      done
     done
 }
 

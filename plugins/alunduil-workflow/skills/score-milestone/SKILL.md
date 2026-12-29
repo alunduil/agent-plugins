@@ -40,9 +40,11 @@ the repositories owned by `alunduil`, `dungeon-studio`, and
   "repos/<owner>/<repo>/milestones?state=all&per_page=100"`.
 
 A description starting `Supports: <URL>` marks a supporting milestone,
-and the URL names its canonical milestone. Score the canonical
-milestone. Its supporting milestones share its title and name it in
-their `Supports:` line.
+and the URL names its canonical milestone. The canonical milestone's
+key results grade the objective. Its supporting milestones share its
+title, name it in their `Supports:` line, and hold key results for
+their own repository's contribution; score those too, but leave them
+out of the objective's score.
 
 ## Gather evidence
 
@@ -146,10 +148,9 @@ After scoring the objective, with the user:
 Write nothing until the user confirms the drafts.
 
 1. Draft the canonical milestone's new description, then each
-   supporting milestone's. A supporting milestone copies key results
-   word for word, so match them on their text without the trailing
-   `— <kind>`. Copy each matched key result's tick and score, and the
-   `Scored` and `Self-assessment` lines.
+   supporting milestone's from its own key results. Copy the
+   canonical `Scored`, `Rescored`, and `Self-assessment` lines to
+   each supporting milestone.
 2. Show each draft with its title and URL, and per key result the
    proposed score, the previous score, and the evidence. Wait for a
    yes.
