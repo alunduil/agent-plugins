@@ -9,8 +9,8 @@ Run Fowler's catalogue (<https://refactoring.com/catalog/>) over a
 change in rounds. One round leaves smells that surface only once its
 refactorings land, so the loop repeats until a round integrates
 nothing. `/simplify` makes one unnamed cleanup pass; this skill names
-every move and stops at a fixed point. `review-pr` judges the same
-diff and reports; this skill changes it.
+every move and stops at a fixed point. The `review-pr` skill, where
+installed, judges the same diff and reports; this skill changes it.
 
 ## Scope
 
@@ -19,11 +19,13 @@ The input is the checked-out branch's change against its base: a PR
 names. Find the base and the touched lines:
 
 ```bash
+git fetch origin <base>
 git merge-base origin/<base> HEAD
 git diff <merge-base> --
 ```
 
-- Refactor only lines the change touches. A smell outside them, or a
+- Refactor only lines the change touches. Files the user names are in
+  scope in full. A smell outside them, or a
   move that touches another concern, becomes a separate issue.
 - The rule of three gates extraction: extract a function, file, or
   section at its third use, or sooner when it names an obvious
@@ -75,12 +77,13 @@ Code smells, from Fowler's vocabulary, with their usual moves:
 
 Prose smells, mapped to the refactoring that fixes each:
 
-- A fact in the wrong section: Move Statement, Move Function.
+- A fact in the wrong section: Slide Statements within a section,
+  Move Function across sections.
 - A paragraph doing two jobs: Extract Function.
 - A section or bullet that adds nothing: Inline Function, Remove Dead
   Code.
-- The same fact said twice: Consolidate Duplicate Conditional
-  Fragments, or link to its one home.
+- The same fact said twice: Slide Statements to merge them, or Remove
+  Dead Code and link to its one home.
 - One thing under several names: Rename Variable.
 - Chronology tangled with analysis: Split Phase.
 - An unexplained number: Replace Magic Literal.
@@ -90,8 +93,7 @@ Prose smells, mapped to the refactoring that fixes each:
 
 Put every finding in one class:
 
-- **Integrate**: it fits the catalogue entry's definition and improves
-  the change for its reader.
+- **Integrate**: it improves the change for its reader.
 - **Reverse**: it restores an earlier form, one the ledger names or one
   an earlier version of the same lines shows
   (`git log -p <merge-base>..HEAD -- <file>`). Reject it and pin the
@@ -105,10 +107,12 @@ Apply each integrated finding as one step:
 1. Make the move. Name it from the catalogue only when it fits the
    entry's definition and preserves behaviour. A behaviour change gets
    no catalogue name.
-2. Run the repo's sensors. A failure that the move caused reverts the
-   move, which becomes a dismissal with the failure as its reason.
-3. Commit the move alone, its subject naming it ("Extract function for
-   the retry backoff"), so a bad step reverts alone. Record catalogue
+2. Run the repo's sensors. When the move caused a failure, discard its
+   uncommitted edits (`git restore <files>`) and dismiss the finding
+   with the failure as its reason.
+3. Commit the move alone, so a bad step reverts alone. A named move's
+   subject names it ("Extract function for the retry backoff"); an
+   unnamed move's subject states the change plainly. Record catalogue
    entries considered and declined for these lines in the commit body.
 
 ### Record
@@ -120,10 +124,10 @@ was kept, and why. Pass the whole ledger to every later reviewer.
 
 - Stop at the first round with nothing to integrate. Fresh reviewers
   keep finding something, so an empty report is not the target.
-- Stop with a report if an applied move undoes one from an earlier
-  round.
-- A "report only" request stops after the first Find, with the ranked
-  findings as the output.
+- If a commit undoes an earlier round's move, revert that commit and
+  stop with a report.
+- A "report only" request skips finding the sensors and stops after
+  the first Find and Classify, reporting the findings by class.
 
 ## Report
 
@@ -132,7 +136,8 @@ its commit, each reversal with the ledger line it matches, and each
 dismissal with its reason. Then name any smell left on purpose, with
 the reason.
 
-In a PR description, mention a move only as a `create-pr` Gotcha, and
-only where the catalogue name tells the reviewer something the prose
-doesn't. A move made against an earlier commit of the same PR stays in
-that move's commit body.
+In a PR description, mention a move only as a Gotcha in the
+`create-pr` skill's format, where installed, and only where the
+catalogue name tells the reviewer something the prose doesn't. A move
+made against an earlier commit of the same PR stays in that move's
+commit body.
