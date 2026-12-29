@@ -6,6 +6,7 @@ description: Apply the documentation-prose register that Vale can't check to ADR
 # Write technical prose
 
 Register for documentation prose: ADRs, how-tos, READMEs, Diátaxis
+Register for documentation prose: ADRs, how-tos, READMEs, Diátaxis
 docs. Blog posts are out of scope — they keep their own register.
 
 Vale enforces mechanics: passive voice, sentence length, wordiness,
@@ -22,7 +23,11 @@ Delete:
 - Metaphor carrying no information — "pointing home, not the home
   itself". If the literal sentence loses nothing, it was decoration.
 - Inflated diction — "a reach concession", "a considered position".
-  Say what happened in the plainest available words.
+  Say what happened in the plainest available words. The plainest
+  word is the most precise one: it has one referent in this context.
+  Prefer the exact technical term over a common word that
+  approximates it. Replace a metaphor or idiom with the fact it
+  stands for.
 - Sentences present for rhythm: the third clause balancing the first
   two, the closing restatement.
 
