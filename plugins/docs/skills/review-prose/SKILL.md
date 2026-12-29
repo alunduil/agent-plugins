@@ -1,6 +1,6 @@
 ---
 name: review-prose
-description: Review and rewrite every piece of prose a branch or PR introduces or changes — code comments, docstrings, Markdown docs, READMEs, ADRs, skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round, and stops when a round has nothing to integrate. Use when asked to review a PR's docs, comments, or prose, or after refactoring a branch.
+description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, Markdown docs, READMEs, ADRs, skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round, and stops when a round has nothing to integrate. Use when asked to review a PR's docs, comments, or prose, or after refactoring a branch.
 ---
 
 # Review prose
@@ -46,9 +46,10 @@ Belongs in the tree:
   PR") to the commit message.
 - The why stays in the code that makes the decision. Cut a helper's
   docstring that restates its caller's decision.
-- Replace an inventory with the criterion behind it. An inventory goes
-  stale silently: a copied `if:` expression, a list of the files a
-  rule applies to, or "X is the only step that does Y today".
+- Replace an inventory, such as a copied `if:` expression, a list of
+  the files a rule applies to, or "X is the only step that does Y
+  today", with the criterion behind it. An inventory goes stale
+  silently.
 - Keep every sentence that discloses a speculation or a limit ("wider
   than the call sites that exist today"). Cutting one makes the rest
   read as grounded.
@@ -136,13 +137,13 @@ Instruct every subagent to:
 ## Keep a ledger
 
 The ledger lists each choice an earlier round made between two
-wordings that both pass the checklist. A fresh subagent has no memory
-of earlier rounds, so it can switch between such wordings each round:
-widening a claim's scope, then narrowing it, then widening it again.
-The ledger stops that.
+wordings that both pass every rule a subagent checks. A fresh
+subagent has no memory of earlier rounds, so it can switch between
+such wordings each round: widening a claim's scope, then narrowing
+it, then widening it again. The ledger stops that.
 
-- After triage, add one line for each finding that settled such a
-  choice, whatever its class, such as "the subject of the opening
+- After triage, add one line for each reversed finding and each
+  finding dismissed as a preference, such as "the subject of the opening
   sentence in `docs/install.md` is the operator".
 - Put the round's ledger lines in that round's commit message body.
   `git log <base>..HEAD` then recovers the ledger after an
@@ -152,7 +153,7 @@ The ledger stops that.
 
 Classify every finding before applying any:
 
-- **Integrate.** The current text breaks a checklist rule or
+- **Integrate.** The current text breaks a rule a subagent checks, or
   contradicts another passage. Apply the finding. Two subagents
   reporting the same problem independently is strong evidence for
   integrating it.
@@ -184,7 +185,7 @@ is integrated when the claim changes and dismissed when it stands.
    round that changed no files passes its ledger lines to the next
    round's commit, or to the report at the fixed point.
 6. Repeat from step 2 until a round has nothing to integrate. That
-   round is the fixed point. Fresh subagents always report something,
+   round is the fixed point. Fresh subagents usually report something,
    so count only integrated findings other than commit-message ones.
 7. Stop early, after committing, when a fix applied this round
    restores a wording an earlier round replaced: a reversal that
@@ -194,10 +195,10 @@ is integrated when the claim changes and dismissed when it stands.
 
 End with:
 
-- One line per round: its commit, and its integrate, reverse, and
-  dismiss counts.
+- One line per round: its commit, or "no commit" for a round that
+  changed no files, and its integrate, reverse, and dismiss counts.
 - The findings from each subagent, grouped by subagent, with each
-  one's classification.
+  finding's classification and, for a dismissed finding, its reason.
 - The ledger.
 - Integrated commit-message findings, as text for the squash-merge
   message. Leave the branch's commits unamended.
