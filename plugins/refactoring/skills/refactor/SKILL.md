@@ -31,7 +31,7 @@ git diff <merge-base> --
 For files the user names, `<merge-base>` is `HEAD` before the first
 round. Outside a report-only run, put its hash in the first round's
 ledger lines (see Record); a resumed run reads `git log` back from
-`HEAD` to that line and uses its hash as `<merge-base>`.
+`HEAD` to that line and uses the hash written in it as `<merge-base>`.
 
 - Refactor only lines the change touches. Files the user names are in
   scope in full. File a smell outside the scope as a separate issue.
@@ -140,10 +140,10 @@ Apply each integrated finding as one move:
 ### Record
 
 Add one ledger line per classified finding: what changed, or what was
-kept, and why. Add the round's ledger lines to the body of its last
-commit (`git commit --amend`), so `git log <merge-base>..HEAD` recovers
-the ledger after an interruption. A round with no commit is the last;
-its ledger lines go in the Report.
+kept, and why. Add the round's ledger lines, under a `Ledger:` heading,
+to the body of its last commit (`git commit --amend`), so `git log
+<merge-base>..HEAD` recovers the ledger after an interruption. A round
+with no commit is the last; its ledger lines go in the Report.
 
 ## Stop
 
@@ -154,8 +154,8 @@ its ledger lines go in the Report.
   Classify missed, revert the new commit, stop, and write the Report
   with this round's ledger lines.
 - A report-only run skips locating the sensors and stops after the first
-  Find and Classify, reporting the findings by class. It lists the
-  issues it would file in place of filing them.
+  Find and Classify, reporting the findings by class. It gives each
+  issue it would file as that finding's dismissal reason.
 
 ## Report
 
@@ -170,7 +170,6 @@ as a Gotcha, a note on what will surprise the PR's reviewers, in the
 `create-pr` skill's format where installed. Mention it only where the
 move's name tells the PR's reviewers something the rest of the
 description doesn't, and only where the text it changed was as it stood
-at `<merge-base>`: the PR's reviewers see that form in the diff, never
-a form one of the PR's commits wrote. In a branch run every move is on
-lines a PR commit wrote, so each stays in its own commit body; only a
-named-files run's moves can be Gotchas.
+on `<base>`: the PR's reviewers see that form in the diff, never a form
+one of the PR's commits wrote. In a branch run every move is on lines a
+PR commit wrote, so each stays in its own commit body.
