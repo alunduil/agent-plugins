@@ -1,0 +1,12 @@
+{
+  "name": "pull-requests",
+  "version": "0.1.0",
+  "description": "Open and review GitHub pull requests, and keep Claude's PRs drafts until the user marks them ready.",
+  "author": {
+    "name": "Alex Brandt",
+    "url": "https://github.com/alunduil"
+  },
+  "homepage": "https://github.com/alunduil/agent-plugins",
+  "repository": "https://github.com/alunduil/agent-plugins",
+  "keywords": ["github", "pull-requests"]
+}
