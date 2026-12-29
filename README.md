@@ -28,3 +28,6 @@ In Claude Code:
   `write-changelog`, and `write-docs` audit and write each kind of
   project document; `write-technical-prose` sets the register they
   share.
+- `vale`: `configure-vale` sets up or audits a repo's Vale config and
+  works through its findings, with a starter vocabulary in
+  `accept.txt`.

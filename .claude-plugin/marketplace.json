@@ -23,6 +23,10 @@
     {
       "name": "docs",
       "source": "./plugins/docs"
+    },
+    {
+      "name": "vale",
+      "source": "./plugins/vale"
     }
   ]
 }
