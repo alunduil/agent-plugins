@@ -1,6 +1,6 @@
 ---
 name: plan-milestone
-description: Create, scope, assign, and close GitHub milestones as monthly OKRs written to Google's OKR playbook — one committed or aspirational objective per milestone, ranked by month, key results as an "As measured by" checklist scored 0.0–1.0. Use when adding a milestone, writing or reviewing its objective and key results, deciding whether work or a blocker belongs in one, planning the next ranking, or closing one after it is scored. Never as labels.
+description: Create, scope, assign, and close GitHub milestones as monthly OKRs written to Google's OKR playbook — one committed or aspirational objective per milestone, ranked by month, key results as an "As measured by" checklist scored 0.0–1.0. Use when adding a milestone, planning a month's objectives, writing or reviewing an objective and its key results, deciding whether work or a blocker belongs in one, or at month end after scoring. Never as labels.
 ---
 
 # Plan milestone
@@ -14,11 +14,18 @@ Milestones cover the Inbox repositories: every non-archived
 repository with issues enabled owned by `alunduil`, `dungeon-studio`,
 or `qua-world`. Their issues are tracked on the [Inbox project](https://github.com/users/alunduil/projects/3).
 
+Objectives run on a monthly cycle:
+
+- **Month start:** plan the month's objectives per *Planning a
+  month*.
+- **Each week:** check in on them with the `score-milestone` skill.
+- **Month end:** grade them and reflect, per *Month end*.
+
 The month prefix ranks objectives by priority: an earlier month ranks
 higher. Work goes to the highest-ranked objective with an open,
-unblocked issue. The objective is scored on the ranked month's last
-day. Its milestones close after scoring, once they have no open
-issues.
+unblocked issue. An objective ranked after the current month is a
+candidate: its milestone holds the objective and its issues, and its
+key results are written or rechecked when its month is planned.
 
 ## Shape
 
@@ -161,7 +168,9 @@ The limit counts distinct objectives across every Inbox repository,
 since they share one person's capacity. A
 supporting milestone counts toward its canonical one.
 
-- Start at one committed objective per ranked month in total.
+- The month's capacity is its throughput: the mean number of
+  objectives closed per month over the last three months, by the
+  month in their titles in `inbox_objectives closed`.
 - Committed objectives use most of the month's capacity, not all of
   it. Committed and aspirational objectives together need somewhat
   more than the month's capacity; if they fit, the aspirational ones
@@ -175,8 +184,9 @@ supporting milestone counts toward its canonical one.
 ## Assigning issues
 
 An issue belongs in a milestone when closing it moves at least one
-key result, or unblocks an issue that does. Leave it unassigned
-otherwise.
+key result, or unblocks an issue that does. A candidate with no key
+results yet takes the issues its objective needs. Leave an issue
+unassigned otherwise.
 
 Other groupings use other tools:
 
@@ -185,16 +195,34 @@ Other groupings use other tools:
 - "See also" between two issues → `#N` mention or the `link-issues`
   skill.
 
-## Closing at month end
+## Planning a month
 
-1. Score the objective with the `score-milestone` skill.
+At the start of each month:
+
+1. Run the velocity check, and size the month per *Velocity*.
+2. Take the objectives carried from last month, then the
+   highest-ranked candidates, until the month holds its capacity.
+   Rename each taken candidate's milestones to this month, with this
+   month's last day as the due date.
+3. Write each objective's key results, or recheck existing ones,
+   until they pass every test in *Writing the objective*, *Writing
+   key results*, and *Committed or aspirational*.
+4. Confirm the month's plan with the user before writing it.
+
+## Month end
+
+1. Grade this month's objectives with the `score-milestone` skill.
+   Grade a later-ranked objective whose issues all closed this month
+   too, and rename its milestones to this month, with this month's
+   last day as the due date.
 2. List the open issues in the canonical and supporting milestones.
    Close the objective's milestones only when there are none.
-   Otherwise leave them open with their issues in place, and score
-   them again at each later month end.
+   Otherwise leave them open with their issues in place, and carry
+   the objective into next month's plan.
 3. Show the user the title, the open issues, and whether the
    milestones close. Wait for a yes before closing.
 4. Close the supporting milestones, then the canonical one.
+5. Plan the next month.
 
 ## Operations
 
@@ -265,6 +293,10 @@ diff -u <(gh api repos/:owner/:repo/milestones/<num> --jq '.description') \
 gh api -X PATCH repos/:owner/:repo/milestones/<num> \
   -f description="$(cat description.md)"
 
+# Rename to another month
+gh api -X PATCH repos/:owner/:repo/milestones/<num> \
+  -f title='2026-12: <objective>' -f due_on='2026-12-31T23:59:59Z'
+
 gh api -X PATCH repos/:owner/:repo/milestones/<num> -f state=closed
 ```
 
@@ -275,18 +307,18 @@ milestone *number*, not the title.
 
 ## Procedure
 
-1. Run the velocity check. If the ranked month already holds the
-   velocity limit, surface that before creating another.
-2. Draft title, objective, type, key results with their baselines,
-   and due date. Revise until they pass every test in *Writing the
-   objective*, *Writing key results*, and *Committed or
-   aspirational*, then confirm with the user before creating.
-3. Assign issues that move a key result. Place their open blockers
+1. A new objective is a candidate unless the user asks for it this
+   month. Draft its title, objective, type, and due date, revise
+   until they pass *Writing the objective*, and confirm with the user
+   before creating it. Its key results wait for its month's plan.
+2. An objective added to the current month needs its key results
+   now, per *Planning a month* step 3. If the month already holds its
+   capacity, surface that before creating it.
+3. Assign issues per *Assigning issues*. Place their open blockers
    per *Blockers*.
-4. During the month, score progress weekly with the
-   `score-milestone` skill. When a committed objective can no longer
-   credibly reach 1.0 by its due date, tell the user that week with
-   the options: move other work, or accept the miss and its
-   postmortem. Run the drift check after editing a canonical
-   milestone.
-5. At month end, follow *Closing at month end*.
+4. Each week, check in with the `score-milestone` skill. When a
+   committed objective can no longer credibly reach 1.0 by its due
+   date, tell the user that week with the options: move other work,
+   or accept the miss and its postmortem. Run the drift check after
+   editing a canonical milestone.
+5. At month end, follow *Month end*.

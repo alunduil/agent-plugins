@@ -1,6 +1,6 @@
 ---
 name: score-milestone
-description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Runs weekly to track progress, and after the due date to score the objective. Use when asked to score, grade, or review a milestone, check progress on its key results, or record a month-end result.
+description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Runs a weekly check-in that writes nothing, and grades the objective after the due date. Use when asked to score, grade, review, or check in on a milestone, check progress on its key results, or record a month-end result.
 ---
 
 # Score milestone
@@ -62,11 +62,24 @@ result's check still fails, the check decides the score.
 When a check can't be run (no access, ambiguous wording, an event
 still pending), say so and propose no score for that key result.
 
-Before the due date, flag a committed objective that can no longer
-credibly reach 1.0, with the key results holding it back. The user
-decides then whether other work moves to deliver it.
+## Check in weekly
+
+Before the due date, run a check-in instead of a grade. It writes
+nothing to the milestone. For each objective, report:
+
+- Each key result's measure now, against its baseline and target.
+- A confidence: green on track, yellow at risk, red off track, with
+  what blocks it.
+- What changed since the last check-in.
+- The issues to work first this week, by the ranking.
+
+Flag a committed objective that can no longer credibly reach 1.0,
+with the key results holding it back. The user decides then whether
+other work moves to deliver it.
 
 ## Propose scores
+
+Propose scores once the due date has passed.
 
 - Score each key result from its evidence. Use the partial-credit
   rule the milestone states; otherwise score the share of the
