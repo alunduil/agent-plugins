@@ -28,11 +28,10 @@ input="$(cat)"
 # fork_repository's `owner` is the upstream repository's owner. Every
 # other write tool requires `owner`.
 if ! owner="$(jq -r '
-  .tool_input as $in
-  | if .tool_name | test("^mcp__github__(create|fork)_repository$")
-    then $in.organization
-    else $in.owner
-    end
+  if .tool_name | test("^mcp__github__(create|fork)_repository$")
+  then .tool_input.organization
+  else .tool_input.owner
+  end
   | . // "" | ascii_downcase' <<<"$input")"; then
   block 'failed to parse PreToolUse JSON.'
 fi
