@@ -135,7 +135,7 @@ reporting the work done:
 2. Then run the `review-prose` skill, where installed, when the diff
    touches prose. It runs second because refactoring changes the prose
    it reads.
-3. Push both skills' commits to the PR branch, then regenerate the PR
+3. Push the skills' commits to the PR branch, then regenerate the PR
    description through `create-pr` so it states the merge state, not
    the rounds.
 
