@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "refactoring",
   "version": "0.1.0",
-  "description": "Refactor a change's code and prose with Fowler's catalogue until a round finds nothing to integrate.",
+  "description": "Refactor a change's code and prose with Fowler's catalogue repeating until a pass finds nothing worth integrating.",
   "author": {
     "name": "Alex Brandt",
     "url": "https://github.com/alunduil"
