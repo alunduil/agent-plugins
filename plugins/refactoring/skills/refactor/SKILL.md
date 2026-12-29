@@ -30,12 +30,13 @@ git diff <merge-base> --
 
 For files the user names, `<merge-base>` is `HEAD` before the first
 round. Outside a report-only run, put its hash in the first round's
-ledger lines; a resumed run reads `git log` back from `HEAD` to that
-line.
+ledger lines (see Record); a resumed run reads `git log` back from
+`HEAD` to that line.
 
 - Refactor only lines the change touches. Files the user names are in
   scope in full. File a smell outside the scope, or a finding whose fix
-  touches a concern the change doesn't address, as a separate issue.
+  touches a concern the change, or the named files, don't address, as a
+  separate issue.
 - Locate the repo's sensors before the first round: the checks it runs
   on a change, such as tests, linters, formatters, and type checkers.
   Look in `.pre-commit-config.yaml`, a `justfile` or `Makefile`, the CI
@@ -62,7 +63,7 @@ anchor on earlier rounds. Brief it with:
 - "Report findings only. Do not edit files."
 - For each finding: file and line, the catalogue entry if one fits,
   the current text, and the replacement. Rank by value, skip matters of
-  taste, and keep the report under 400 words.
+  taste, and keep the findings under 400 words.
 
 Code smells, from Fowler's vocabulary, with the refactorings that fix
 each:
@@ -129,11 +130,11 @@ Apply each integrated finding as one move:
    Dismiss the finding with that failure as its reason.
 3. Commit the move alone, so `git revert` can undo a bad move by itself.
    Name a move after a catalogue entry only when it fits the entry's
-   definition and preserves behaviour; the commit subject then names the
-   entry ("Extract function for the retry backoff"). Any other move's
-   subject states the change plainly. In the commit body, list any other
-   catalogue entries you considered for the move's lines and why you
-   didn't apply them.
+   definition and preserves behaviour, or for prose, meaning; the commit
+   subject then names the entry ("Extract function for the retry
+   backoff"). Any other move's subject states the change plainly. In the
+   commit body, list any other catalogue entries you considered for the
+   move's lines and why you didn't apply them.
 
 ### Record
 
@@ -164,8 +165,9 @@ with its reason. Then list the issues Scope filed and, outside a
 report-only run, the last round's ledger lines.
 
 When writing or regenerating the PR's description, mention a move only
-as a Gotcha, in the `create-pr` skill's format where installed, and only
-where the move's name tells the PR's reviewers something the rest of the
-description doesn't. Leave out any move on lines this PR added, even
+as a Gotcha, a note on what will surprise the PR's reviewers, in the
+`create-pr` skill's format where installed. Mention it only where the
+move's name tells the PR's reviewers something the rest of the
+description doesn't. Leave out any move on lines the PR added, even
 when its name would help: the PR's reviewers never see those lines'
 earlier form.
