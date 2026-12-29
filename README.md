@@ -90,10 +90,10 @@ prek run --all-files
 bats --recursive plugins/*/tests
 ```
 
-`.claude/settings.json` enables every plugin here from the published
-marketplace. Claude Code loads a plugin that only project settings
-enable once it is installed on the machine, so install each one your
-user settings don't enable:
+`.claude/settings.json` enables every plugin in this repo from the
+published `alunduil` marketplace. Claude Code does not load a plugin
+that only project settings enable until that plugin is installed.
+Install each plugin that your user settings do not enable:
 
 ```text
 claude plugin install <plugin>@alunduil -s project
