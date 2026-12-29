@@ -125,8 +125,8 @@ was kept, and why.
 
 - Stop at the first round with nothing to integrate. Fresh reviewers
   keep finding something, so an empty report is not the target.
-- If a commit undoes an earlier round's move, revert that commit, stop,
-  and write the Report.
+- If a move's commit undoes an earlier round's move, revert that commit,
+  stop, and write the Report.
 - A "report only" request skips locating the sensors and stops after
   the first Find and Classify, reporting the findings by class.
 
