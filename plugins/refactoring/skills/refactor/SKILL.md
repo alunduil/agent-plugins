@@ -110,7 +110,7 @@ Apply each integrated finding as one move:
    from the catalogue only when it fits the entry's definition and
    preserves behaviour; its subject names it ("Extract function for the
    retry backoff"). Any other move's subject states the change
-   plainly. Record catalogue entries considered and declined for these
+   plainly. List catalogue entries considered and declined for these
    lines in the commit body.
 
 ### Record
