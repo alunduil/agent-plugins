@@ -113,9 +113,10 @@ Put every finding in one class:
 
 - **Integrate**: it improves the code or prose for its reader, and no
   rule under Dismiss names it.
-- **Reverse**: it undoes a choice the ledger records, or restores a
-  form an earlier commit of the same lines shows (`git log -p
-  <merge-base>..HEAD -- <file>`). Reject it.
+- **Reverse**: it undoes a choice the ledger records, or restores a form
+  an earlier commit of the same lines shows (`git log -p
+  <merge-base>..HEAD -- <file>`). Reject it, even when it would
+  otherwise integrate.
 - **Dismiss**: anything else, with a one-line reason. Dismiss a finding
   that Scope says to file as an issue, citing the issue, or in a
   report-only run giving the issue it would file as its reason. Dismiss
@@ -170,10 +171,10 @@ a report-only run, the last round's ledger lines.
 When writing or regenerating the PR's description, mention a move only
 as a Gotcha, a note on what will surprise the PR's reviewers, in the
 `create-pr` skill's format where installed. Mention it only where the
-move's name tells the PR's reviewers something the rest of the
-description doesn't, and only where the text it changed was as it stood
-where the PR's branch left `<base>` (`git merge-base origin/<base>
-HEAD`): the PR's reviewers see that form in the diff, never a form one
-of the PR's commits wrote. In a branch run every move is on lines one of
-the PR's commits wrote, so the description mentions none of them; each
-is named only in its own commit.
+catalogue entry the move is named after tells the PR's reviewers
+something the rest of the description doesn't, and only where the text
+it changed was as it stood where the PR's branch left `<base>` (`git
+merge-base origin/<base> HEAD`): the PR's reviewers see that form in the
+diff, never a form one of the PR's commits wrote. In a branch run every
+move is on lines one of the PR's commits wrote, so the description
+mentions none of them; each is named only in its own commit.
