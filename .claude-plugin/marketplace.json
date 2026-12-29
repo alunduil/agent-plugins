@@ -9,8 +9,8 @@
   },
   "plugins": [
     {
-      "name": "alunduil-workflow",
-      "source": "./plugins/alunduil-workflow"
+      "name": "milestones",
+      "source": "./plugins/milestones"
     }
   ]
 }

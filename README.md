@@ -8,11 +8,11 @@ In Claude Code:
 
 ```text
 /plugin marketplace add alunduil/agent-plugins
-/plugin install alunduil-workflow@alunduil
+/plugin install milestones@alunduil
 ```
 
 ## Plugins
 
-- `alunduil-workflow`: alunduil's own workflow conventions.
-  `score-milestone` scores a GitHub milestone's key results against
-  their checks.
+- `milestones`: runs GitHub milestones as monthly OKRs.
+  `plan-milestone` writes, assigns, and closes them; `score-milestone`
+  scores their key results against each one's check.

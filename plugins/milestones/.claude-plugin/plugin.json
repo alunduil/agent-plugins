@@ -1,7 +1,7 @@
 {
-  "name": "alunduil-workflow",
+  "name": "milestones",
   "version": "0.1.0",
-  "description": "alunduil's own workflow conventions, such as running GitHub milestones as monthly OKRs.",
+  "description": "Plan, score, and close GitHub milestones as monthly OKRs written to Google's OKR playbook.",
   "author": {
     "name": "Alex Brandt",
     "url": "https://github.com/alunduil"
