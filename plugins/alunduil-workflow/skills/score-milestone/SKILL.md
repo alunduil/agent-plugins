@@ -58,6 +58,10 @@ result's check still fails, the check decides the score.
 When a check can't be run (no access, ambiguous wording, an event
 still pending), say so and propose no score for that key result.
 
+Before the due date, flag a committed objective that can no longer
+credibly reach 1.0, with the key results holding it back. The user
+decides then whether other work moves to deliver it.
+
 ## Propose scores
 
 - Score each key result from its evidence. Use the partial-credit
@@ -87,10 +91,11 @@ measured, without rounding up. Show the user how to read the
 objective's score for its type:
 
 - **Committed:** 1.0 is expected, and anything lower is a miss.
-- **Aspirational:** aspirational objectives are expected to average
-  about 0.7, with high variance. 0.7–1.0 is green, 0.4–0.6 yellow,
-  and 0.0–0.3 red. Compare the score with the month's other
-  aspirational objectives, never judge it alone.
+- **Aspirational:** expect an average around 0.7, with high variance.
+  Judge the score against the month's other aspirational objectives.
+
+Either type reads on the same colour scale: 0.7–1.0 is green, 0.4–0.6
+yellow, and 0.0–0.3 red.
 
 ## Reflect on the result
 

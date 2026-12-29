@@ -1,0 +1,12 @@
+{
+  "name": "vale",
+  "version": "0.1.0",
+  "description": "Configure Vale prose linting and clear a repo's Vale findings.",
+  "author": {
+    "name": "Alex Brandt",
+    "url": "https://github.com/alunduil"
+  },
+  "homepage": "https://github.com/alunduil/agent-plugins",
+  "repository": "https://github.com/alunduil/agent-plugins",
+  "keywords": ["vale", "prose", "linting"]
+}

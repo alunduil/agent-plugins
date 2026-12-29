@@ -1,0 +1,5 @@
+config:
+  # Table rows can't wrap, and code samples are copied verbatim.
+  MD013:
+    tables: false
+    code_blocks: false

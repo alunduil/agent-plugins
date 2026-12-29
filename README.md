@@ -4,15 +4,84 @@ alunduil's Claude Code plugins, installable on any host.
 
 ## Install
 
-In Claude Code:
+In Claude Code, add the marketplace, then install the plugins you
+want:
 
 ```text
 /plugin marketplace add alunduil/agent-plugins
+/plugin install github@alunduil
 /plugin install alunduil-workflow@alunduil
+/plugin install docs@alunduil
+/plugin install vale@alunduil
+/plugin install threat-modeling@alunduil
+/plugin install renovate@alunduil
+/plugin install prek@alunduil
 ```
 
 ## Plugins
 
-- `alunduil-workflow`: alunduil's own workflow conventions.
-  `score-milestone` scores a GitHub milestone's key results against
-  their checks.
+- `github`: `create-issue` files an issue after checking for
+  duplicates, `link-issues` relates issues and PRs with the right kind
+  of link, and `work-issue` checks an issue is still current before
+  starting it. `create-pr` opens a draft PR with a short
+  Summary/Gotchas/Verification body, and `review-pr` reviews a diff for
+  what the repo's linters can't check.
+- `alunduil-workflow`: alunduil's own conventions, such as running
+  GitHub milestones as monthly objectives and key results (OKRs).
+  `plan-milestone` writes, assigns, and closes them; `score-milestone`
+  scores their key results against each one's check. The
+  `require-draft-pr` hook keeps Claude's PRs drafts until alunduil marks
+  them ready: it blocks a GitHub MCP call that opens a PR as ready or
+  marks one ready.
+- `docs`: `write-readme`, `write-contributing`, `write-adr`,
+  `write-changelog`, and `write-docs` audit and write each kind of
+  project document; `write-technical-prose` sets the register they
+  share.
+- `vale`: `configure-vale` sets up or audits a repo's Vale config and
+  works through its findings, with a starter vocabulary in
+  `accept.txt`.
+- `threat-modeling`: `draw-data-flow-diagram` draws a system's data
+  flows and trust boundaries in Mermaid, and `model-threats` walks that
+  diagram through the STRIDE threat categories.
+- `renovate`: `configure-renovate` writes or audits `renovate.json`,
+  checking for dependencies that can never update yet look current.
+- `prek`: the `lint-on-edit` hook runs the repo's prek hooks on each
+  file Claude edits and returns any failure to Claude.
+
+## Naming
+
+Plugins are named after the technology or workflow they cover, except
+`alunduil-workflow`, which holds conventions specific to alunduil. Skills
+and hooks are verb phrases. Codex and Gemini CLI read skills in one
+flat namespace, so names follow these rules:
+
+1. A skill's name is unique across every plugin here and against
+   Claude Code's built-in skills, so it repeats its plugin's noun
+   where needed: `configure-vale` in `vale`.
+2. Names follow the [Agent Skills specification](https://agentskills.io)
+   and avoid Anthropic's reserved words, `claude` and `anthropic`.
+3. A skill's name and description identify it without its plugin.
+4. A name is fixed once published: the directory name is the skill's
+   identity.
+5. A skill depends only on its own files. It names no path under
+   `~/.claude/`, and refers to its supporting files relative to
+   itself.
+6. A skill names a tool by what it does, with the Claude tool as one
+   way to do it: "read the issue (`mcp__github__issue_read`, or `gh
+   api` REST)".
+7. A hook's logic lives in a script under its plugin's `scripts/`;
+   `hooks/hooks.json` only wires the script to Claude Code.
+
+## Develop
+
+`mise install` installs the `prek` and `claude` versions `mise.toml`
+pins. These commands run the checks CI runs:
+
+```text
+prek run --all-files
+bats --recursive plugins/*/tests
+```
+
+Each plugin has two manifests with the same metadata:
+`.claude-plugin/plugin.json` for Claude Code and `plugin.json` for
+[Agent Plugins](https://agent-plugins.org). Edit both.
