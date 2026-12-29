@@ -53,6 +53,8 @@ key results are written or rechecked when its month is planned.
 
   Baselines: <where and when each baseline was measured>
 
+  Grading: <optional: commands, populations, and exclusions a grader needs>
+
   Non-goals: <optional, one line bounding scope>
 
   Exceptions: <optional, `<owner/repo#N>: <reason>` per unplaced blocker>
@@ -114,10 +116,15 @@ Key results are measurable outcomes that prove the objective.
 
 - Each states a measure, its baseline, and its target, so anyone can
   read its progress on any day: `<measure> rises from <baseline> to
-  <target>`. `Baselines:` records where and when each baseline was
-  measured. A finished document, a closed issue, or compliance inside
+  <target>`. Keep it to that one sentence, readable at a glance; put
+  commands, populations, and exclusions on the `Grading:` line.
+  `Baselines:` records where and when each baseline was measured. A
+  finished document, a closed issue, or compliance inside
   a date window isn't a measure of progress; restate it as the count
   or rate it changes.
+- Read each baseline from the repository that manages the thing,
+  such as its Terraform, chezmoi source, or CI configuration, then
+  confirm it on the live system.
 - A verb like consult, help, analyse, or participate marks an
   activity; restate it as what the activity produces.
 - Name the effect a user sees. A release, merge, or launch counts
@@ -158,6 +165,11 @@ also needs every key result to have at least one assigned issue
 driving it, and no assigned issue with an open blocker outside the
 Inbox repositories. Until it does, file the missing issues or make it
 aspirational.
+
+A key result whose path is unknown starts with a spike: an issue that
+finds the path and ends by filing the work or recording why there is
+none. Put that key result in an aspirational objective, or wait for
+the spike's answer before committing to it.
 
 Treat a milestone with no `Type:` line as committed.
 
@@ -245,7 +257,9 @@ At the start of each month:
 4. Give each draft to a fresh subagent with the playbook's text and
    this skill's tests, and none of your reasoning. Ask it for every
    fault, citing the test or playbook passage it fails. Revise and
-   repeat, up to three rounds; then show the user any faults left.
+   repeat, up to three rounds. Stop sooner when a round finds more
+   blocking faults than the one before: the revisions are adding
+   text, not fixing it. Then show the user any faults left.
 5. Show the month's plan to the user per *Presenting milestones*, and
    confirm it before writing it.
 
