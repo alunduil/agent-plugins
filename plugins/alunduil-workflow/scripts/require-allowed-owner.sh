@@ -8,7 +8,9 @@
 # to fail closed.
 #
 # The `matcher` in hooks/hooks.json selects the tools that write; this
-# script checks only the owner they name.
+# script checks only the owner they name. fork_repository is left out:
+# its `owner` is the upstream repository's, and the fork lands in the
+# user's account.
 
 set -euo pipefail
 
@@ -23,9 +25,9 @@ block() {
 
 input="$(cat)"
 
-# Most write tools name the owner in `owner`; create_repository names it
-# in `organization`. A call without either field acts on the
-# authenticated account.
+# The other write tools require `owner`. create_repository takes an
+# optional `organization` instead, and without it creates the
+# repository in the authenticated account.
 if ! owner="$(jq -r '.tool_input.owner // .tool_input.organization // "" | ascii_downcase' <<<"$input")"; then
   block 'failed to parse PreToolUse JSON.'
 fi

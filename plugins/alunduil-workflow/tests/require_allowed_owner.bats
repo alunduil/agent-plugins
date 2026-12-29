@@ -50,7 +50,7 @@ matches() {
   [ "$status" -eq 0 ]
 }
 
-@test "allows create_repository in the user's own account" {
+@test "allows create_repository without an organization" {
   run_fixture create_repo_own_account
   [ "$status" -eq 0 ]
 }
@@ -68,7 +68,7 @@ matches() {
   done
 }
 
-@test "matcher leaves the GitHub MCP read tools alone" {
+@test "matcher leaves read tools and fork_repository alone" {
   for tool in issue_read pull_request_read search_issues \
     list_pull_requests get_file_contents fork_repository; do
     ! matches "mcp__github__$tool"
