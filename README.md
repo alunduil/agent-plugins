@@ -31,3 +31,6 @@ In Claude Code:
 - `vale`: `configure-vale` sets up or audits a repo's Vale config and
   works through its findings, with a starter vocabulary in
   `accept.txt`.
+- `security-modeling`: `draw-data-flow-diagram` draws a system's data
+  flows and trust boundaries in Mermaid, and `model-threats` walks that
+  diagram with STRIDE.

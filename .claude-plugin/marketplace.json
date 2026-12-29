@@ -27,6 +27,10 @@
     {
       "name": "vale",
       "source": "./plugins/vale"
+    },
+    {
+      "name": "security-modeling",
+      "source": "./plugins/security-modeling"
     }
   ]
 }
