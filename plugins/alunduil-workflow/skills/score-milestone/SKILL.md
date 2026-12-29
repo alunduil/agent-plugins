@@ -96,23 +96,26 @@ The due date is the milestone's `due_on`. Once it has passed:
 - A key result whose event didn't happen in its window scores as
   measured, usually 0.0.
 - The objective's score is the mean of all its key results to one
-  decimal, appended to the description: `Scored 0.8.`
-  Write it only once every key result has a score. Ask the user to
-  settle any key result whose check couldn't be run.
+  decimal, appended to the description with the due date: `Scored
+  0.8 on 2026-11-30.` Write it only once every key result has a
+  score. Ask the user to settle any key result whose check couldn't
+  be run.
 - A committed objective below 1.0 adds its postmortem's one-line
-  reason: `Scored 0.8: <reason>.`
-- Replace an existing `Scored` line.
+  reason: `Scored 0.8 on 2026-11-30: <reason>.`
+- The `Scored` line is the month's score, and velocity reads it, so
+  keep it once written. Grading a milestone that stayed open adds a
+  line after it with that month's last day: `Rescored 0.9 on
+  2026-12-31.`
 
 Later months are planned from these scores, so record each as
 measured, without rounding up. Show the user how to read the
 objective's score for its type:
 
-- **Committed:** 1.0 is expected, and anything lower is a miss.
+- **Committed:** 1.0 is expected and reads green; anything lower is a
+  miss and reads red.
 - **Aspirational:** expect an average around 0.7, with high variance.
   Judge the score against the month's other aspirational objectives.
-
-Either type reads on the same colour scale: 0.7–1.0 is green, 0.4–0.6
-yellow, and 0.0–0.3 red.
+  0.7–1.0 is green, 0.4–0.6 yellow, and 0.0–0.3 red.
 
 ## Reflect on the result
 
@@ -121,7 +124,8 @@ After scoring the objective, with the user:
 1. For a committed objective below 1.0, hold a postmortem: what kept
    it from 1.0, and what would make 1.0 reliable next time. It
    improves planning and assigns no blame. Its answer is the
-   `Scored` line's reason.
+   `Scored` line's reason. File an issue for each change it names,
+   with the `create-issue` skill.
 2. Ask the four reflection questions from Doerr's OKR course:
    - Did we accomplish the objective?
    - If not, what obstacles did we face?
