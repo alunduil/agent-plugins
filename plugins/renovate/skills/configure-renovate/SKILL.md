@@ -20,18 +20,16 @@ current: no PR, no error, no `[Updates: ...]` on the dashboard.
 - Change shared policy in the preset's `default.json`. A repo's
   `renovate.json` adds only its own config beside `extends`. Renovate's
   onboarding PR writes the `extends` line for a new repo.
-- Omit `baseBranchPatterns`. Renovate detects it, and it differs per
-  repo (`main` vs `master`).
+- Omit `baseBranchPatterns`. Renovate detects the default branch, which
+  differs per repo (`main` vs `master`).
 - Omit `schedule` unless a repo wants batching. With a bake period the
   PR is already delayed, and Renovate's default `prHourlyLimit` of 2
   rate-limits the rest.
 - `packageRules` and `customManagers` are `mergeable: true`, so preset
-  arrays concatenate with a repo's own rather than replacing them.
-  `labels` and `reviewers` are not mergeable — setting them in a repo
-  replaces the inherited value. `addLabels` merges and appends; `labels`
-  in a shared preset is dropped wholesale by the first repo setting its
-  own.
-- `labels` — default `[]`, so Renovate labels nothing without this. A
+  arrays concatenate with a repo's own. `labels` and `reviewers` are not
+  mergeable: a repo setting either replaces the inherited value
+  wholesale. `addLabels` merges and appends.
+- `labels` — default `[]`: without it, Renovate labels nothing. A
   stale sweep exempting Renovate PRs by label depends on it: closing a
   Renovate PR tells Renovate the version is unwanted and it will not
   re-offer it. `vulnerabilityAlerts` takes no `labels`.
@@ -116,9 +114,9 @@ datasource:
   accepts only two-bound ranges, and the generated rule aborts every
   run. Treat a `false` there as deliberate and look for its tracking
   issue.
-- Do *not* write `internalChecksFilter: "strict"` or
-  `vulnerabilityAlerts: { "minimumReleaseAge": "0 days" }`. Both are
-  already the defaults (`lib/config/options/index.ts`:
+- Omit `internalChecksFilter: "strict"` and
+  `vulnerabilityAlerts: { "minimumReleaseAge": "0 days" }`. Both restate
+  defaults (`lib/config/options/index.ts`:
   `internalChecksFilter` default `strict`; the `vulnerabilityAlerts`
   default object contains `minimumReleaseAge: null`, force-applied over
   the top-level bake).
@@ -127,8 +125,8 @@ datasource:
 
 ## Version pins in scripts
 
-Annotate the pin; do not write a manager per pin. One generic manager
-reads them all, and a new pin needs no config change:
+Annotate each pin and let one generic manager read them all, so a new
+pin needs no config change:
 
 ```bash
 # renovate: datasource=github-releases depName=mikefarah/yq
@@ -145,7 +143,7 @@ YQ_VERSION="v4.53.2"
 }
 ```
 
-- Annotation field order is fixed by the regex: datasource, depName,
+- The regex fixes annotation field order: datasource, depName,
   packageName, versioning, extractVersion, registryUrl. `datasource`,
   `versioning`, `extractVersion` and `registryUrl` are recognised
   capture-group names — no `*Template` fields needed. An out-of-order
@@ -172,8 +170,8 @@ YQ_VERSION="v4.53.2"
   writing a regex.
 - Keep a bespoke manager only where an annotation cannot go: a version
   embedded in a URL (capture `depName` and `currentValue` from the URL
-  itself), or a snippet in user-facing docs where a `# renovate:` line
-  would be copy-pasted by a reader.
+  itself), or a snippet in user-facing docs where a reader would
+  copy-paste a `# renovate:` line.
 - `managerFilePatterns` (renamed from `fileMatch`): bare strings are
   globs; wrap in `/.../` for a regex. Prefer the glob.
 - Validate `matchStrings` against the real files after adding a manager
@@ -197,7 +195,7 @@ run.
 
 - `--strict` — fail on configs that need migration (e.g. `fileMatch` →
   `managerFilePatterns`), not only on outright errors. Neither flag is
-  upstream default; both go in `args`.
+  on by default.
 - `--no-global` — treat the file as repo-level config. Without it the
   validator interprets it as global self-hosted config and misreports
   repo-only fields.
@@ -299,4 +297,5 @@ Renovate opens a "Dependency Dashboard" issue. Read it before assuming a bug:
    its release date, and each tool's pins across workflows; diverging
    versions of one tool mean one pin is unmanaged. A config can pass
    step 4 and still hold a silent stall; only these comparisons show it.
-6. Surface findings before editing. Apply only after scope is agreed.
+6. Surface findings before editing. Apply them once the user agrees the
+   scope.
