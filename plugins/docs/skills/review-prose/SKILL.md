@@ -122,6 +122,8 @@ Instruct every subagent to:
 
 - Give each finding the file and line, the rule it breaks, the
   current text, and the replacement.
+- Report only text that breaks a rule or contradicts another passage.
+  An empty report is a valid result.
 - Rank findings by value, and keep the report under 400 words.
 - Leave alone every choice in the ledger, which the author passes to
   it whole.
@@ -134,13 +136,13 @@ Instruct every subagent to:
 ## Keep a ledger
 
 The ledger lists each choice an earlier round made between two
-wordings that both pass the checklist. A fresh subagent has no memory of
-earlier rounds, so it can switch between such wordings each round:
+wordings that both pass the checklist. A fresh subagent has no memory
+of earlier rounds, so it can switch between such wordings each round:
 widening a claim's scope, then narrowing it, then widening it again.
 The ledger stops that.
 
-- After triage, add one line for each integrated or reversed finding
-  that settled such a choice, such as "the subject of the opening
+- After triage, add one line for each finding that settled such a
+  choice, whatever its class, such as "the subject of the opening
   sentence in `docs/install.md` is the operator".
 - Put the round's ledger lines in that round's commit message body.
   `git log <base>..HEAD` then recovers the ledger after an
@@ -150,15 +152,19 @@ The ledger stops that.
 
 Classify every finding before applying any:
 
-- **Integrate.** Apply it. Two subagents reporting the same problem
-  independently is strong evidence for integrating it.
+- **Integrate.** The current text breaks a checklist rule or
+  contradicts another passage. Apply the finding. Two subagents
+  reporting the same problem independently is strong evidence for
+  integrating it.
 - **Reverse.** It changes a wording the ledger pins, or restores a
   line the branch removed (`git log -p <base>..HEAD -- <file> | grep
   '^-'`). Compare the replacement with every earlier version of the
   sentence. A replacement that restores an earlier version's claim or
-  scope is a reversal, even in different words. Reject the finding and pin
-  the current form in the ledger.
-- **Dismiss.** Reject it with a one-line reason.
+  scope is a reversal, even in different words. Reject the finding and
+  pin the current form in the ledger.
+- **Dismiss.** Reject it with a one-line reason. When the current text
+  already passes and the replacement is another passing wording,
+  dismiss it as a preference and pin the current form in the ledger.
 
 Settle each meaning question from the evidence the claim cites. If the
 evidence doesn't settle it, ask the user. A settled meaning question
