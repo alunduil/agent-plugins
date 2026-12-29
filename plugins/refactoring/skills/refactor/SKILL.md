@@ -19,14 +19,16 @@ the change's prose after this skill runs.
 The input is the checked-out branch's change against its base, or files
 the user names. For a PR, check its branch out first. `<base>` is the
 PR's base branch, or the default branch when the branch has no PR.
-For files the user names, `<merge-base>` is `HEAD` before the first
-round. Get the merge-base and the touched lines:
+Get the merge-base and the touched lines:
 
 ```bash
 git fetch origin <base>
 git merge-base origin/<base> HEAD
 git diff <merge-base> --
 ```
+
+For files the user names, `<merge-base>` is `HEAD` before the first
+round.
 
 - Refactor only lines the change touches. Files the user names are in
   scope in full. File a smell outside the scope, or a finding whose fix
@@ -76,7 +78,7 @@ each:
 - Lazy Element, Speculative Generality, or Middle Man: Inline
   Function, Remove Dead Code, Remove Middle Man.
 - Message Chains: Hide Delegate.
-- Comments that explain a block: Extract Function, Introduce
+- Comments, such as one that explains a block: Extract Function, Introduce
   Assertion.
 
 Prose smells, with the code refactorings that fix each, applied to
@@ -104,7 +106,8 @@ Put every finding in one class:
 - **Reverse**: it restores an earlier form, one the ledger names or one
   an earlier commit of the same lines shows (`git log -p
   <merge-base>..HEAD -- <file>`). Reject it.
-- **Dismiss**: anything else, with a one-line reason. Dismiss an
+- **Dismiss**: anything else, with a one-line reason. Dismiss a
+  finding Scope files as an issue, citing the issue. Dismiss an
   extraction of a function, file, or section unless the extracted
   content would have at least three uses or names an obvious concept.
 
@@ -130,8 +133,8 @@ Apply each integrated finding as one move:
 Add one ledger line per choice the round made: what changed, or what
 was kept, and why. Put the round's ledger lines in the body of its last
 commit, so `git log <merge-base>..HEAD` recovers the ledger after an
-interruption. A round with no commit carries its ledger lines to the
-next commit, or to the Report.
+interruption. A round with no commit is the last; its ledger lines go
+in the Report.
 
 ## Stop
 
