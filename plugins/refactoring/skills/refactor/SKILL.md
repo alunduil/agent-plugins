@@ -44,7 +44,7 @@ anchor on earlier rounds. Brief it with:
 - The reader of each file: who maintains the code, or who reads the
   document and what they already know. Include any format the repo
   requires for that document.
-- The smell map below that fits each file.
+- The code or prose smell list below that fits each file.
 - The settled-decisions ledger, as "don't reverse these".
 - "Report findings only. Do not edit files."
 - For each finding: file and line, the catalogue entry, the current
