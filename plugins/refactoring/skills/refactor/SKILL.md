@@ -11,9 +11,9 @@ each one integrated finding, can expose smells its reviewer could not
 report, so the loop repeats. Claude Code's built-in `/simplify` makes
 one cleanup pass as one set of edits; this skill commits each move alone
 and stops at a fixed point. The `review-pr` skill, where installed,
-judges the same change and reports; this skill changes it. The
-`review-prose` skill, where installed, checks the change's prose after
-this skill runs.
+judges the same change and reports; this skill changes it. Run the
+`review-prose` skill, where installed, after this skill; it checks the
+change's prose.
 
 ## Scope
 
@@ -111,7 +111,7 @@ Put every finding in one class:
 
 - **Integrate**: it improves the code or prose for its reader, and no
   rule under Dismiss names it.
-- **Reverse**: it changes a choice the ledger records, or restores a
+- **Reverse**: it undoes a choice the ledger records, or restores a
   form an earlier commit of the same lines shows (`git log -p
   <merge-base>..HEAD -- <file>`). Reject it.
 - **Dismiss**: anything else, with a one-line reason. Dismiss a
@@ -169,6 +169,6 @@ When writing or regenerating the PR's description, mention a move only
 as a Gotcha, a note on what will surprise the PR's reviewers, in the
 `create-pr` skill's format where installed. Mention it only where the
 move's name tells the PR's reviewers something the rest of the
-description doesn't. Leave out any move on lines the PR added, even
-when its name would help: the PR's reviewers never see those lines'
-earlier form.
+description doesn't, and only where the text it changed was as it stood
+at `<merge-base>`. The PR's reviewers see that form in the diff, never
+a form one of the PR's earlier commits wrote.
