@@ -80,8 +80,8 @@ Prose smells, with the refactorings that fix each:
 - A paragraph doing two jobs: Extract Function.
 - A section or bullet that adds nothing: Inline Function, Remove Dead
   Code.
-- The same fact said twice: Slide Statements to merge them, or Remove
-  Dead Code and link to its one home.
+- The same fact said twice: Slide Statements to merge the statements, or
+  Remove Dead Code and link to the one that remains.
 - One thing under several names: Rename Variable.
 - Chronology tangled with analysis: Split Phase.
 - An unexplained number: Replace Magic Literal.
