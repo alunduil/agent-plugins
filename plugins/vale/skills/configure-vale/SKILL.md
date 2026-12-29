@@ -5,31 +5,30 @@ description: Audit, write, or revise .vale.ini, or work through vale findings on
 
 # Configure Vale
 
-Config keys: <https://vale.sh/docs/keys/>. Current Vale 3.x key set is:
+Vale 3.x config keys, documented at <https://vale.sh/docs/keys/>:
 `BasedOnStyles, BlockIgnores, CommentDelimiters, IgnoredClasses,
 IgnoredScopes, MinAlertLevel, Packages, SkippedScopes, StylesPath,
-TokenIgnores, Transform, Vocab`. Anything else is stale.
+TokenIgnores, Transform, Vocab`. Any other key is stale.
 
-## Comply, don't demote
+## Comply with firing rules
 
-When a loaded rule fires, **rewrite the prose to comply** — don't demote
-or disable the rule. A firing rule is usually a real style nit worth
-adopting; restoring a package default typically costs zero current
-findings and often surfaces a legitimate fix (`Microsoft.Contractions`
-catching `does not` → `doesn't`).
+When a loaded rule fires, **rewrite the prose to comply**. A firing
+rule usually flags a real style nit. Restoring a package default
+typically costs zero current findings and often surfaces a legitimate
+fix, such as `Microsoft.Contractions` catching `does not` → `doesn't`.
 
-Demotion (`= suggestion`), disable (`= NO`), and scoping are the last
-resort, reserved for rules wrong for the writing style itself:
+Demote (`= suggestion`), disable (`= NO`), or scope a rule only as a
+last resort, when it is wrong for the project's writing style:
 
-- `Microsoft.Dashes` wanting tight em-dashes when the project's style
-  uses spaced.
-- `Microsoft.HeadingColons` demanding sentence case after a colon when
-  ADR/Nygard convention differs.
+- `Microsoft.Dashes` wanting tight em-dashes in a project that spaces
+  them.
+- `Microsoft.HeadingColons` demanding sentence case after a colon where
+  the ADR/Nygard convention differs.
 
-Confirm the rule contradicts an intentional style choice before
-silencing it — inconvenience isn't enough. Tuning from the issue framing
-("Vale fights writing, silence the noisy rules") rather than the actual
-per-finding cost is the failure mode this guards against.
+Before silencing a rule, confirm it contradicts an intentional style
+choice; inconvenience isn't enough. Judge each rule by its actual
+per-finding cost, even when the issue frames Vale as noise ("Vale
+fights writing, silence the noisy rules").
 
 ## Defaults
 
@@ -43,54 +42,53 @@ Vocab = <Project>
 BasedOnStyles = Vale, Microsoft, proselint, alex
 ```
 
-- `StylesPath` — relative to `.vale.ini`. `.vale/styles` keeps the tree
+- `StylesPath` — relative to `.vale.ini`; `.vale/styles` keeps the tree
   hidden. Commit `<StylesPath>/config/vocabularies/`; gitignore the
-  auto-downloaded package subdirectories Vale writes under
-  `<StylesPath>/` on `vale sync`. Migration: Vale 2.x put vocabularies
-  under `<StylesPath>/Vocab/`; 3.x moved to
-  `<StylesPath>/config/vocabularies/`.
-- `MinAlertLevel` — `suggestion` (Vale default), `warning`, `error`.
-  Gates **display only**; Vale exits nonzero whenever any error-severity
-  finding exists regardless of this setting. Set it to the lowest level
-  you want printed on interactive `vale .` runs; pass
-  `--minAlertLevel=error` in the lint hook to suppress non-error noise
-  from hook output.
-- `Packages` — comma-separated. Names from `vale-cli/packages`, URLs to
-  a `.zip`, or local paths. Resolvable bare names today: `Microsoft,
+  package subdirectories `vale sync` downloads into `<StylesPath>/`.
+  Vale 3.x reads vocabularies from `<StylesPath>/config/vocabularies/`;
+  Vale 2.x read them from `<StylesPath>/Vocab/`, so migrate that path.
+- `MinAlertLevel` — `suggestion` (Vale default), `warning`, or `error`.
+  Gates **display only**: Vale exits nonzero on any error-severity
+  finding regardless of this setting. Set it to the lowest level to
+  print on interactive `vale .` runs; pass `--minAlertLevel=error` in
+  the lint hook to keep non-error noise out of hook output.
+- `Packages` — comma-separated names from `vale-cli/packages`, URLs to
+  a `.zip`, or local paths. Bare names that resolve: `Microsoft,
   Google, write-good, proselint, Joblint, alex, Readability, RedHat,
   AsciiDoc, OpenShiftAsciiDoc, Elastic, NoAnimalViolence` (style
-  packages), plus `Hugo, MDX` (config packages that teach Vale about
-  non-standard markup, not rule sets). Local files under `<StylesPath>/`
-  override packages; later `Packages` entries override earlier.
-- `Vocab` — see Vocabularies below. References `<Project>` so create the
-  directory plus `accept.txt`/`reject.txt` on greenfield.
-- `[*.md]` `BasedOnStyles` — **without a per-format section, no rules
-  from `Packages` actually run and Vale silently reports zero
-  findings.** Add per format you lint (`[*.{md,mdx}]`, `[*.rst]`). The
-  built-in `Vale` style must be listed for `Vale.Terms`, `Vale.Avoid`,
-  `Vale.Spelling` to fire. Disable individual rules with `Style.Rule =
+  packages), plus `Hugo, MDX` (config packages that teach Vale
+  non-standard markup and carry no rules). Local files under
+  `<StylesPath>/` override packages; later `Packages` entries override
+  earlier ones.
+- `Vocab` — names the `<Project>` vocabulary directory (see
+  Vocabularies). On greenfield, create it with `accept.txt` and
+  `reject.txt`.
+- `[*.md]` `BasedOnStyles` — **without a per-format section, no
+  `Packages` rules run and Vale silently reports zero findings.** Add a
+  section per linted format (`[*.{md,mdx}]`, `[*.rst]`). List the
+  built-in `Vale` style so `Vale.Terms`, `Vale.Avoid`, and
+  `Vale.Spelling` fire. Disable individual rules with `Style.Rule =
   NO`.
 
 ## Choosing Packages
 
-The Defaults set above (`Microsoft, proselint, alex`) suits technical
-docs, READMEs, and Diátaxis pages. For that case add two disables to
-suppress known overlap:
+The Defaults set (`Microsoft, proselint, alex`) suits technical docs,
+READMEs, and Diátaxis pages. Add two disables for its known overlap:
 
 ```ini
 proselint.Cliches = NO    # overlaps Microsoft.Terms
 proselint.Spelling = NO   # Vale.Spelling owns this
 ```
 
-Microsoft beats Google as the default base because
-`Microsoft.Avoid`+`Microsoft.Terms` is a longer banned-term list than
-`Google.WordList`, defaults to `error` on bans (matches the commit-time
-gate), and adds `Adverbs`/`Wordiness` rules Google lacks. Every Google
-rule worth keeping (Passive, Headings, We, FirstPerson, Acronyms,
-Contractions) duplicates a Microsoft one — see Overlaps below.
+Microsoft is the default base over Google. `Microsoft.Avoid` plus
+`Microsoft.Terms` bans more terms than `Google.WordList`, defaults bans
+to `error` to match the commit-time gate, and adds `Adverbs` and
+`Wordiness` rules Google lacks. Every Google rule worth keeping
+(Passive, Headings, We, FirstPerson, Acronyms, Contractions) duplicates
+a Microsoft one (see Known overlaps).
 
 **Long-form prose / blog.** Add `write-good` and `Readability`; disable
-the duplicate Passive.
+the duplicate Passive rule.
 
 ```ini
 Packages = Microsoft, proselint, write-good, alex, Readability
@@ -101,14 +99,16 @@ Microsoft.Passive = NO    # write-good.Passive at warning is the keeper
 Readability.FleschKincaid = YES
 ```
 
-`Readability` adds doc-level grade scoring (per-file, not per-finding);
-thresholds set in-file. `write-good` warns on passive (Microsoft's is
-`suggestion`) and adds unique `ThereIs`/`Weasel` rules. Pair with the
-en_GB Hunspell pattern (Troubleshooting) for British prose.
+`Readability` scores grade level per file, not per finding; set its
+thresholds in-file. `write-good` warns on passive where Microsoft only
+suggests, and adds `ThereIs` and `Weasel` rules no other package has.
+For British prose, pair it with the en_GB Hunspell pattern in
+Troubleshooting.
 
-**Short marketing copy / landing pages.** Google over Microsoft here —
-sentence-case headings fire at `warning`, `Slang`/`Will` rules suit the
-register. Drop proselint (too noisy on brevity-and-punch copy).
+**Short marketing copy / landing pages.** Use Google instead of
+Microsoft: its sentence-case heading rule fires at `warning`, and its
+`Slang` and `Will` rules suit the register. Omit proselint; it's too
+noisy on short, punchy copy.
 
 ```ini
 Packages = Google, alex
@@ -117,8 +117,8 @@ Packages = Google, alex
 BasedOnStyles = Vale, Google, alex
 ```
 
-**Job descriptions (`careers/*.md`).** Joblint adds 14 unique rules
-(`Bro`, `Meritocracy`, `Visionary`, `Benefits`, …) absent elsewhere.
+**Job descriptions (`careers/*.md`).** Joblint adds 14 rules no other
+package has (`Bro`, `Meritocracy`, `Visionary`, `Benefits`, …).
 
 ```ini
 Packages = Microsoft, alex, Joblint
@@ -130,8 +130,8 @@ Joblint.Gendered = NO    # alex.Gendered substitutes; Joblint just blocks
 
 ### Known overlaps
 
-Loading two packages that fire on the same span produces duplicate
-findings under different rule names. Don't load both unless deviating
+Two packages that fire on the same span report duplicate findings under
+different rule names. Load one of each pair unless deviating
 intentionally:
 
 - `Microsoft.Passive` ≈ `Google.Passive` ≈ `write-good.Passive` — same
@@ -141,7 +141,7 @@ intentionally:
 - `Microsoft.Headings` ≈ `Google.Headings` — same scope/match; Google at
   `warning` vs Microsoft's `suggestion`.
 - `Microsoft.Contractions` and `Google.Contractions` both *prefer*
-  contractions (not opposite stances).
+  contractions.
 - `Microsoft.Avoid`/`Terms` ⊃ `Google.WordList`; `proselint.Cliches`
   overlaps both.
 - `Microsoft.GenderBias` ≈ `Google.GenderBias` ≈ `proselint.GenderBias`
@@ -154,68 +154,67 @@ intentionally:
   `[careers/*.md]`.
 - Long-form blog or essays → add `Readability` + `write-good`; disable
   `Microsoft.Passive`.
-- en_GB / en_AU / en_CA prose → see Troubleshooting (vendor Hunspell,
-  disable `Vale.Spelling`).
+- en_GB / en_AU / en_CA prose → vendor a Hunspell dictionary and
+  disable `Vale.Spelling` (see Troubleshooting).
 - Sentence-case headings wanted as blocking, not suggestion → swap
   `Microsoft` for `Google`, or keep Microsoft and lower the lint hook's
   threshold to `--minAlertLevel=warning` for that repo.
 - External contributors with varied English fluency → relax most
-  `proselint.*` rules (they default to `error`); keep `alex` — its
+  `proselint.*` rules (they default to `error`); keep `alex`, whose
   substitution suggestions teach rather than block.
 - Inclusive-language gating only, no voice/tone friction → drop
   Microsoft/Google; load `alex` alone (~11 warnings, all actionable).
-- Per-sentence length nags add noise on non-tutorial prose → disable
-  `Microsoft.SentenceLength`, lean on `Readability` for document-level
+- Sentence-length nags are noise on non-tutorial prose → disable
+  `Microsoft.SentenceLength` and use `Readability` for a document-level
   grade.
 
 ## Scoping & ignores
 
-Default package rules trip on inline code, tables, and technical
-strings. Scope them out without disabling rules wholesale:
+Package rules trip on inline code, tables, and technical strings.
+Exclude that content and keep the rules enabled:
 
 - `IgnoredScopes` — inline HTML tags Vale skips entirely. Defaults to
   `code, tt`. Add `kbd, var` if used.
 - `SkippedScopes` — block HTML tags Vale skips. Defaults to `script,
   style, pre`. Add `figure, blockquote` for untrimmed quoted sources.
-- `BlockIgnores` / `TokenIgnores` — regex escape hatches for block and
-  inline content with no HTML tag, for fenced shell prompts and custom
-  MDX directives. **Markdown, reStructuredText, AsciiDoc, Org only.**
-  Both belong inside a format section; at the top level Vale refuses to
-  start with `E201: 'BlockIgnores' is a syntax-specific option`.
-- `IgnoredClasses` — by HTML class. Useful for rendered output linting.
+- `BlockIgnores` / `TokenIgnores` — regexes for block and inline content
+  that has no HTML tag, such as fenced shell prompts and custom MDX
+  directives. **Markdown, reStructuredText, AsciiDoc, Org only.** Put
+  both inside a format section; at the top level Vale refuses to start
+  with `E201: 'BlockIgnores' is a syntax-specific option`.
+- `IgnoredClasses` — skips by HTML class, for linting rendered output.
 - `CommentDelimiters` — comment markers Vale honours for `<!-- vale off
   -->` directives. Default `<!-- -->`; set to `{/* */}` for MDX where
   HTML comments don't render.
 - `BasedOnStyles` is **additive across sections, not overriding**: a
   child block's `BasedOnStyles = X, Y` doesn't remove `Z` inherited from
-  a broader block's `BasedOnStyles = X, Y, Z`. To silence a package's
-  rules inside a sub-block, disable each rule explicitly
-  (`Readability.LIX = NO`), not by dropping it from the child's list.
-- **Don't lint machine-generated prose.** Auto-managed files
+  a broader block's `BasedOnStyles = X, Y, Z`. To silence a package
+  inside a sub-block, disable each of its rules explicitly
+  (`Readability.LIX = NO`).
+- **Scope out machine-generated prose.** Auto-managed files
   (release-please `CHANGELOG.md`, changesets entries, towncrier
-  fragments) are dense and structured by design. Scope them out with a
-  `[CHANGELOG.md]` block disabling `Readability.*` and the stylistic
-  `Microsoft.*` rules (`Contractions`, `FirstPerson`, `HeadingColons`,
-  `Dashes`).
+  fragments) are dense and structured by design. Add a `[CHANGELOG.md]`
+  block that disables `Readability.*` and the stylistic `Microsoft.*`
+  rules (`Contractions`, `FirstPerson`, `HeadingColons`, `Dashes`).
 
 ### What markdown tokenises as prose
 
-Which fix a finding admits — backticks, vocabulary, or rewording —
-depends on what Vale reads as prose:
+The fix a finding admits (backticks, vocabulary, or rewording) depends
+on what Vale reads as prose:
 
-- **Link text is prose; destinations and autolinks aren't.** A bare path
-  used as link text gets tokenised as words, and hyphens are word
-  boundaries, so
+- **Link text is prose; destinations and autolinks aren't.** Vale
+  tokenises a bare path used as link text into words split at hyphens,
+  so
   `[scripts/truenas-takeout-extract.sh](../scripts/truenas-takeout-extract.sh)`
   fires `Vale.Terms` on `truenas` and `Microsoft.Wordiness` on
-  `extract`. Backticking the link text clears both. Paths need no
-  `BlockIgnores`/`TokenIgnores` entry — the destination was never
-  linted.
-- **YAML frontmatter is prose.** Vale lints `description:` and every
-  other string field. Backticks are literal characters there rather than
-  a code span, so they don't exempt a token, and neither `BlockIgnores`
-  nor `TokenIgnores` reaches the block. Reword the field, or add the
-  term to `accept.txt`.
+  `extract`. Backtick the link text to clear both. Paths need no
+  `BlockIgnores`/`TokenIgnores` entry, because Vale never lints the
+  destination.
+- **YAML frontmatter is prose.** Vale lints every string field,
+  including `description:`. Backticks there are literal characters, not
+  a code span, so they exempt nothing, and neither `BlockIgnores` nor
+  `TokenIgnores` reaches the block. Reword the field or add the term to
+  `accept.txt`.
 
 ## Vocabularies
 
@@ -223,42 +222,39 @@ depends on what Vale reads as prose:
 `<StylesPath>/config/vocabularies/<Project>/`:
 
 - `accept.txt` → `Vale.Terms`.
-- `reject.txt` → `Vale.Avoid`. Flags banned terms.
+- `reject.txt` → `Vale.Avoid`, which flags banned terms.
 
-Both files: one regex per line, case-sensitive, `#` for comments. The
-built-in `Vale` style must be in `BasedOnStyles` for these rules to
-fire.
+Both files take one case-sensitive regex per line, with `#` for
+comments. Both rules need the built-in `Vale` style in `BasedOnStyles`.
 
-Backticked tokens skip `Vale.Terms`, so prefer wrapping a package ID or
-code symbol in backticks (`magpie-root`) over whitelisting the bare
-token in `accept.txt`. Reserve `accept.txt` for terms that appear
+Backticked tokens skip `Vale.Terms`, so backtick package IDs and code
+symbols (`magpie-root`). Reserve `accept.txt` for terms that appear
 unbackticked in prose.
 
-A starter `accept.txt` ships in this skill's directory with
-cross-repo terms (project names, host tooling, languages) and the
-casing convention in its header. Copy it into
-`<StylesPath>/config/vocabularies/<Project>/` on greenfield; extend it
-per project.
+This skill's directory ships a starter `accept.txt` with cross-repo
+terms (project names, host tooling, languages) and the casing
+convention in its header. On greenfield, copy it into
+`<StylesPath>/config/vocabularies/<Project>/` and extend it per
+project.
 
 ### Casing
 
-`Vale.Terms` enforces whatever casing a pattern carries, so the
-canonical form decides which kind a term is:
+`Vale.Terms` enforces the casing a pattern carries, so write each
+pattern from the term's canonical form:
 
 - **Canonical form carries a capital → bare literal.** `TrueNAS`,
   `Diátaxis`, `ADRs?`. A lowercase `diataxis` is then an error.
-- **All-lowercase canonical form → `(?i)`.** The only casing variation
-  such a term meets is its own sentence-initial capital, which is
-  correct English. A literal `pre-commit` turns "Pre-commit hooks must
-  pass" into an error. Fold inflections into the same pattern:
-  `(?i)repos?`.
-- **One entry per term.** Carrying both `alunduil` and `Alunduil` makes
+- **All-lowercase canonical form → `(?i)`.** The term's only casing
+  variant is its sentence-initial capital, which is correct English. A
+  literal `pre-commit` turns "Pre-commit hooks must pass" into an
+  error. Fold inflections into the same pattern: `(?i)repos?`.
+- **One entry per term.** Listing both `alunduil` and `Alunduil` makes
   Vale pick one canonical form and error on every use of the other.
 
 ## Validation (prek)
 
-Two hooks, both `id: vale`. The first runs `vale sync` to install
-declared `Packages`; the second lints.
+Two `id: vale` hooks: the first runs `vale sync` to install the
+declared `Packages`, and the second lints.
 
 ```yaml
 - repo: https://github.com/errata-ai/vale
@@ -271,29 +267,28 @@ declared `Packages`; the second lints.
       args: [--output=line, --minAlertLevel=error]
 ```
 
-- `sync` first — without it, packages declared in `.vale.ini` aren't
-  installed in the hook's cached env and the lint produces zero findings
-  (silent pass that looks clean).
-- **Vendored styles → drop the sync hook.** If the repo commits its
+- Run `sync` first. Without it, the declared packages are missing from
+  the hook's cached env and the lint passes silently with zero
+  findings.
+- **Vendored styles → drop the sync hook.** When the repo commits its
   packages under `<StylesPath>/` and excludes that path from the hooks,
-  `sync` has nothing to fetch — keep only the lint hook.
-- `--minAlertLevel=error` — overrides the file's `warning` default so
-  only errors block commits.
-- `errata-ai/*` repos resolve to `vale-cli/*` on GitHub; vale.sh still
-  publishes `errata-ai/vale` in the canonical example. Both work — match
-  the upstream docs rather than chase the rename in every repo.
-- Pair with `markdownlint-cli2` for prose-heavy repos. Vale catches
-  voice/usage; markdownlint catches structure (heading hierarchy, link
-  syntax). No overlap; wire as separate hooks.
+  `sync` has nothing to fetch.
+- `--minAlertLevel=error` — overrides the file's `warning` level so
+  hook output shows only the errors that block commits.
+- GitHub resolves `errata-ai/*` repos to `vale-cli/*`, and vale.sh's
+  canonical example uses `errata-ai/vale`. Both work; match the
+  upstream docs and leave existing repos' references as they are.
+- For prose-heavy repos, add `markdownlint-cli2` as a separate hook.
+  Vale catches voice and usage; markdownlint catches structure (heading
+  hierarchy, link syntax). They don't overlap.
 
 ## CI gate (diff-aware, reviewdog)
 
-The lint hook's `--minAlertLevel=error` only blocks errors: vale exits
-nonzero solely on error-severity findings, so warnings and suggestions
-accrete silently. To gate warning+ severity *without* a checked-in
-baseline, pipe vale JSON through reviewdog filtered to the lines the PR
-changed. New warnings on touched lines block; main's standing debt is
-ignored.
+Vale exits nonzero only on error-severity findings, so under the lint
+hook's `--minAlertLevel=error` warnings and suggestions accrete
+silently. To gate warnings and errors *without* a checked-in baseline,
+pipe vale JSON through reviewdog filtered to the lines the PR adds. New
+warnings on those lines block; main's standing debt doesn't.
 
 Pipeline: `vale --output=JSON <set>` → `jq` to rdjsonl → `reviewdog
 -f=rdjsonl -filter-mode=added -fail-level=warning`.
@@ -349,87 +344,83 @@ jobs:
                 -reporter=github-pr-check -filter-mode=added -fail-level=warning
 ```
 
-- **Severity map** — `jq` translates vale's
-  `error`/`warning`/`suggestion` to reviewdog's
-  `ERROR`/`WARNING`/`INFO`. `Span[1] + 1` makes the end column exclusive
-  (reviewdog convention).
+- **End column** — reviewdog expects an exclusive end column, hence
+  `Span[1] + 1`.
 - **`-fail-level=warning`** fails on warnings **and** errors.
-  Suggestions map to `INFO`, surface as non-blocking `notice`
-  annotations, and don't fail; a PR whose only changed-line findings are
-  suggestions concludes **`neutral`**, not failure.
-- **`jq -e .` crash guard** — `vale ... || true` swallows vale's exit
-  code so a real crash doesn't masquerade as "no findings". The `jq -e`
-  parse fails the step if `vale.json` isn't valid JSON.
+  Suggestions map to `INFO` and surface as non-blocking `notice`
+  annotations; a PR whose only changed-line findings are suggestions
+  concludes **`neutral`**, not failure.
+- **`jq -e .` crash guard** — `|| true` swallows vale's exit code,
+  which would let a crash pass as "no findings". The `jq -e` parse
+  fails the step if `vale.json` isn't valid JSON.
 - **`pull_request` only** — `-filter-mode=added` needs a diff, and
-  `github-pr-check` needs PR context. Pushes to main keep only the lint
-  hook's error gate; that's intended.
-- **`vale sync`** — drop it when styles are vendored under
-  `<StylesPath>/`; keep it (as a step) only if packages download at CI
-  time.
+  `github-pr-check` needs PR context. Pushes to main rely on the lint
+  hook's error gate alone.
+- **`vale sync`** — add it as a step only when packages download at CI
+  time; styles vendored under `<StylesPath>/` need none.
 - **Reporter choice** — `github-pr-check` writes subtle check-run
   annotations (used above); `github-pr-review` posts visible threaded
-  review comments. Same gate, louder surfacing — pick per repo's review
-  noise tolerance.
+  review comments. Both gate the same way; pick by the repo's tolerance
+  for review noise.
 
 **When warranted:** a check with *both* an exit-code gap (the tool won't
 fail on the severity you care about) *and* real standing debt on main (a
-whole-tree gate would be a wall of pre-existing findings). vale's
-warning/suggestion tiers fit both. Don't bolt it onto a linter that
-already fails on what you care about and runs clean — that's redundant
-double-enforcement.
+whole-tree gate would be a wall of pre-existing findings). Vale's
+warning and suggestion tiers have both. A linter that already fails on
+the severity you care about and runs clean needs only its own gate.
 
 ## Cleanup cascade
 
-Sweep findings low-tier to high-tier: suggestions, then warnings, then
+Sweep findings from low tier to high: suggestions, then warnings, then
 errors. Fixing a suggestion can introduce a new warning or error (a
 reworded passive becomes a long sentence; an em-dash adjacent to a link
-trips `Microsoft.Dashes` via tokenizer normalization). The reverse order
-risks re-introducing what you just cleared. Suggestions resurfacing
-during a later pass is fine; warnings or errors resurfacing isn't. Set
-`MinAlertLevel = suggestion` in-file to see the full backlog on `vale
-.`; keep `--minAlertLevel=error` in the lint hook so the cascade is
-opt-in rather than gating commits.
+trips `Microsoft.Dashes` via tokenizer normalization), so each pass
+catches what the previous one introduced. A suggestion that resurfaces
+during a later pass is acceptable; a warning or error that resurfaces
+isn't. To see the full backlog on `vale .`, set `MinAlertLevel =
+suggestion` in-file; keep `--minAlertLevel=error` in the lint hook so
+the cascade stays opt-in and never gates commits.
 
 ## Troubleshooting
 
-- `vale ls-config` prints the resolved config (StylesPath, loaded
-  styles, per-format sections). First stop for "zero findings but my
-  file is wrong."
-- Zero findings + non-empty `Packages` = forgot `vale sync`, or no
-  `[*.<ext>]` section declares `BasedOnStyles`, or
-  `$XDG_CONFIG_HOME/vale/.vale.ini` is overriding a single-valued key.
-  Global config loads *in addition to* project config; multi-valued keys
-  merge, single-valued get overridden.
-- Excessive findings on a fresh add = `MinAlertLevel = suggestion`
-  loading every nit. Raise to `warning` in-file; keep
+- Start with `vale ls-config` when a file you expect to fail reports
+  zero findings. It prints the resolved config (StylesPath, loaded
+  styles, per-format sections).
+- Zero findings with non-empty `Packages` means `vale sync` never ran,
+  no `[*.<ext>]` section declares `BasedOnStyles`, or
+  `$XDG_CONFIG_HOME/vale/.vale.ini` overrides a single-valued key. Vale
+  loads global config *in addition to* project config: multi-valued
+  keys merge, and the global value of a single-valued key wins.
+- Excessive findings on a fresh setup come from `MinAlertLevel =
+  suggestion` printing every nit. Raise it to `warning` in-file; keep
   `--minAlertLevel=error` in the lint hook.
-- `Packages` name not resolving = wrong casing (`write-good` and `alex`
-  lowercase; `Microsoft`, `Google`, `Joblint`, `Readability`, `RedHat`
-  TitleCase) or it's outside `vale-cli/packages` — switch to a URL.
-- `--filter` accepts a CEL expression for "which rules fired" debugging;
-  `--no-wrap` disables output wrapping for grep/CI piping.
-- **British English (en_GB).** `Vale.Spelling` is en_US. Working
-  pattern: vendor `wooorm/dictionaries` en_GB Hunspell under
+- A `Packages` name that doesn't resolve has the wrong casing
+  (`write-good` and `alex` lowercase; `Microsoft`, `Google`, `Joblint`,
+  `Readability`, `RedHat` TitleCase) or lives outside
+  `vale-cli/packages`; for the latter, use a URL.
+- To debug which rules fired, pass `--filter` a CEL expression. Pass
+  `--no-wrap` when piping output to grep or CI.
+- **British English (en_GB).** `Vale.Spelling` is en_US. Vendor the
+  `wooorm/dictionaries` en_GB Hunspell files under
   `<StylesPath>/Custom/`, declare a `Custom.Spelling` rule extending
-  `spelling` with `dictionaries: [en_GB]`, set `Vale.Spelling = NO` per
-  format. Reference exemplar:
+  `spelling` with `dictionaries: [en_GB]`, and set `Vale.Spelling = NO`
+  per format. Exemplar:
   `~/blog.alunduil.com/.vale/styles/Custom/Spelling.yml`.
 
 ## Procedure
 
-1. Confirm any field you plan to write against
-   `https://vale.sh/docs/keys/<field>/` before editing. Memory and prior
-   commits aren't authoritative — Vale 3.x changed several keys vs 2.x.
+1. Before editing, check each key you plan to write against
+   `https://vale.sh/docs/keys/<field>/`. Memory and prior commits
+   aren't authoritative: Vale 3.x changed several keys from 2.x.
 2. Read `.vale.ini` if present. Note `StylesPath`, declared `Packages`,
    per-format `BasedOnStyles` blocks, and any `Vocab` references.
 3. **Greenfield** — identify the project type (technical docs, long-form
-   prose, marketing copy, job descriptions) and pick the matching recipe
-   from Choosing Packages. Write `.vale.ini` with that recipe; fill
-   `<Project>`. Copy the starter `accept.txt` from this skill's
-   directory into
+   prose, marketing copy, job descriptions) and write `.vale.ini` from
+   the matching Choosing Packages recipe, filling in `<Project>`. Copy
+   the starter `accept.txt` from this skill's directory into
    `<StylesPath>/config/vocabularies/<Project>/`; add an empty sibling
-   `reject.txt`. Add the two-hook entry to `.pre-commit-config.yaml`.
-   Run `vale sync` locally to confirm packages resolve.
+   `reject.txt`. Add the two hooks to `.pre-commit-config.yaml`. Run
+   `vale sync` locally to confirm packages resolve.
 4. **Audit existing** — walk the Defaults block and flag drift:
    - `[*]` instead of `[*.<ext>]` (fires on code files without
      `CommentDelimiters`)
@@ -443,4 +434,4 @@ opt-in rather than gating commits.
    - Packages loaded with known overlap (Microsoft + Google, Microsoft +
      write-good, proselint + write-good) without the duplicate-rule
      disables — see Choosing Packages
-5. Surface findings before editing. Apply only after scope is agreed.
+5. Surface findings and agree on scope before editing.
