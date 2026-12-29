@@ -98,7 +98,7 @@ enable:
 
 ```text
 claude plugin marketplace add alunduil/agent-plugins
-claude plugin install <plugin>@alunduil -s project
+claude plugin install <plugin>@alunduil --scope project
 ```
 
 Each plugin has two manifests with the same metadata:
