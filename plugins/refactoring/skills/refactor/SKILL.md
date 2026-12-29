@@ -50,8 +50,8 @@ Each round has four steps: Find, Classify, Apply, Record.
 Start a fresh read-only reviewer subagent each round, so it doesn't
 anchor on earlier rounds. Brief it with:
 
-- The diff command and the files in scope, with named files read in
-  full.
+- For a branch, the diff command and the touched files. For named
+  files, the files, read in full.
 - The reader of each file: who maintains the code, or who reads the
   document and what they already know. Include any format the repo
   requires for that document.
@@ -137,9 +137,9 @@ Apply each integrated finding as one move:
 ### Record
 
 Add one ledger line per classified finding: what changed, or what was
-kept, and why. Put the round's ledger lines in the body of its last
-commit, so `git log <merge-base>..HEAD` recovers the ledger after an
-interruption. A round with no commit is the last; its ledger lines go
+kept, and why. Add the round's ledger lines to the body of its last
+commit (`git commit --amend`), so `git log <merge-base>..HEAD` recovers
+the ledger after an interruption. A round with no commit is the last; its ledger lines go
 in the Report.
 
 ## Stop
@@ -158,8 +158,8 @@ in the Report.
 For each round, list the findings by class: each integrated move with
 its commit, or in a report-only run with its replacement, each reversal
 with the ledger line or earlier commit it matches, and each dismissal
-with its reason. Then list the issues Scope filed and the last round's
-ledger lines.
+with its reason. Then list the issues Scope filed and, outside a
+report-only run, the last round's ledger lines.
 
 When writing or regenerating the PR's description, mention a move only
 as a Gotcha in the `create-pr` skill's format, where installed, and only
