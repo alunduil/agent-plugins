@@ -29,7 +29,8 @@ git diff <merge-base> --
   another concern, as a separate issue.
 - Locate the repo's sensors before the first round:
   `.pre-commit-config.yaml`, a `justfile` or `Makefile`, the CI
-  workflows, and `CLAUDE.md` or `CONTRIBUTING.md`.
+  workflows, and `CLAUDE.md` or `CONTRIBUTING.md`. Run them once to
+  record which checks already fail.
 
 ## Round
 
