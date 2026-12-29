@@ -90,6 +90,15 @@ prek run --all-files
 bats --recursive plugins/*/tests
 ```
 
+`.claude/settings.json` enables every plugin here from the published
+marketplace. Claude Code loads a plugin that only project settings
+enable once it is installed on the machine, so install each one your
+user settings don't enable:
+
+```text
+claude plugin install <plugin>@alunduil -s project
+```
+
 Each plugin has two manifests with the same metadata:
 `.claude-plugin/plugin.json` for Claude Code and `plugin.json` for
 [Agent Plugins](https://agent-plugins.org). Edit both.
