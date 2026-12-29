@@ -9,7 +9,7 @@ Run Fowler's catalogue (<https://refactoring.com/catalog/>) over a
 change in rounds. A round's moves can expose smells the round could not
 see, so the loop repeats. `/simplify` makes one cleanup pass in one
 change; this skill commits each move alone and stops at a fixed point.
-The `review-pr` skill, where installed, judges the same diff and
+The `review-pr` skill, where installed, judges the same change and
 reports; this skill changes it.
 
 ## Scope
