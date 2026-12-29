@@ -24,9 +24,7 @@ PR's base branch, or the default branch with no PR.
 - Code comments and docstrings in changed source files.
 - Markdown docs, READMEs, ADRs, skill text, and `CLAUDE.md` text.
 - Commit messages: `git log --format='%H%n%B' <base>..HEAD`, leaving
-  out this skill's own "Apply prose review round N" commits. History
-  stays as written, so a commit-message finding goes in the report as
-  text for the squash-merge message.
+  out this skill's own "Apply prose review round N" commits.
 - Names the diff introduces: functions, variables, files, skills,
   workflow and job names.
 
@@ -34,9 +32,6 @@ The PR title and description belong to the `create-pr` skill; run it
 as its own step.
 
 ## Checklist
-
-Paste the `write-technical-prose` rules and this checklist into the
-reviewer's prompt. A reviewer given only a reference misses them.
 
 Belongs in the tree:
 
@@ -83,24 +78,16 @@ Pages:
   control is written in the conditional.
 - Every `#anchor` link resolves after headings change.
 
-Audience:
-
-- AI-targeted text (skills, `CLAUDE.md`, prompts, hooks) loads every
-  relevant turn. Keep it concise, and write it as positive
-  instructions that state the chosen approach without naming the
-  rejected one. A prohibition with no alternative stays negative.
-- Text posted under the user's name in a repo they don't own follows
-  the user's external voice guide when they supply one.
-
 ## Round
 
 Each round runs three subagents in parallel, each new and given no
 earlier round's context, so none anchors on an earlier reading. Every
 subagent reports findings only and edits nothing.
 
-1. **Reviewer.** Give it the scoped files and commit messages and the
-   checklist. If the repo has `.vale.ini`, it runs Vale
-   on the files and reports only the errors, plus the warnings and
+1. **Reviewer.** Give it the scoped files and commit messages. Paste
+   the `write-technical-prose` rules and the checklist into its
+   prompt; a subagent given only a reference misses them. If the repo
+   has `.vale.ini`, it runs Vale on the files and reports only the errors, plus the warnings and
    suggestions it agrees with. Quoted text, such as another program's
    output, stays verbatim.
 2. **Fresh-context reader.** Give it only the prose: extracted
@@ -108,18 +95,24 @@ subagent reports findings only and edits nothing.
    conversation. It reports each passage it can't follow. Prose that
    needs the code to make sense either restates the code or is missing
    context.
-3. **Audience.** Give it the scoped surfaces, the *Audience* rules,
-   and the user's voice guide if they supplied one. It names the
-   reader of each surface: future maintainer, PR reviewer, Claude
-   loading AI-targeted text, or external contributor. It checks each
-   surface against that reader.
+3. **Audience.** Give it the scoped surfaces and the user's voice
+   guide if they supplied one. It names the reader of each surface:
+   future maintainer, PR reviewer, Claude loading AI-targeted text, or
+   external contributor. It checks each surface against that reader,
+   and also:
+   - AI-targeted text (skills, `CLAUDE.md`, prompts, hooks) loads
+     every relevant turn. It is concise, and written as positive
+     instructions that state the chosen approach without naming the
+     rejected one. A prohibition with no alternative stays negative.
+   - Text posted under the user's name in a repo they don't own
+     follows the user's voice guide.
 
-Each finding gives the file and line, the rule it breaks, the current
-text, and the replacement. Ask each subagent to rank findings by value
-and keep its report under 400 words.
+Instruct every subagent to:
 
-Instruct each subagent to:
-
+- Give each finding the file and line, the rule it breaks, the
+  current text, and the replacement.
+- Rank findings by value, and keep the report under 400 words.
+- Leave alone every choice in the ledger, which you pass to it whole.
 - Flag a fix that would change a claim's meaning as a **meaning
   question**, with the evidence the claim cites, instead of proposing
   a rewrite.
@@ -137,8 +130,6 @@ The ledger stops that.
   that chose between two wordings that both pass, such as "the
   subject of the opening sentence in `README.md#install` is the
   plugin".
-- Pass the whole ledger to every later subagent as settled decisions
-  not to reverse.
 - Put the round's ledger lines in that round's commit message body.
   `git log <base>..HEAD` then recovers the ledger after an
   interruption.
@@ -185,6 +176,8 @@ End with:
 - The findings from each subagent, grouped by subagent, with each
   one's classification.
 - The ledger.
+- Integrated commit-message findings, as text for the squash-merge
+  message. History stays as written.
 - Any meaning question still open, with its evidence.
 - Why the loop stopped: the fixed point, or the oscillation that ended
   it.
