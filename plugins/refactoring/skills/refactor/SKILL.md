@@ -7,7 +7,7 @@ description: Improve a change's code and prose with refactorings from Martin Fow
 
 Run Fowler's catalogue (<https://refactoring.com/catalog/>) over a
 change in rounds. One round leaves smells that surface only once its
-refactorings land, so the loop repeats until a round integrates
+moves land, so the loop repeats until a round integrates
 nothing. `/simplify` makes one unnamed cleanup pass; this skill names
 every move and stops at a fixed point. The `review-pr` skill, where
 installed, judges the same diff and reports; this skill changes it.
