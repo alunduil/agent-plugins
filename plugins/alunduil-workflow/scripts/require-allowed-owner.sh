@@ -23,10 +23,10 @@ block() {
 
 input="$(cat)"
 
-# create_repository and fork_repository write to the optional
-# `organization`, or to the authenticated account without it.
-# fork_repository's `owner` names the upstream repository it reads
-# from. Every other write tool requires `owner`.
+# create_repository and fork_repository create the repository in the
+# optional `organization`, or in the authenticated account without it.
+# fork_repository's `owner` is the upstream repository's owner. Every
+# other write tool requires `owner`.
 if ! owner="$(jq -r '
   .tool_input as $in
   | if .tool_name | test("^mcp__github__(create|fork)_repository$")
