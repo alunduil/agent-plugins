@@ -107,12 +107,12 @@ Apply each integrated finding as one move:
 2. Run the repo's sensors. When the move caused a failure, discard its
    uncommitted edits (`git restore <files>`) and dismiss the finding
    with the failure as its reason.
-3. Commit the move alone, so a bad move reverts alone. Name a move
-   from the catalogue only when it fits the entry's definition and
-   preserves behaviour; its subject names it ("Extract function for the
-   retry backoff"). Any other move's subject states the change
-   plainly. List catalogue entries considered and declined for these
-   lines in the commit body.
+3. Commit the move alone, so a bad move reverts alone. Name a move from
+   the catalogue only when it fits the entry's definition and preserves
+   behaviour; its subject names it ("Extract function for the retry
+   backoff"). Any other move's subject states the change plainly. List
+   catalogue entries considered and declined for the move's lines in the
+   commit body.
 
 ### Record
 
