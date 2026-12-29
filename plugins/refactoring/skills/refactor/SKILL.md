@@ -141,4 +141,4 @@ In a PR description, mention a move only as a Gotcha in the `create-pr`
 skill's format, where installed, and only where the move's name tells
 the PR's reviewers something the rest of the description doesn't. Leave
 out of the description any move made against an earlier commit of the
-same PR.
+same PR, even when its name would help.
