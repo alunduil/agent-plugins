@@ -16,6 +16,7 @@ want:
 /plugin install threat-modeling@alunduil
 /plugin install renovate@alunduil
 /plugin install prek@alunduil
+/plugin install refactoring@alunduil
 ```
 
 ## Plugins
@@ -47,6 +48,9 @@ want:
   checking for dependencies that can never update yet look current.
 - `prek`: the `lint-on-edit` hook runs the repo's prek hooks on each
   file Claude edits and returns any failure to Claude.
+- `refactoring`: `refactor` applies Fowler's refactoring catalogue to a
+  change's code and prose, one commit per move, in rounds until a round
+  finds nothing worth integrating.
 
 ## Naming
 
