@@ -87,10 +87,9 @@ measured, without rounding up. Show the user how to read the
 objective's score for its type:
 
 - **Committed:** 1.0 is expected, and anything lower is a miss.
-- **Aspirational:** aspirational objectives are expected to average
-  about 0.7, with high variance. 0.7–1.0 is green, 0.4–0.6 yellow,
-  and 0.0–0.3 red. Compare the score with the month's other
-  aspirational objectives, never judge it alone.
+- **Aspirational:** expect an average around 0.7, with high variance.
+  0.7–1.0 is green, 0.4–0.6 yellow, and 0.0–0.3 red. Judge the score
+  against the month's other aspirational objectives.
 
 ## Reflect on the result
 

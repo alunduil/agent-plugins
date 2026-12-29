@@ -70,7 +70,7 @@ The objective states the outcome at review.
   landed.
 - Names a benefit to someone outside the work: the user at a host, a
   reader, a contributor. Test: could every key result score 1.0 with
-  nobody better off? Then reword it around the benefit.
+  nobody better off? If so, reword it around the benefit.
 - Starts from what that person needs. Maintenance of what the repo
   already does stays out of milestones.
 
@@ -182,8 +182,8 @@ Other groupings use other tools:
 
 A PATCH replaces the whole description. Before one, `diff -u` the
 live description against the one Claude last wrote this session, or
-the new description when there is none. If they differ, show the
-diff and ask: merge the edits in, overwrite, or stop.
+against the new description when Claude hasn't written one. If they
+differ, show the diff and ask: merge the edits in, overwrite, or stop.
 
 ```bash
 inbox_repos() {
