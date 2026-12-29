@@ -25,8 +25,8 @@ git diff <merge-base> --
 ```
 
 - Refactor only lines the change touches. Files the user names are in
-  scope in full. A smell outside them, or a move that touches another
-  concern, becomes a separate issue.
+  scope in full. A smell outside the scope, or a move that touches
+  another concern, becomes a separate issue.
 - Locate the repo's sensors before the first round:
   `.pre-commit-config.yaml`, a `justfile` or `Makefile`, the CI
   workflows, and `CLAUDE.md` or `CONTRIBUTING.md`.
