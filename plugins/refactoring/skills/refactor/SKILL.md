@@ -51,8 +51,8 @@ anchor on earlier rounds. Brief it with:
   text, and the replacement. Rank by value, skip matters of taste, and
   keep the report under 400 words.
 
-Code smells, from Fowler's vocabulary, with the refactorings that
-usually fix each:
+Code smells, from Fowler's vocabulary, with the refactorings that fix
+each:
 
 - Mysterious Name: Rename Variable, Rename Function, Rename Field.
 - Duplicated Code: Extract Function, Slide Statements, Pull Up Method.
@@ -73,7 +73,7 @@ usually fix each:
 - Comments that explain a block: Extract Function, Introduce
   Assertion.
 
-Prose smells, mapped to the refactoring that fixes each:
+Prose smells, with the refactorings that fix each:
 
 - A fact in the wrong section: Slide Statements within a section,
   Move Function across sections.
