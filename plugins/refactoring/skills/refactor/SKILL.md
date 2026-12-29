@@ -30,8 +30,9 @@ git diff <merge-base> --
 
 For files the user names, `<merge-base>` is `HEAD` before the first
 round. Outside a report-only run, put the line `merge-base: <hash>` in
-the first round's ledger lines (see Record); a resumed run reads `git
-log` back from `HEAD` to that line and uses that hash as `<merge-base>`.
+the first round's ledger lines (see Record); a resumed named-files run
+reads `git log` back from `HEAD` to that line and uses that hash as
+`<merge-base>`.
 
 - Refactor only lines the change touches. Files the user names are in
   scope in full. File a smell outside the scope as a separate issue.
@@ -42,7 +43,8 @@ log` back from `HEAD` to that line and uses that hash as `<merge-base>`.
   Look in `.pre-commit-config.yaml`, a `justfile` or `Makefile`, the CI
   workflows, and `CLAUDE.md` or `CONTRIBUTING.md`. Run them once to
   learn which checks already fail.
-- A report-only run changes both bullets above; see Stop.
+- A run is report-only when the user passes "report only". It changes
+  both bullets above; see Stop.
 
 ## Round
 
@@ -170,6 +172,8 @@ as a Gotcha, a note on what will surprise the PR's reviewers, in the
 `create-pr` skill's format where installed. Mention it only where the
 move's name tells the PR's reviewers something the rest of the
 description doesn't, and only where the text it changed was as it stood
-on `<base>`: the PR's reviewers see that form in the diff, never a form
-one of the PR's commits wrote. In a branch run every move is on lines
-one of the PR's commits wrote, so each stays in its own commit.
+where the PR's branch left `<base>` (`git merge-base origin/<base>
+HEAD`): the PR's reviewers see that form in the diff, never a form one
+of the PR's commits wrote. In a branch run every move is on lines one of
+the PR's commits wrote, so the description mentions none of them; each
+is named only in its own commit.
