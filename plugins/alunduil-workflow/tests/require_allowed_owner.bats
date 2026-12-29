@@ -66,7 +66,7 @@ matches() {
 }
 
 @test "blocks fork_repository into another organization" {
-  run_fixture fork_to_other_org
+  run_fixture fork_own_to_other_org
   [ "$status" -eq 2 ]
 }
 
