@@ -130,9 +130,9 @@ was kept, and why. Pass the whole ledger to every later reviewer.
 ## Report
 
 For each round, list the findings by class: each integrated move with
-its commit, each reversal with the ledger line it matches, and each
-dismissal with its reason. Then name any smell left on purpose, with
-the reason.
+its commit, each reversal with the ledger line or earlier commit it
+matches, and each dismissal with its reason. Then name any smell left
+on purpose, with the reason.
 
 In a PR description, mention a move only as a Gotcha in the
 `create-pr` skill's format, where installed, and only where the
