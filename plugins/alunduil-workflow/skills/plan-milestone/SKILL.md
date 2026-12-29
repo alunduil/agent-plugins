@@ -298,8 +298,13 @@ inbox_milestones() {
   done | sort
 }
 
+# Canonical milestones have no Supports: URL (column 3).
 inbox_objectives() {
   inbox_milestones "$1" | awk -F'\t' '$3 == "-"'
+}
+
+inbox_supporting() {
+  inbox_milestones "$1" | awk -F'\t' '$3 != "-"'
 }
 
 milestone_get() {
@@ -307,14 +312,18 @@ milestone_get() {
   gh api "$(sed -E "s#$re#repos/\\1/milestones/\\2#" <<<"$1")"
 }
 
+milestone_patch() {
+  gh api -X PATCH "repos/:owner/:repo/milestones/$1" "${@:2}"
+}
+
 milestone_drift() {
-  inbox_milestones open | awk -F'\t' '$3 != "-"' |
+  inbox_supporting open |
     while IFS=$'\t' read -r _ url canonical_url _; do
       canonical=$(milestone_get "$canonical_url")
       supporting=$(milestone_get "$url")
-      for field in title due_on; do
-        [[ $(jq -r ".$field" <<<"$supporting") == "$(jq -r ".$field" <<<"$canonical")" ]] ||
-          echo "$url: $field differs from $canonical_url"
+      for key in title due_on; do
+        [[ $(jq -r ".$key" <<<"$supporting") == "$(jq -r ".$key" <<<"$canonical")" ]] ||
+          echo "$url: $key differs from $canonical_url"
       done
     done
 }
@@ -331,14 +340,13 @@ gh api repos/:owner/:repo/milestones \
 # Edit a description
 diff -u <(gh api repos/:owner/:repo/milestones/<num> --jq '.description') \
   last-written.md
-gh api -X PATCH repos/:owner/:repo/milestones/<num> \
-  -f description="$(cat description.md)"
+milestone_patch <num> -f description="$(cat description.md)"
 
-# Rename to another month
-gh api -X PATCH repos/:owner/:repo/milestones/<num> \
-  -f title='2026-12: <objective>' -f due_on='2026-12-31T23:59:59Z'
+# Move to another month
+milestone_patch <num> -f title='2026-12: <objective>' \
+  -f due_on='2026-12-31T23:59:59Z'
 
-gh api -X PATCH repos/:owner/:repo/milestones/<num> -f state=closed
+milestone_patch <num> -f state=closed
 ```
 
 Assign an issue with the issue-write tool (`mcp__github__issue_write`,
