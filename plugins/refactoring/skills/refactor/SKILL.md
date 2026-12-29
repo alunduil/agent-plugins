@@ -117,7 +117,7 @@ Apply each integrated finding as one move:
 ### Record
 
 Add one ledger line per choice the round made: what changed, or what
-was kept, and why. Pass the whole ledger to every later reviewer.
+was kept, and why.
 
 ## Stop
 
