@@ -1,14 +1,15 @@
 ---
 name: refactor
-description: Improve a change's code and prose with refactorings from Martin Fowler's catalogue, round after round, until a round finds nothing worth integrating. Use when asked to refactor or improve a PR, a branch's diff, or a document, or to apply Fowler's refactorings. Each round, a fresh reviewer reports smells. Each finding is integrated, rejected as a reversal, or dismissed. Each integrated move is committed alone. Pass "report only" to stop after the first round's findings.
+description: Improve a change's code and prose with refactorings from Martin Fowler's catalogue, round after round, until a round finds nothing worth integrating. Use when asked to refactor or improve a PR, a branch's diff, or a document, or to apply Fowler's refactorings. Each round, a fresh reviewer reports smells. Each finding is integrated, rejected as reversing a settled decision, or dismissed. Each integrated move is committed alone. Pass "report only" to stop after classifying the first round's findings.
 ---
 
 # Refactor
 
 Run Fowler's catalogue (<https://refactoring.com/catalog/>) over a
 change in rounds. A round's moves can expose smells the round could not
-see, so the loop repeats. `/simplify` makes one cleanup pass in one
-change; this skill commits each move alone and stops at a fixed point.
+see, so the loop repeats. Claude Code's built-in `/simplify` makes one
+cleanup pass in one change; this skill commits each move alone and
+stops at a fixed point.
 The `review-pr` skill, where installed, judges the same change and
 reports; this skill changes it. The `review-prose` skill, where
 installed, checks the change's prose after this skill runs.
@@ -27,7 +28,7 @@ git diff <merge-base> --
 
 - Refactor only lines the change touches. Files the user names are in
   scope in full. File a smell outside the scope, or a finding whose fix
-  touches another concern, as a separate issue.
+  touches a concern the change doesn't address, as a separate issue.
 - Locate the repo's sensors before the first round:
   `.pre-commit-config.yaml`, a `justfile` or `Makefile`, the CI
   workflows, and `CLAUDE.md` or `CONTRIBUTING.md`. Run them once to
@@ -47,7 +48,7 @@ anchor on earlier rounds. Brief it with:
   document and what they already know. Include any format the repo
   requires for that document.
 - The code or prose smell list below that fits each file.
-- The settled-decisions ledger, as "don't reverse these".
+- The settled-decisions ledger, as "keep these as they are".
 - "Report findings only. Do not edit files."
 - For each finding: file and line, the catalogue entry, the current
   text, and the replacement. Rank by value, skip matters of taste, and
@@ -108,27 +109,30 @@ Apply each integrated finding as one move:
 
 1. Make the move.
 2. Run the repo's sensors. When a check that passed before the move
-   fails, discard the move's uncommitted edits and delete any files it
-   created (`git restore <files>`, `git clean -f <new files>`) and
-   dismiss the finding with that failure as its reason.
-3. Commit the move alone, so a bad move reverts alone. Name a move after
-   a catalogue entry only when it fits the entry's definition and
-   preserves behaviour; the commit subject then names the entry
-   ("Extract function for the retry backoff"). Any other move's subject
-   states the change plainly. List catalogue entries considered and
-   declined for the move's lines in the commit body.
+   fails, discard the move: restore its edits (`git restore <files>`)
+   and delete the files the move created (`git clean -f <new files>`).
+   Dismiss the finding with that failure as its reason.
+3. Commit the move alone, so `git revert` can undo a bad move by itself.
+   Name a move after a catalogue entry only when it fits the entry's
+   definition and preserves behaviour; the commit subject then names the
+   entry ("Extract function for the retry backoff"). Any other move's
+   subject states the change plainly. List catalogue entries considered
+   and declined for the move's lines in the commit body.
 
 ### Record
 
 Add one ledger line per choice the round made: what changed, or what
-was kept, and why.
+was kept, and why. Put the round's lines in the body of its last
+commit, so `git log <merge-base>..HEAD` recovers the ledger after an
+interruption. A round with no commit carries its lines to the next
+commit, or to the Report.
 
 ## Stop
 
 - Stop at the first round with nothing to integrate. A round whose
   findings are all dismissed or reversed has nothing to integrate.
-- If a move's commit undoes an earlier round's move, revert that commit,
-  stop, and write the Report.
+- If a move's commit undoes an earlier round's move, revert the new
+  commit, stop, and write the Report.
 - A "report only" request skips locating the sensors and stops after
   the first Find and Classify, reporting the findings by class.
 
@@ -141,6 +145,6 @@ filed.
 
 In a PR description, mention a move only as a Gotcha in the `create-pr`
 skill's format, where installed, and only where the move's name tells
-the PR's reviewers something the rest of the description doesn't. Leave
-out of the description any move made against an earlier commit of the
-same PR, even when its name would help.
+the PR's reviewers something the rest of the description doesn't.
+Leave out any move on lines this PR added, even when its name would
+help: the PR's reviewers never see those lines' earlier form.
