@@ -24,7 +24,8 @@ want:
 - `github`: `create-issue` files an issue after checking for
   duplicates, `link-issues` relates issues and PRs with the right kind
   of link, and `work-issue` checks an issue is still current before
-  starting it. `create-pr` opens a draft PR with a short
+  starting it and finishes its PR with `refactor` and `review-prose`
+  where those are installed. `create-pr` opens a draft PR with a short
   Summary/Gotchas/Verification body, and `review-pr` reviews a diff for
   what the repo's linters can't check.
 - `alunduil-workflow`: alunduil's own conventions, such as running
