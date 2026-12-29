@@ -126,6 +126,19 @@ Reuse existing context before creating a branch:
 - Nothing linked: `gh issue develop --checkout <N>` creates and links a
   branch.
 
+## Finish the PR
+
+After the draft PR opens, bring its diff to a fixed point before
+reporting the work done:
+
+1. Run the `refactor` skill, where installed.
+2. Then run the `review-prose` skill, where installed, when the diff
+   touches prose. It runs second because refactoring changes the prose
+   it reads.
+3. Push both skills' commits to the PR branch, then regenerate the PR
+   description through `create-pr` so it states the merge state, not
+   the rounds.
+
 ## Procedure
 
 1. Inspect the issue, its comments, and linked branches and PRs.
@@ -136,3 +149,4 @@ Reuse existing context before creating a branch:
 6. State intent, pick the working branch, and proceed. Commit
    incrementally for multi-step work. Open a draft PR with `Closes #<N>`;
    on a takeover, push to the existing PR's branch instead.
+7. Finish the PR with the refactor and prose-review loops.
