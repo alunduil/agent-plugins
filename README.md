@@ -13,7 +13,7 @@ want:
 /plugin install alunduil-workflow@alunduil
 /plugin install docs@alunduil
 /plugin install vale@alunduil
-/plugin install security-modeling@alunduil
+/plugin install threat-modeling@alunduil
 /plugin install renovate@alunduil
 /plugin install prek@alunduil
 ```
@@ -39,7 +39,7 @@ want:
 - `vale`: `configure-vale` sets up or audits a repo's Vale config and
   works through its findings, with a starter vocabulary in
   `accept.txt`.
-- `security-modeling`: `draw-data-flow-diagram` draws a system's data
+- `threat-modeling`: `draw-data-flow-diagram` draws a system's data
   flows and trust boundaries in Mermaid, and `model-threats` walks that
   diagram through the STRIDE threat categories.
 - `renovate`: `configure-renovate` writes or audits `renovate.json`,

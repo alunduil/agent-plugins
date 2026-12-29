@@ -21,10 +21,6 @@
       "source": "./plugins/vale"
     },
     {
-      "name": "security-modeling",
-      "source": "./plugins/security-modeling"
-    },
-    {
       "name": "renovate",
       "source": "./plugins/renovate"
     },
@@ -35,6 +31,10 @@
     {
       "name": "alunduil-workflow",
       "source": "./plugins/alunduil-workflow"
+    },
+    {
+      "name": "threat-modeling",
+      "source": "./plugins/threat-modeling"
     }
   ]
 }
