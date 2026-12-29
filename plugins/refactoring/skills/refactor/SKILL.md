@@ -82,7 +82,8 @@ Prose smells, with the refactorings that fix each:
   Code.
 - The same fact said twice: Slide Statements to merge the statements, or
   Remove Dead Code and link to the one that remains.
-- One thing under several names: Rename Variable.
+- One thing under several names, an unclear referent, or a metaphor
+  where a plain term exists: Rename Variable.
 - Chronology tangled with analysis: Split Phase.
 - An unexplained number: Replace Magic Literal.
 - A heading with a single child: Inline Function.
