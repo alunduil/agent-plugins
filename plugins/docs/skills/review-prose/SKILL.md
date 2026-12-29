@@ -1,6 +1,6 @@
 ---
 name: review-prose
-description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, Markdown docs, READMEs, ADRs, skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round, and stops when a round has nothing to integrate. Use when asked to review a PR's docs, comments, or prose, or after refactoring a branch.
+description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, Markdown docs, READMEs, ADRs, skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round's fixes, and stops when a round has nothing to integrate. Use when asked to review a PR's docs, comments, or prose, or after refactoring a branch.
 ---
 
 # Review prose
@@ -101,8 +101,9 @@ nothing.
 2. **Fresh-context reader.** Give it only the prose surfaces:
    comments, docstrings, docs, skill text, commit messages, and names,
    with no code and no conversation. It reports each passage it can't
-   follow. Prose that needs the code to make sense either restates the
-   code or is missing context.
+   follow, citing the rule that a reader without the code or the
+   conversation can follow every passage. Prose that needs the code to
+   make sense either restates the code or is missing context.
 3. **Audience.** Give it the surfaces and the user's voice guide if
    they supplied one. It names the reader of each surface: future
    maintainer, PR reviewer, Claude loading AI-targeted text, or
@@ -136,11 +137,12 @@ Instruct every subagent to:
 
 ## Keep a ledger
 
-The ledger lists each choice an earlier round made between two
-wordings that both pass every rule a subagent checks. A fresh
-subagent has no memory of earlier rounds, so it can switch between
-such wordings each round: widening a claim's scope, then narrowing
-it, then widening it again. The ledger stops that.
+The ledger lists each wording an earlier round pinned: a reversal it
+rejected, or a passing alternative it dismissed as a preference. A
+fresh subagent has no memory of earlier rounds, so when two wordings
+both pass, it can switch between them each round: widening a claim's
+scope, then narrowing it, then widening it again. The ledger stops
+that.
 
 - After triage, add one line for each reversed finding and each
   finding dismissed as a preference, such as "the subject of the opening
@@ -183,7 +185,7 @@ is integrated when the claim changes and dismissed when it stands.
 5. If the round changed files, commit it as
    "Apply prose review round N", so one `git revert` undoes it. A
    round that changed no files passes its ledger lines to the next
-   round's commit, or to the report at the fixed point.
+   round's commit, or to the report if the loop stops.
 6. Repeat from step 2 until a round has nothing to integrate. That
    round is the fixed point. Fresh subagents usually report something,
    so count only integrated findings other than commit-message ones.
