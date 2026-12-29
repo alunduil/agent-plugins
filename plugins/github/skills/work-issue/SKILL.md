@@ -128,7 +128,7 @@ Reuse existing context before creating a branch:
 
 ## Finish the PR
 
-After the draft PR opens, bring its diff to a fixed point before
+Once the work is on the PR, bring its diff to a fixed point before
 reporting the work done:
 
 1. Run the `refactor` skill, where installed.
