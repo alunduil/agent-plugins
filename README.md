@@ -34,7 +34,8 @@ want:
   scores each key result against the check it names. The
   `require-draft-pr` hook keeps Claude's PRs drafts until alunduil marks
   them ready: it blocks a GitHub MCP call that opens a PR as ready or
-  marks one ready.
+  marks one ready. The `require-allowed-owner` hook blocks a GitHub MCP
+  write to a repository outside alunduil's account and organizations.
 - `docs`: `write-readme`, `write-contributing`, `write-adr`,
   `write-changelog`, and `write-docs` audit and write each kind of
   project document; `write-technical-prose` sets the register they
