@@ -27,9 +27,9 @@ git diff <merge-base> --
 - Refactor only lines the change touches. Files the user names are in
   scope in full. A smell outside them, or a move that touches another
   concern, becomes a separate issue.
-- Find the repo's sensors before the first round: `.pre-commit-config.yaml`,
-  a `justfile` or `Makefile`, the CI workflows, and `CLAUDE.md` or
-  `CONTRIBUTING.md`.
+- Locate the repo's sensors before the first round:
+  `.pre-commit-config.yaml`, a `justfile` or `Makefile`, the CI
+  workflows, and `CLAUDE.md` or `CONTRIBUTING.md`.
 
 ## Round
 
@@ -124,7 +124,7 @@ was kept, and why. Pass the whole ledger to every later reviewer.
   keep finding something, so an empty report is not the target.
 - If a commit undoes an earlier round's move, revert that commit and
   stop with a report.
-- A "report only" request skips finding the sensors and stops after
+- A "report only" request skips locating the sensors and stops after
   the first Find and Classify, reporting the findings by class.
 
 ## Report
