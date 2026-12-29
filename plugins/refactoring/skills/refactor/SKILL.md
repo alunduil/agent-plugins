@@ -109,10 +109,10 @@ Apply each integrated finding as one move:
    with the failure as its reason.
 3. Commit the move alone, so a bad move reverts alone. Name a move from
    the catalogue only when it fits the entry's definition and preserves
-   behaviour; its subject names it ("Extract function for the retry
-   backoff"). Any other move's subject states the change plainly. List
-   catalogue entries considered and declined for the move's lines in the
-   commit body.
+   behaviour; the commit subject then names the entry ("Extract function
+   for the retry backoff"). Any other move's subject states the change
+   plainly. List catalogue entries considered and declined for the
+   move's lines in the commit body.
 
 ### Record
 
