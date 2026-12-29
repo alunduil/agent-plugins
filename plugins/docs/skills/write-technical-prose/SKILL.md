@@ -6,7 +6,6 @@ description: Apply the documentation-prose register that Vale can't check to ADR
 # Write technical prose
 
 Register for documentation prose: ADRs, how-tos, READMEs, Diátaxis
-Register for documentation prose: ADRs, how-tos, READMEs, Diátaxis
 docs. Blog posts are out of scope — they keep their own register.
 
 Vale enforces mechanics: passive voice, sentence length, wordiness,
