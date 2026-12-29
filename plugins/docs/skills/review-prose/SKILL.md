@@ -160,12 +160,15 @@ Classify every finding before applying any:
   contradicts another passage. Apply the finding. Two subagents
   reporting the same problem independently is strong evidence for
   integrating it.
-- **Reverse.** It changes a wording the ledger pins, or restores a
-  line the branch removed (`git log -p <base>..HEAD -- <file> | grep
-  '^-'`). Compare the replacement with every earlier version of the
-  sentence. A replacement that restores an earlier version's claim or
-  scope is a reversal, even in different words. Reject the finding and
-  pin the current form in the ledger.
+- **Reverse.** The current text passes every rule, and the finding
+  changes a wording the ledger pins or restores a line the branch
+  removed (`git log -p <base>..HEAD -- <file> | grep '^-'`). Compare
+  the replacement with every earlier version of the sentence. A
+  replacement that restores an earlier version's claim or scope is a
+  reversal, even in different words. Reject the finding and pin the
+  current form in the ledger. When the current text breaks a rule,
+  integrate the finding even if it restores an earlier form; step 7
+  then stops the loop.
 - **Dismiss.** Reject it with a one-line reason. When the current text
   already passes and the replacement is another passing wording,
   dismiss it as a preference and pin the current form in the ledger.
