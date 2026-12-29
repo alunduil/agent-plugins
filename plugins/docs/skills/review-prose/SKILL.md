@@ -11,8 +11,7 @@ than documentation. The author has the least distance from the text,
 so fresh subagents review it and the author applies their findings.
 
 Run it after refactoring, since refactoring writes prose: extracted
-functions get docstrings. After any later edit, re-run it over every
-changed file in full.
+functions get docstrings. Run it again after any later edit.
 
 ## Scope
 
@@ -59,7 +58,6 @@ Belongs in the tree:
 
 Sentences:
 
-- Concise: cut filler, restated headings, and closing restatements.
 - Active voice, with the acting system or person as the subject.
   Literal verbs: a control blocks or allows an actor; it doesn't
   "hold" one.
@@ -80,8 +78,7 @@ Pages:
 - One Diátaxis mode per page; the `write-docs` skill makes that call.
 - Apply Fowler's refactorings to prose structure. Link to an argument
   instead of repeating it on another page. Use one term per concept.
-  Move content to the page it serves. Merge a heading with a single
-  child into its parent. Split a paragraph with two topics.
+  Move content to the page it serves.
 - Claims agree across pages and with the evidence they cite. A planned
   control is written in the conditional.
 - Every `#anchor` link resolves after headings change.
@@ -98,9 +95,8 @@ Audience:
 ## Round
 
 Each round runs three subagents in parallel, each new and given no
-earlier round's context, so none anchors on an earlier reading. Give
-every subagent the ledger. Every subagent reports findings only and
-edits nothing.
+earlier round's context, so none anchors on an earlier reading. Every
+subagent reports findings only and edits nothing.
 
 1. **Reviewer.** Give it the scoped files and commit messages and the
    checklist. If the repo has `.vale.ini`, it runs Vale
@@ -116,7 +112,7 @@ edits nothing.
    and the user's voice guide if they supplied one. It names the
    reader of each surface: future maintainer, PR reviewer, Claude
    loading AI-targeted text, or external contributor. It checks each
-   surface against that reader and the *Audience* rules.
+   surface against that reader.
 
 Each finding gives the file and line, the rule it breaks, the current
 text, and the replacement. Ask each subagent to rank findings by value
@@ -172,8 +168,8 @@ evidence doesn't settle it, ask the user.
 3. Triage its findings. Apply the integrated ones.
 4. Run the repo's sensors (formatter, linters, tests), and fix what
    they report.
-5. Commit the round as "Apply prose review round N", with its ledger
-   lines in the body, so it reverts alone.
+5. Commit the round as "Apply prose review round N", so it reverts
+   alone.
 6. Repeat from step 2 until a round has nothing to integrate. That
    round is the fixed point. Fresh reviewers keep finding something,
    so a round with no findings at all is not the target.
