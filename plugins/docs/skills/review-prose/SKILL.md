@@ -87,9 +87,9 @@ subagent reports findings only and edits nothing.
 1. **Reviewer.** Give it the scoped files and commit messages. Paste
    the `write-technical-prose` rules and the checklist into its
    prompt; a subagent given only a reference misses them. If the repo
-   has `.vale.ini`, it runs Vale on the files and reports only the errors, plus the warnings and
-   suggestions it agrees with. Quoted text, such as another program's
-   output, stays verbatim.
+   has `.vale.ini`, it runs Vale on the files and reports only the
+   errors, plus the warnings and suggestions it agrees with. Quoted
+   text, such as another program's output, stays verbatim.
 2. **Fresh-context reader.** Give it only the prose: extracted
    comments, docstrings, docs, and commit messages, with no code and no
    conversation. It reports each passage it can't follow. Prose that
