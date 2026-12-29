@@ -32,17 +32,13 @@ each rule's source or the reason it departs.
 
 ## Find the milestones
 
-The user gives a milestone URL or title. Search for a title across
-the repositories owned by `alunduil`, `dungeon-studio`, and
-`qua-world`. For a weekly check-in or a month-end grade with no
-milestone named, take every open objective titled with the current
-month from plan-milestone's `inbox_objectives open`.
+Find milestones with the functions in plan-milestone's
+*Operations*:
 
-- List an owner's repositories: `gh api --paginate
-  "users/<owner>/repos?per_page=100&type=owner"`. Skip archived
-  repositories and those with issues disabled.
-- List a repository's milestones: `gh api --paginate
-  "repos/<owner>/<repo>/milestones?state=all&per_page=100"`.
+- **A URL or title the user gives:** search `inbox_milestones all`.
+- **A weekly check-in or month-end grade with no milestone named:**
+  take every objective in `inbox_objectives open` titled with the
+  current month.
 
 A description starting `Supports: <URL>` marks a supporting milestone,
 and the URL names its canonical milestone. The canonical milestone's
@@ -88,7 +84,8 @@ postmortem.
 
 ## Propose scores
 
-Propose scores on the due date's day or after.
+Grade on the due date's day or after; the due date is the milestone's
+`due_on`. This section and *Grade the objective* run then.
 
 - Score each key result from its evidence. Use the partial-credit
   rule the milestone states; otherwise score the share of the
@@ -99,8 +96,6 @@ Propose scores on the due date's day or after.
 - Replace an existing score. Leave each key result's text unchanged.
 
 ## Grade the objective
-
-The due date is the milestone's `due_on`. On that day or after:
 
 - A key result whose measure hasn't moved scores as measured,
   usually 0.0.
