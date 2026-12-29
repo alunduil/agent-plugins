@@ -16,11 +16,10 @@ References:
 - <https://learn.microsoft.com/en-us/archive/blogs/larryosterman/threat-modeling-again-stride-mitigations>
   — mitigation classes.
 
-A threat model answers what an attacker can do to a design, before the
-design ships. STRIDE is the categorisation that turns that open
-question into a finite checklist: for a given design the threats are
-static, so walking every element against the categories that apply to
-it terminates.
+A threat model answers what an attacker can do to a design before it
+ships. STRIDE turns that open question into a finite checklist: a
+design's threats are static, so walking every element against the
+categories that apply to it terminates.
 
 Work from the design. Engineers know their own system better than they
 know what an attacker wants from it, and the element walk reaches the
@@ -28,10 +27,10 @@ same threats without that guess.
 
 ## Input
 
-The model is a data flow diagram with trust boundaries drawn. Its
+The input is a data flow diagram with trust boundaries drawn. Its
 element list is the enumeration checklist and its element names are the
-threat table's row keys, so the diagram has to exist first — invoke the
-`draw-data-flow-diagram` skill when it doesn't.
+threat table's row keys. Without one, invoke the
+`draw-data-flow-diagram` skill first.
 
 ## Categories
 
@@ -46,7 +45,7 @@ threat table's row keys, so the diagram has to exist first — invoke the
 
 ## Element types
 
-Which categories a DFD element is subject to. Enumerate these and stop:
+Enumerate only these categories for each DFD element type:
 
 | Element type | Categories |
 | --- | --- |
@@ -58,8 +57,8 @@ Which categories a DFD element is subject to. Enumerate these and stop:
 An external entity can be a person: impersonate one and they can deny
 having acted, while the rest lies outside the system's reach. Stores
 and flows are passive, holding no privilege to elevate. A store
-carries repudiation because logs live in stores: flooding one is how a
-repudiation attack succeeds, and one is usually the mitigation.
+carries repudiation because logs live in stores: flooding a log is how
+a repudiation attack succeeds, and a log is usually the mitigation.
 
 ## Mitigations
 
@@ -74,15 +73,15 @@ Where to start per category:
 | Denial of service | Access control against deletion, filter rules, disk and CPU quotas, high-availability design |
 | Elevation of privilege | Input validation first, then access control and permission checks |
 
-Validation added as a tampering mitigation can itself deny service —
-rejecting corrupt input has to leave the component running.
+Validation added against tampering can itself deny service: reject
+corrupt input and keep the component running.
 
 ## Rules
 
 Coverage:
 
-- Analyse every element in the DFD. One held out of scope records why,
-  in the same table.
+- Analyse every element in the DFD. Record why any element is held out
+  of scope, in the same table.
 - Every element × category pair from *Element types* gets a row,
   including the pairs that turn out to be nothing. A missing row is
   indistinguishable from an oversight.
@@ -92,10 +91,10 @@ Fields:
 
 - **Element** names match the DFD exactly. They are the join between
   the two documents.
-- **Threat** on a dismissed pair carries the reason — the record that
-  the category got considered.
+- **Threat** on a dismissed pair carries the reason, recording that the
+  category was considered.
 - **Priority** is High, Medium, or Low against what the system's owner
-  would actually stop to fix, not absolute severity. A dismissed pair
+  would stop to fix, not absolute severity. A dismissed pair
   carries none.
 - **Mitigation** is the concrete mechanism, chosen from the class in
   *Mitigations*. `Mitigated` requires one.
@@ -128,9 +127,9 @@ One table per DFD level, rows in the diagram's element order:
 
 `docs/explanation/threat-model-<system>.md`, linking to the DFD file it
 walks. A threat model explains a system, so it is a Diátaxis
-explanation and the `write-docs` skill owns the surrounding prose. It
-stays a separate document from the DFD: the diagram answers how the
-system works, the model answers what can go wrong with it.
+explanation and the `write-docs` skill owns the surrounding prose. Keep
+it separate from the DFD: the diagram answers how the system works, the
+model what can go wrong with it.
 
 ## Procedure
 
@@ -142,8 +141,8 @@ Model:
 2. Reconcile the diagram against the code before trusting it as a
    checklist. List the system's entry points, persisted state, and
    outbound calls, and map each to an element. One that maps to nothing
-   is a missing element, and a missing element is a whole column of
-   threats nobody enumerated — send it back to `draw-data-flow-diagram`.
+   is a missing element, hiding a whole column of unenumerated threats;
+   send it back to `draw-data-flow-diagram`.
 3. Take each element in diagram order. For each category *Element
    types* gives it, ask what an attacker positioned outside the nearest
    trust boundary could do.

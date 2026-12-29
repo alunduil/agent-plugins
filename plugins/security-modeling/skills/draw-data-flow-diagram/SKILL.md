@@ -12,9 +12,9 @@ References:
 - <https://www.visual-paradigm.com/guide/data-flow-diagram/what-is-data-flow-diagram/>
   — drawing rules, balancing.
 
-A DFD shows where data moves and what transforms it. Sequencing belongs
-in a flowchart, object structure in UML; a DFD carries neither. Control
-signals are not data — leave them out.
+A DFD shows where data moves and what transforms it. Leave out
+sequencing (a flowchart's job), object structure (UML's), and control
+signals, which are not data.
 
 ## Input
 
@@ -31,7 +31,7 @@ lacks, add it to the register.
 
 ## Components
 
-Four, and only four:
+Exactly four:
 
 | Component | Is | Gane–Sarson | Yourdon/DeMarco | Mermaid |
 | --- | --- | --- | --- | --- |
@@ -93,10 +93,9 @@ Currency:
 
 ## Output
 
-Mermaid `flowchart`, fenced inline in the markdown document. Renders on
-GitHub with no export step and no tool to install. Classic node shapes
-only — the `A@{ shape: ... }` extended syntax needs a Mermaid version
-the renderer may not have.
+Mermaid `flowchart`, fenced inline in the markdown document. GitHub
+renders it with no export step or install. Use classic node shapes; the
+renderer may predate the extended `A@{ shape: ... }` syntax.
 
 ```mermaid
 flowchart LR
@@ -119,9 +118,9 @@ DFDs for security work, where crossing one is the finding: one
 
 ## Location
 
-A DFD explains a system, so it is a Diátaxis explanation — under
-`docs/explanation/`, and the `write-docs` skill owns the surrounding
-prose. Keep every level of one system's DFD in one file, each level
+A DFD explains a system, so file it as a Diátaxis explanation under
+`docs/explanation/`; the `write-docs` skill owns the surrounding prose.
+Keep every level of one system's DFD in one file, each level
 under its own heading, so balancing is checkable in a single read.
 
 ## Procedure
