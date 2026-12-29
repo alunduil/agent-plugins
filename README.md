@@ -11,7 +11,7 @@ want:
 /plugin marketplace add alunduil/agent-plugins
 /plugin install github-issues@alunduil
 /plugin install pull-requests@alunduil
-/plugin install milestones@alunduil
+/plugin install alunduil-workflow@alunduil
 /plugin install docs@alunduil
 /plugin install vale@alunduil
 /plugin install security-modeling@alunduil
@@ -30,9 +30,10 @@ want:
   what the repo's linters can't check. The `require-draft-pr` hook
   keeps Claude's PRs drafts: it blocks a GitHub MCP call that opens a PR
   as ready or marks one ready.
-- `milestones`: runs GitHub milestones as monthly objectives and key
-  results (OKRs). `plan-milestone` writes, assigns, and closes them;
-  `score-milestone` scores their key results against each one's check.
+- `alunduil-workflow`: alunduil's own conventions, such as running
+  GitHub milestones as monthly objectives and key results (OKRs).
+  `plan-milestone` writes, assigns, and closes them; `score-milestone`
+  scores their key results against each one's check.
 - `docs`: `write-readme`, `write-contributing`, `write-adr`,
   `write-changelog`, and `write-docs` audit and write each kind of
   project document; `write-technical-prose` sets the register they
@@ -50,7 +51,8 @@ want:
 
 ## Naming
 
-Plugins are named after the technology or workflow they cover. Skills
+Plugins are named after the technology or workflow they cover, except
+`alunduil-workflow`, which holds conventions specific to alunduil. Skills
 and hooks are verb phrases. Codex and Gemini CLI read skills in one
 flat namespace, so names follow these rules:
 

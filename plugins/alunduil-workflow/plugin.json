@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
-  "name": "milestones",
+  "name": "alunduil-workflow",
   "version": "0.1.0",
-  "description": "Plan, score, and close GitHub milestones as monthly objectives and key results, following Google's OKR playbook.",
+  "description": "alunduil's own workflow conventions, such as running GitHub milestones as monthly objectives and key results (OKRs).",
   "author": {
     "name": "Alex Brandt",
     "url": "https://github.com/alunduil"

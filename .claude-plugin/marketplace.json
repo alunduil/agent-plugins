@@ -9,10 +9,6 @@
   },
   "plugins": [
     {
-      "name": "milestones",
-      "source": "./plugins/milestones"
-    },
-    {
       "name": "github-issues",
       "source": "./plugins/github-issues"
     },
@@ -39,6 +35,10 @@
     {
       "name": "prek",
       "source": "./plugins/prek"
+    },
+    {
+      "name": "alunduil-workflow",
+      "source": "./plugins/alunduil-workflow"
     }
   ]
 }
