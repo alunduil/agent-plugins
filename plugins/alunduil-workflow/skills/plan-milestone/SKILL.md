@@ -34,7 +34,9 @@ key results are written or rechecked when its month is planned.
 - **Title:** `YYYY-MM: <objective>` — e.g. `2026-11: Secrets resolve
   from 1Password on every host`. The month prefix ranks and filters;
   the objective reads in issue sidebars.
-- **Due date:** last day of the ranked month.
+- **Due date:** last day of the ranked month. To move an objective to
+  another month, change the month prefix and the due date on its
+  canonical and every supporting milestone.
 - **Description:**
 
   ```markdown
@@ -80,9 +82,7 @@ milestone and a supporting milestone in each other repository.
 
   - [ ] <this repository's contribution> rises from <baseline> to <target>.
 
-  Partial credit is the share of the distance covered from baseline to target.
-
-  Baselines: <where and when each baseline was measured>
+  <Partial credit and Baselines lines as in Shape>
   ```
 
 The canonical key results grade the objective. A supporting
@@ -181,9 +181,9 @@ milestones, so a blocker outside them hides the ranked work.
 
 ## Velocity
 
-The limit counts distinct objectives across every Inbox repository,
-since they share one person's capacity. A
-supporting milestone counts toward its canonical one.
+Capacity counts distinct objectives across every Inbox repository,
+since they share one person's time. A supporting milestone counts
+toward its canonical one.
 
 - The month's capacity is its throughput: the mean number of
   objectives closed per month over the last three months, or the
@@ -235,11 +235,9 @@ At the start of each month:
 
 1. Run the velocity check, and size the month per *Velocity*.
 2. Take the objectives carried from last month, then the
-   highest-ranked candidates, until committed objectives use most of
-   the capacity and all of them together somewhat exceed it, per
-   *Velocity*. Rename each taken objective's milestones to this
-   month, with this month's last day as the due date. A carried
-   objective's `Scored` line keeps last month's score.
+   highest-ranked candidates, until the plan meets *Velocity*. Move
+   each taken objective to this month. A carried objective's `Scored`
+   line keeps last month's score.
 3. Set each objective's type, and write its key results or recheck
    existing ones, until they pass every test in *Writing the
    objective*, *Writing key results*, and *Committed or
@@ -259,10 +257,9 @@ propose a rewrite only when it carries into the next month.
 
 Run on the month's last day or after.
 
-1. Rename each later-ranked objective whose issues all closed this
-   month to this month, with this month's last day as the due date.
-   Then grade every objective titled with this month with the
-   `score-milestone` skill.
+1. Move each later-ranked objective whose issues all closed this
+   month to this month. Then grade every objective titled with this
+   month with the `score-milestone` skill.
 2. List the open issues in the canonical and supporting milestones.
    Close the objective's milestones only when there are none.
    Otherwise leave them open with their issues in place, and carry
@@ -362,9 +359,6 @@ milestone *number*, not the title.
    meets *Velocity*, surface that before creating it.
 3. Assign issues per *Assigning issues*. Place their open blockers
    per *Blockers*.
-4. Each week, check in with the `score-milestone` skill. When a
-   committed objective can no longer credibly reach 1.0 by its due
-   date, tell the user that week with the options: move other work,
-   or accept the miss and its postmortem. Run the drift check after
-   editing a canonical milestone.
+4. Each week, check in with the `score-milestone` skill. Run the
+   drift check after editing a canonical milestone.
 5. At month end, follow *Month end*.

@@ -82,8 +82,9 @@ writes nothing to the milestone. For each objective, report:
 - The issues to work first this week, by the ranking.
 
 Flag a committed objective that can no longer credibly reach 1.0,
-with the key results holding it back. The user decides then whether
-other work moves to deliver it.
+with the key results holding it back, that week. Give the user the
+options: move other work to deliver it, or accept the miss and its
+postmortem.
 
 ## Propose scores
 
