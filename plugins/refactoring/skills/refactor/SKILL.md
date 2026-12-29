@@ -112,7 +112,8 @@ Put every finding in one class:
   form an earlier commit of the same lines shows (`git log -p
   <merge-base>..HEAD -- <file>`). Reject it.
 - **Dismiss**: anything else, with a one-line reason. Dismiss a
-  finding Scope files as an issue, citing the issue. Dismiss an
+  finding Scope files as an issue, citing the issue, or in a report-only
+  run giving "outside the scope" as its reason. Dismiss an
   extraction of a function, file, or section unless the extracted
   content would have at least three uses or names an obvious concept.
 
@@ -144,7 +145,8 @@ in the Report.
 ## Stop
 
 - Stop at the first round with nothing to integrate. A round whose
-  findings are all dismissed or reversed has nothing to integrate.
+  findings are all dismissed or rejected as reversals has nothing to
+  integrate.
 - If a move's commit undoes an earlier round's move, a reversal
   Classify missed, revert the new commit, stop, and write the Report.
 - A "report only" request skips locating the sensors and stops after the
