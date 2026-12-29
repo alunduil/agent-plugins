@@ -12,7 +12,7 @@ report, so the loop repeats. Claude Code's built-in `/simplify` makes
 one cleanup pass as one set of edits; this skill commits each move alone
 and stops at a fixed point. The `review-pr` skill, where installed,
 judges the same change and reports; this skill changes it. Run the
-`review-prose` skill, where installed, after this skill; it checks the
+`review-prose` skill, where installed, after this skill to check the
 change's prose.
 
 ## Scope
@@ -31,7 +31,7 @@ git diff <merge-base> --
 For files the user names, `<merge-base>` is `HEAD` before the first
 round. Outside a report-only run, put its hash in the first round's
 ledger lines (see Record); a resumed run reads `git log` back from
-`HEAD` to that line.
+`HEAD` to that line and uses its hash as `<merge-base>`.
 
 - Refactor only lines the change touches. Files the user names are in
   scope in full. File a smell outside the scope, or a finding whose fix
@@ -114,9 +114,9 @@ Put every finding in one class:
 - **Reverse**: it undoes a choice the ledger records, or restores a
   form an earlier commit of the same lines shows (`git log -p
   <merge-base>..HEAD -- <file>`). Reject it.
-- **Dismiss**: anything else, with a one-line reason. Dismiss a
-  finding Scope files as an issue, citing the issue, or in a report-only
-  run giving "outside the scope" as its reason. Dismiss an
+- **Dismiss**: anything else, with a one-line reason. Dismiss a finding
+  that Scope says to file as an issue, citing the issue, or in a
+  report-only run giving "outside the scope" as its reason. Dismiss an
   extraction of a function, file, or section unless the extracted
   content would have at least three uses or names an obvious concept.
 
