@@ -62,11 +62,11 @@ each:
   with Query, Split Loop.
 - Long Parameter List or Data Clumps: Introduce Parameter Object,
   Preserve Whole Object.
-- Divergent Change or tangled stages: Split Phase, Move Function.
+- Divergent Change, such as tangled stages: Split Phase, Move Function.
 - Shotgun Surgery or Feature Envy: Move Function, Move Field,
   Combine Functions into Class.
-- Primitive Obsession or magic values: Replace Primitive with Object,
-  Replace Magic Literal.
+- Primitive Obsession, such as magic values: Replace Primitive with
+  Object, Replace Magic Literal.
 - Repeated Switches: Replace Conditional with Polymorphism.
 - Loops: Replace Loop with Pipeline.
 - Lazy Element, Speculative Generality, or Middle Man: Inline
