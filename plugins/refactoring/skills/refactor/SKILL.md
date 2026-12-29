@@ -93,8 +93,7 @@ Put every finding in one class:
 - **Integrate**: it improves the change for its reader.
 - **Reverse**: it restores an earlier form, one the ledger names or one
   an earlier version of the same lines shows
-  (`git log -p <merge-base>..HEAD -- <file>`). Reject it and pin the
-  choice in the ledger.
+  (`git log -p <merge-base>..HEAD -- <file>`). Reject it.
 - **Dismiss**: anything else, with a one-line reason. Dismiss an
   extraction of a function, file, or section before its third use,
   unless it names an obvious concept.
