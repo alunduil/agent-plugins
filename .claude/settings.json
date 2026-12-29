@@ -1,0 +1,20 @@
+{
+  "extraKnownMarketplaces": {
+    "alunduil": {
+      "source": {
+        "source": "github",
+        "repo": "alunduil/agent-plugins"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "alunduil-workflow@alunduil": true,
+    "docs@alunduil": true,
+    "github@alunduil": true,
+    "prek@alunduil": true,
+    "refactoring@alunduil": true,
+    "renovate@alunduil": true,
+    "threat-modeling@alunduil": true,
+    "vale@alunduil": true
+  }
+}
