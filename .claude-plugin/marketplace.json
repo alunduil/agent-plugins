@@ -35,6 +35,10 @@
     {
       "name": "renovate",
       "source": "./plugins/renovate"
+    },
+    {
+      "name": "prek",
+      "source": "./plugins/prek"
     }
   ]
 }

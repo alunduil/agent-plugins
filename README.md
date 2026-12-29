@@ -36,3 +36,5 @@ In Claude Code:
   diagram with STRIDE.
 - `renovate`: `configure-renovate` writes or audits `renovate.json`,
   checking for dependencies that can never update yet look current.
+- `prek`: the `lint-on-edit` hook runs the repo's prek hooks on each
+  file Claude edits and returns any failure to Claude.
