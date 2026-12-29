@@ -1,6 +1,6 @@
 ---
 name: work-issue
-description: Pick up an existing GitHub issue in the checked-out repo — implement from scratch or take over an in-flight PR. Use when asked to work, take, implement, fix, or close issue #N. Confirms relevance before coding (comments, recent commits, linked PRs and branches), surfaces a go/no-go on staleness, then commits incrementally.
+description: Pick up an existing GitHub issue in the checked-out repo — implement from scratch or take over an in-flight PR. Use when asked to work, take, implement, fix, or close issue #N. Confirms relevance before coding (comments, recent commits, linked PRs and branches), surfaces a go/no-go on staleness, commits incrementally, then finishes the PR with the refactor and review-prose skills.
 ---
 
 # Work issue
@@ -132,9 +132,8 @@ Once the work is on the PR, bring its diff to a fixed point before
 reporting the work done:
 
 1. Run the `refactor` skill, where installed.
-2. Run the `review-prose` skill, where installed, when the diff
-   touches prose. It runs second because refactoring changes the prose
-   it reads.
+2. Run the `review-prose` skill, where installed. It runs second
+   because refactoring changes the prose `review-prose` reads.
 3. Push the skills' commits to the PR branch, then regenerate the PR
    description through `create-pr` so it states the merge state, not
    the skills' review rounds.
