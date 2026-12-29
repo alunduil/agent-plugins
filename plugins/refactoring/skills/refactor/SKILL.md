@@ -34,9 +34,9 @@ ledger lines (see Record); a resumed run reads `git log` back from
 `HEAD` to that line and uses its hash as `<merge-base>`.
 
 - Refactor only lines the change touches. Files the user names are in
-  scope in full. File a smell outside the scope, or a finding whose fix
-  touches a concern the change, or the named files, don't address, as a
-  separate issue.
+  scope in full. File a smell outside the scope as a separate issue.
+  File a finding the same way when its fix touches a concern the
+  change, or the named files, don't address.
 - Locate the repo's sensors before the first round: the checks it runs
   on a change, such as tests, linters, formatters, and type checkers.
   Look in `.pre-commit-config.yaml`, a `justfile` or `Makefile`, the CI
@@ -116,8 +116,8 @@ Put every finding in one class:
   <merge-base>..HEAD -- <file>`). Reject it.
 - **Dismiss**: anything else, with a one-line reason. Dismiss a finding
   that Scope says to file as an issue, citing the issue, or in a
-  report-only run giving "outside the scope" as its reason. Dismiss an
-  extraction of a function, file, or section unless the extracted
+  report-only run giving the issue it would file as its reason. Dismiss
+  an extraction of a function, file, or section unless the extracted
   content would have at least three uses or names an obvious concept.
 
 ### Apply
@@ -155,7 +155,7 @@ its ledger lines go in the Report.
   with this round's ledger lines.
 - A "report only" request skips locating the sensors and stops after the
   first Find and Classify, reporting the findings by class. It lists
-  findings outside the scope in place of filing issues.
+  the issues it would file in place of filing them.
 
 ## Report
 
