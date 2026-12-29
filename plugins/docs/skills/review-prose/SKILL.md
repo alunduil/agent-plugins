@@ -1,26 +1,27 @@
 ---
 name: review-prose
-description: Review and rewrite every piece of prose a branch or PR introduces or changes — code comments, docstrings, Markdown docs, READMEs, ADRs, skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round, and stops at a fixed point or on oscillation. Use when asked to review a PR's docs, comments, or prose, or after refactoring a branch.
+description: Review and rewrite every piece of prose a branch or PR introduces or changes — code comments, docstrings, Markdown docs, READMEs, ADRs, skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round, and stops when a round has nothing to apply or a fix undoes an earlier round. Use when asked to review a PR's docs, comments, or prose, or after refactoring a branch.
 ---
 
 # Review prose
 
 Vale checks mechanics. This skill checks what Vale can't: register,
 redundancy with the code, and whether a sentence is history rather
-than documentation. The author has the least distance from the text,
-so fresh subagents review it and the author applies their findings.
+than documentation. An author rereading their own text sees what they
+meant to write, so fresh subagents review it and the author applies
+their findings.
 
 Run it after refactoring, since refactoring writes prose: extracted
 functions get docstrings. Run it again after any later edit.
 
 ## Enumerate the surfaces
 
-Enumerate every surface from the branch; never sample. `<base>` is the
+Enumerate every surface from the branch. `<base>` is the
 PR's base branch, or the default branch with no PR.
 
 - Files: `git diff --name-only <base>...HEAD`. Review each changed file
-  in full, not only its changed lines: a sentence the diff didn't
-  touch can stop passing once its neighbours change.
+  in full: a sentence the diff didn't touch can stop passing once its
+  neighbours change.
 - Code comments and docstrings in changed source files.
 - Markdown docs, READMEs, ADRs, skill text, and `CLAUDE.md` text.
 - Commit messages: `git log --format='%H%n%B' <base>..HEAD`, leaving
@@ -28,8 +29,8 @@ PR's base branch, or the default branch with no PR.
 - Names the diff introduces: functions, variables, files, skills,
   workflow and job names.
 
-The PR title and description belong to the `create-pr` skill; run it
-as its own step.
+The PR title and description are out of scope; the `create-pr` skill
+in the `github` plugin writes them.
 
 ## Checklist
 
@@ -70,12 +71,13 @@ Sentences:
 
 Pages:
 
-- One Diátaxis mode per page; the `write-docs` skill makes that call.
-- Apply Fowler's refactorings to prose structure. Link to an argument
+- One Diátaxis mode per page; the `write-docs` skill picks the mode.
+- Apply [Fowler's refactorings](https://refactoring.com/catalog/) to
+  prose structure. Link to an argument
   instead of repeating it on another page. Use one term per concept.
   Move content to the page it serves.
 - Claims agree across pages and with the evidence they cite. A planned
-  control is written in the conditional.
+  feature or safeguard is written in the conditional ("would block").
 - Every `#anchor` link resolves after headings change.
 
 ## Run a round
@@ -85,16 +87,16 @@ earlier round's context, so none anchors on an earlier reading. Every
 subagent reports findings only and edits nothing.
 
 1. **Reviewer.** Give it the surfaces. Paste the `write-technical-prose`
-   rules and the checklist into its prompt; a subagent given only a
-   reference misses them. If the repo has `.vale.ini`, it runs Vale on
+   rules and the checklist into its prompt; a subagent given only the
+   skills' names misses them. If the repo has `.vale.ini`, it runs Vale on
    the files and reports only the errors, plus the warnings and
    suggestions it agrees with. Quoted text, such as another program's
    output, stays verbatim.
-2. **Fresh-context reader.** Give it only the prose: extracted
-   comments, docstrings, docs, and commit messages, with no code and no
-   conversation. It reports each passage it can't follow. Prose that
-   needs the code to make sense either restates the code or is missing
-   context.
+2. **Fresh-context reader.** Give it only the prose surfaces:
+   comments, docstrings, docs, skill text, commit messages, and names,
+   with no code and no conversation. It reports each passage it can't
+   follow. Prose that needs the code to make sense either restates the
+   code or is missing context.
 3. **Audience.** Give it the surfaces and the user's voice guide if
    they supplied one. It names the reader of each surface: future
    maintainer, PR reviewer, Claude loading AI-targeted text, or
@@ -121,15 +123,16 @@ Instruct every subagent to:
 
 ## Keep a ledger
 
-A fresh subagent has no memory of earlier rounds. When two wordings
+The ledger lists the choices rounds have settled between two wordings
+that both pass. A fresh subagent has no memory of earlier rounds. When two wordings
 both pass the checklist, it can switch between them each round:
 widening a claim's scope, then narrowing it, then widening it again.
 The ledger stops that.
 
 - After triage, add one line for each integrated or reversed finding
   that chose between two wordings that both pass, such as "the
-  subject of the opening sentence in `README.md#install` is the
-  plugin".
+  subject of the opening sentence in `docs/install.md` is the
+  operator".
 - Put the round's ledger lines in that round's commit message body.
   `git log <base>..HEAD` then recovers the ledger after an
   interruption.
@@ -140,11 +143,12 @@ Classify every finding before applying any:
 
 - **Integrate.** Apply it. Two subagents reporting the same problem
   independently is strong evidence for integrating it.
-- **Reverse.** It restores an earlier form. That form is either one the
-  ledger names, or one the removed lines in the branch's history
-  match: `git log -p <base>..HEAD -- <file> | grep '^-'`. Compare the
-  replacement with every earlier version of the sentence; a near
-  match counts. Reject it and pin the current form in the ledger.
+- **Reverse.** It restores an earlier form: one the ledger names, or
+  a line the branch removed (`git log -p <base>..HEAD -- <file> | grep
+  '^-'`). Compare the replacement with every earlier version of the
+  sentence. A replacement that restores an earlier version's claim or
+  scope counts, even in different words. Reject the finding and pin
+  the current form in the ledger.
 - **Dismiss.** Reject it with a one-line reason.
 
 Settle each meaning question from the evidence the claim cites. If the
@@ -152,19 +156,22 @@ evidence doesn't settle it, ask the user.
 
 ## Procedure
 
-1. Enumerate the surfaces. Ask the user for their external voice guide
-   if any surface is posted under their name in a repo they don't own.
+1. Enumerate the surfaces. If the branch is for a repo the user doesn't
+   own, ask them for their voice guide.
 2. Run a round.
-3. Triage its findings. Apply the integrated ones.
+3. Triage its findings. Apply the integrated ones. Record integrated
+   commit-message findings for the report instead; they don't count
+   toward step 6.
 4. Run the repo's sensors (formatter, linters, tests), and fix what
    they report.
 5. Commit the round as "Apply prose review round N", so it reverts
    alone.
 6. Repeat from step 2 until a round has nothing to integrate. That
-   round is the fixed point. Fresh subagents keep finding something,
-   so a round with no findings at all is not the target.
-7. Stop early, and report, when a round integrates a rewrite of a
-   sentence that an earlier round changed.
+   round is the fixed point. Fresh subagents always report something,
+   so count only integrated findings.
+7. Stop early, after committing, when a fix applied this round turns
+   out to restore a wording an earlier round replaced. That is
+   oscillation; report it.
 
 ## Report the result
 

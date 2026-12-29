@@ -36,8 +36,9 @@ want:
 - `docs`: `write-readme`, `write-contributing`, `write-adr`,
   `write-changelog`, and `write-docs` audit and write each kind of
   project document; `write-technical-prose` sets the register they
-  share. `review-prose` runs fresh subagents over a branch's comments,
-  docs, commit messages, and names until a round has nothing to fix.
+  share. `review-prose` reviews the comments, docs, commit messages,
+  and names a branch changes, commits each round's fixes, and stops
+  when a round has nothing left to fix.
 - `vale`: `configure-vale` sets up or audits a repo's Vale config and
   works through its findings, with a starter vocabulary in
   `accept.txt`.
