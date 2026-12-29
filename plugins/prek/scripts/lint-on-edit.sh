@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# PostToolUse hook: run prek on the just-edited file so lint
-# failures surface immediately instead of piling up at commit time.
+# PostToolUse hook: run prek on the just-edited file, so a lint failure
+# surfaces at the edit that caused it.
 #
-# Exit 0 = silent pass / nothing to do; exit 2 surfaces stderr to
-# Claude as feedback for the next turn. Parse failures exit 0 — we
-# lose lint coverage rather than loop on infrastructure noise.
+# Exit 0 = pass, or nothing to lint; exit 2 shows stderr to Claude on
+# its next turn. Unparseable input exits 0, so a broken payload skips
+# linting without blocking every edit.
 
 set -euo pipefail
 
@@ -23,8 +23,8 @@ repo_root="$(git -C "$(dirname "$file_path")" rev-parse --show-toplevel 2>/dev/n
 
 if ! output="$(cd "$repo_root" && prek run --files "$file_path" 2>&1)"; then
   cat >&2 <<EOF
-prek reported issues on $file_path (some hooks may have auto-fixed —
-re-read the file before continuing):
+prek reported issues on $file_path. Some hooks may have fixed the
+file; re-read it before continuing:
 
 $output
 EOF

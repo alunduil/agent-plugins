@@ -7,9 +7,8 @@ description: Audit, write, or revise docs under `docs/` (or repo equivalent) whe
 
 Reference: <https://diataxis.fr>
 
-The four modes are the meta-framework the artifact skills sit inside.
-This skill forces the mode pick the artifact skills assume. Pick one
-mode per document *before* writing; a doc that needs two modes is two
+The four modes frame every other documentation skill. Pick one mode
+per document *before* writing; a doc that needs two modes is two
 documents.
 
 ## Cheapest layer first
@@ -27,9 +26,9 @@ that no closer layer holds.
 ## Defer to the artifact skills
 
 `write-readme`, `write-contributing`, `write-adr`, and `write-changelog`
-own their specific artifacts. This skill owns the meta-mode for
-everything else under `docs/`. When both could apply, the artifact
-skill wins — a README is a README, not a "reference doc."
+own their specific artifacts; pick a mode for everything else under
+`docs/`. When both could apply, the artifact skill wins — a README is
+a README, not a "reference doc."
 
 ## Pick the mode
 
@@ -123,5 +122,4 @@ Smell test before writing: is the reader *learning*, *doing*,
 3. Draft against that mode's shape; check the draft against its
    anti-patterns before claiming done.
 4. On an *edit*, first classify the existing doc's mode, then flag any
-   prose that belongs to a different mode (the drift this skill exists
-   to catch).
+   prose that belongs to a different mode.

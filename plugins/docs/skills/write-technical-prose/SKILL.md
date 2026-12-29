@@ -1,6 +1,6 @@
 ---
 name: write-technical-prose
-description: Apply the register for documentation prose — ADRs, how-tos, READMEs, Diátaxis docs — that Vale can't see. Cut rhetorical contrast, decorative metaphor, inflated diction, and sentences present for rhythm; keep one idea per sentence with the point in the opener; name the reader and scope before writing. Use when writing or revising documentation prose, or reviewing it for register.
+description: Apply the documentation-prose register that Vale can't check to ADRs, how-tos, READMEs, and Diátaxis docs. Cut rhetorical contrast, decorative metaphor, inflated diction, and sentences present for rhythm; keep one idea per sentence with the point in the opener; name the reader and scope before writing. Use when writing or revising documentation prose, or reviewing it for register.
 ---
 
 # Write technical prose

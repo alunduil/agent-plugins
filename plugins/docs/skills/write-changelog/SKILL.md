@@ -8,10 +8,10 @@ description: Audit, write, or update CHANGELOG.md following Keep a Changelog 1.1
 References: <https://keepachangelog.com/en/1.1.0/>,
 <https://semver.org/>, <https://pvp.haskell.org/>.
 
-This skill maintains a hand-curated KAC. It detects auto-managed setups
-and steps aside; it never proposes adopting tooling. Cutting a release
-(tagging, version-file edits) is out of scope — bootstrap and
-review-against-commits only.
+Maintain a hand-curated Keep a Changelog (KAC) file. Where an
+auto-managed setup exists, defer to it, and leave tooling choices to
+the repo. Bootstrap the file and review it against commits; cutting a
+release (tagging, version-file edits) is out of scope.
 
 ## Defer to auto-tooling
 

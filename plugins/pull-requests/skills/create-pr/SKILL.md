@@ -29,7 +29,7 @@ branch=$(git branch --show-current)
 # Existing PR for this branch?
 gh api repos/:owner/:repo/pulls \
   --jq ".[] | select(.head.ref==\"$branch\") | {number, state, url}"
-# What this PR actually contains.
+# Commits in this PR.
 git log --oneline main..HEAD
 # Iterating? Read the current title and body.
 gh api repos/:owner/:repo/pulls/<N> --jq '{title, body}'

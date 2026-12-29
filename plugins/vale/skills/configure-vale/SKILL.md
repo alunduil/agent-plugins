@@ -317,7 +317,7 @@ jobs:
     steps:
       - uses: actions/checkout@<sha> # v6
       - name: Install vale
-        # However the repo pins vale; no `vale sync` if styles are vendored.
+        # Install vale the way the repo pins it; skip `vale sync` if styles are vendored.
         run: |
           mkdir -p "$HOME/.local/bin"
           script/install/vale --bin-dir "$HOME/.local/bin"

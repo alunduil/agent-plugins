@@ -6,9 +6,8 @@
 # Other non-zero is non-blocking, so parse failures exit 2 explicitly
 # to fail closed.
 #
-# hooks/hooks.json's `matcher` regex pre-filters; the case statement
-# below is the authoritative gate (don't delete it in favor of the
-# matcher).
+# The case statement below is the authoritative gate; the `matcher` in
+# hooks/hooks.json only pre-filters.
 
 set -euo pipefail
 

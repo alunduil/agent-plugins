@@ -22,16 +22,17 @@ want:
 ## Plugins
 
 - `github-issues`: `create-issue` files an issue after checking for
-  duplicates, `link-issues` picks and applies the right relationship,
-  and `work-issue` checks an issue is still current before starting it.
+  duplicates, `link-issues` relates issues and PRs with the right kind
+  of link, and `work-issue` checks an issue is still current before
+  starting it.
 - `pull-requests`: `create-pr` opens a draft PR with a short
   Summary/Gotchas/Verification body, and `review-pr` reviews a diff for
   what the repo's linters can't check. The `require-draft-pr` hook
-  blocks a GitHub MCP call that would open a PR as ready, or mark one
-  ready.
-- `milestones`: runs GitHub milestones as monthly OKRs.
-  `plan-milestone` writes, assigns, and closes them; `score-milestone`
-  scores their key results against each one's check.
+  keeps Claude's PRs drafts: it blocks a GitHub MCP call that opens a PR
+  as ready or marks one ready.
+- `milestones`: runs GitHub milestones as monthly objectives and key
+  results (OKRs). `plan-milestone` writes, assigns, and closes them;
+  `score-milestone` scores their key results against each one's check.
 - `docs`: `write-readme`, `write-contributing`, `write-adr`,
   `write-changelog`, and `write-docs` audit and write each kind of
   project document; `write-technical-prose` sets the register they
@@ -41,7 +42,7 @@ want:
   `accept.txt`.
 - `security-modeling`: `draw-data-flow-diagram` draws a system's data
   flows and trust boundaries in Mermaid, and `model-threats` walks that
-  diagram with STRIDE.
+  diagram through the STRIDE threat categories.
 - `renovate`: `configure-renovate` writes or audits `renovate.json`,
   checking for dependencies that can never update yet look current.
 - `prek`: the `lint-on-edit` hook runs the repo's prek hooks on each
@@ -49,9 +50,9 @@ want:
 
 ## Naming
 
-Plugins are named after the technology or workflow they cover, and
-skills and hooks are verb phrases. The names leave room for Codex and
-Gemini CLI, which read skills in one flat namespace:
+Plugins are named after the technology or workflow they cover. Skills
+and hooks are verb phrases. Codex and Gemini CLI read skills in one
+flat namespace, so names follow these rules:
 
 1. A skill's name is unique across every plugin here and against
    Claude Code's built-in skills, so it repeats its plugin's noun
@@ -72,10 +73,14 @@ Gemini CLI, which read skills in one flat namespace:
 
 ## Develop
 
-`mise install` provides `prek` and `claude` at the versions
-`mise.toml` pins. `prek run --all-files` runs every check CI runs
-except the hook tests, which run with `bats --recursive
-plugins/*/tests`. Each plugin has two manifests carrying the same
-metadata: `.claude-plugin/plugin.json` for Claude Code and
-`plugin.json` for [Agent Plugins](https://agent-plugins.org). Edit
-both.
+`mise install` installs the `prek` and `claude` versions `mise.toml`
+pins. These commands run the checks CI runs:
+
+```text
+prek run --all-files
+bats --recursive plugins/*/tests
+```
+
+Each plugin has two manifests with the same metadata:
+`.claude-plugin/plugin.json` for Claude Code and `plugin.json` for
+[Agent Plugins](https://agent-plugins.org). Edit both.

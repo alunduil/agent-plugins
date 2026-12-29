@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "vale",
   "version": "0.1.0",
-  "description": "Configure Vale prose linting and work a repo's Vale findings down from suggestion to error.",
+  "description": "Configure Vale prose linting and clear a repo's Vale findings.",
   "author": {
     "name": "Alex Brandt",
     "url": "https://github.com/alunduil"

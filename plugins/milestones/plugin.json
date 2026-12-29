@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "milestones",
   "version": "0.1.0",
-  "description": "Plan, score, and close GitHub milestones as monthly OKRs written to Google's OKR playbook.",
+  "description": "Plan, score, and close GitHub milestones as monthly objectives and key results, following Google's OKR playbook.",
   "author": {
     "name": "Alex Brandt",
     "url": "https://github.com/alunduil"
