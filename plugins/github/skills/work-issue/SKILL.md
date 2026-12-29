@@ -128,15 +128,15 @@ Reuse existing context before creating a branch:
 
 ## Finish the PR
 
-Once the work is on the PR, bring its diff to a fixed point before
-reporting the work done:
+Once the work is on the PR, run each skill below to its fixed point
+before reporting the work done:
 
 1. Run the `refactor` skill, where installed.
 2. Run the `review-prose` skill, where installed. It runs second
    because refactoring changes the prose `review-prose` reads.
 3. Push the skills' commits to the PR branch, then regenerate the PR
-   description through `create-pr` so it states the merge state, not
-   the skills' review rounds.
+   description through `create-pr` so the description states the merge
+   state, not the skills' review rounds.
 
 ## Procedure
 
