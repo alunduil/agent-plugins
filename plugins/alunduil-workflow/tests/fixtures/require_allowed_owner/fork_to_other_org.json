@@ -1,0 +1,12 @@
+{
+  "session_id": "0193abcd-1234-7890-abcd-ef0123456789",
+  "cwd": "/home/alunduil/alunduil-chezmoi",
+  "hook_event_name": "PreToolUse",
+  "tool_use_id": "toolu_01ABCDEF",
+  "tool_name": "mcp__github__fork_repository",
+  "tool_input": {
+    "owner": "alunduil",
+    "repo": "agent-plugins",
+    "organization": "octo-org"
+  }
+}

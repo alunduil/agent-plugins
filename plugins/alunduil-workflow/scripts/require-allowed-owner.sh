@@ -1,16 +1,14 @@
 #!/usr/bin/env bash
 # PreToolUse hook: the GitHub MCP tools that write may target only
 # repositories owned by alunduil's account and organizations. This hook
-# doesn't see `gh` in Bash.
+# doesn't check `gh` commands run through Bash.
 #
 # Exit 0 = allow; exit 2 = block (per Claude Code's hook protocol).
 # Other non-zero is non-blocking, so parse failures exit 2 explicitly
 # to fail closed.
 #
 # The `matcher` in hooks/hooks.json selects the tools that write; this
-# script checks only the owner they name. fork_repository is left out:
-# its `owner` is the upstream repository's, and the fork lands in the
-# user's account.
+# script checks only the owner they write to.
 
 set -euo pipefail
 
@@ -25,10 +23,17 @@ block() {
 
 input="$(cat)"
 
-# The other write tools require `owner`. create_repository takes an
-# optional `organization` instead, and without it creates the
-# repository in the authenticated account.
-if ! owner="$(jq -r '.tool_input.owner // .tool_input.organization // "" | ascii_downcase' <<<"$input")"; then
+# create_repository and fork_repository write to the optional
+# `organization`, or to the authenticated account without it.
+# fork_repository's `owner` names the upstream repository it reads
+# from. Every other write tool requires `owner`.
+if ! owner="$(jq -r '
+  .tool_input as $in
+  | if .tool_name | test("^mcp__github__(create|fork)_repository$")
+    then $in.organization
+    else $in.owner
+    end
+  | . // "" | ascii_downcase' <<<"$input")"; then
   block 'failed to parse PreToolUse JSON.'
 fi
 
@@ -40,4 +45,4 @@ done
 
 owner_list="$(printf '%s, ' "${allowed_owners[@]}")"
 block "only the user writes to repositories owned by $owner." \
-  'Give the user the text to post instead. To track an upstream change, file an issue in a repository owned by one of: '"${owner_list%, }"'.'
+  'Ask the user to make this change instead. To track an upstream change, file an issue in a repository owned by one of: '"${owner_list%, }"'.'

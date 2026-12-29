@@ -55,6 +55,21 @@ matches() {
   [ "$status" -eq 0 ]
 }
 
+@test "allows fork_repository of another owner's repository into the authenticated account" {
+  run_fixture fork_other_to_own_account
+  [ "$status" -eq 0 ]
+}
+
+@test "allows fork_repository into qua-world" {
+  run_fixture fork_other_to_qua_world
+  [ "$status" -eq 0 ]
+}
+
+@test "blocks fork_repository into another organization" {
+  run_fixture fork_to_other_org
+  [ "$status" -eq 2 ]
+}
+
 @test "blocks on malformed JSON" {
   run_fixture malformed
   [ "$status" -eq 2 ]
@@ -63,14 +78,14 @@ matches() {
 @test "matcher selects the GitHub MCP tools that write" {
   for tool in issue_write add_issue_comment create_pull_request \
     update_pull_request push_files merge_pull_request \
-    pull_request_review_write create_repository; do
+    pull_request_review_write create_repository fork_repository; do
     matches "mcp__github__$tool"
   done
 }
 
-@test "matcher leaves read tools and fork_repository alone" {
+@test "matcher leaves the GitHub MCP read tools alone" {
   for tool in issue_read pull_request_read search_issues \
-    list_pull_requests get_file_contents fork_repository; do
+    list_pull_requests get_file_contents; do
     ! matches "mcp__github__$tool"
   done
 }
