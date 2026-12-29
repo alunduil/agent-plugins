@@ -27,6 +27,9 @@ Each key result is a measure with a baseline and a target, scored
 Issues are the work that moves a key result. Score every key result
 from its own check, whatever state its issues are in.
 
+[plan-milestone's SOURCES.md](../plan-milestone/SOURCES.md) gives
+each rule's source or the reason it departs.
+
 ## Find the milestones
 
 The user gives a milestone URL or title. Search for a title across

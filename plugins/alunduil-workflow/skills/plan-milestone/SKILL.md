@@ -9,6 +9,8 @@ A milestone is one objective. Its issues are the work; its key
 results say whether the objective landed. Write and score them to
 [Google's OKR
 playbook](https://www.whatmatters.com/resources/google-okr-playbook).
+[SOURCES.md](SOURCES.md) gives each rule's source or the reason it
+departs; read it before changing a rule.
 
 Milestones cover the Inbox repositories: every non-archived
 repository with issues enabled owned by `alunduil`, `dungeon-studio`,
