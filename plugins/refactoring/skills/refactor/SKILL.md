@@ -51,7 +51,8 @@ anchor on earlier rounds. Brief it with:
   text, and the replacement. Rank by value, skip matters of taste, and
   keep the report under 400 words.
 
-Code smells, from Fowler's vocabulary, with their usual moves:
+Code smells, from Fowler's vocabulary, with the refactorings that
+usually fix each:
 
 - Mysterious Name: Rename Variable, Rename Function, Rename Field.
 - Duplicated Code: Extract Function, Slide Statements, Pull Up Method.
