@@ -9,8 +9,7 @@ want:
 
 ```text
 /plugin marketplace add alunduil/agent-plugins
-/plugin install github-issues@alunduil
-/plugin install pull-requests@alunduil
+/plugin install github@alunduil
 /plugin install alunduil-workflow@alunduil
 /plugin install docs@alunduil
 /plugin install vale@alunduil
@@ -21,11 +20,10 @@ want:
 
 ## Plugins
 
-- `github-issues`: `create-issue` files an issue after checking for
+- `github`: `create-issue` files an issue after checking for
   duplicates, `link-issues` relates issues and PRs with the right kind
   of link, and `work-issue` checks an issue is still current before
-  starting it.
-- `pull-requests`: `create-pr` opens a draft PR with a short
+  starting it. `create-pr` opens a draft PR with a short
   Summary/Gotchas/Verification body, and `review-pr` reviews a diff for
   what the repo's linters can't check. The `require-draft-pr` hook
   keeps Claude's PRs drafts: it blocks a GitHub MCP call that opens a PR

@@ -9,12 +9,8 @@
   },
   "plugins": [
     {
-      "name": "github-issues",
-      "source": "./plugins/github-issues"
-    },
-    {
-      "name": "pull-requests",
-      "source": "./plugins/pull-requests"
+      "name": "github",
+      "source": "./plugins/github"
     },
     {
       "name": "docs",
