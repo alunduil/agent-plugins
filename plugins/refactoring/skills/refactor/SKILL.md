@@ -14,9 +14,9 @@ changes it.
 
 ## Scope
 
-The input is the checked-out branch's change against its base: a PR
-(check its branch out first), the branch's diff, or files the user
-names. Get the base and the touched lines:
+The input is the checked-out branch's change against its base, or files
+the user names. For a PR, check its branch out first. Get the base and
+the touched lines:
 
 ```bash
 git fetch origin <base>
