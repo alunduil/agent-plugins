@@ -107,8 +107,8 @@ Apply each integrated finding as one move:
 
 1. Make the move.
 2. Run the repo's sensors. When a check that passed before the move
-   fails, discard its uncommitted edits (`git restore <files>`) and
-   dismiss the finding with that failure as its reason.
+   fails, discard the move's uncommitted edits (`git restore <files>`)
+   and dismiss the finding with that failure as its reason.
 3. Commit the move alone, so a bad move reverts alone. Name a move after
    a catalogue entry only when it fits the entry's definition and
    preserves behaviour; the commit subject then names the entry
