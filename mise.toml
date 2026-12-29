@@ -1,4 +1,5 @@
 [tools]
+bats = "1.14.0"
 prek = "0.6.2"
 # The release binary. The npm package fetches its binary in an install
 # script, which npm 12 skips.
