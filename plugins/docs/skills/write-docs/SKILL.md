@@ -13,14 +13,13 @@ documents.
 
 ## Cheapest layer first
 
-Doc work escalates up this ladder; reach for a Diátaxis doc only when
-the cheaper layer can't carry the knowledge:
+Climb this ladder only as far as the knowledge needs:
 
 inline comment → docstring → **Diátaxis doc** → repo-local `CLAUDE.md`
 → user-level `CLAUDE.md`.
 
 A non-obvious *why* is a comment. An interface contract is a docstring.
-Reach a `docs/` artifact only for knowledge shared across the project
+Write a `docs/` artifact only for knowledge shared across the project
 that no closer layer holds.
 
 ## Defer to the artifact skills
@@ -54,7 +53,7 @@ Smell test before writing: is the reader *learning*, *doing*,
   hand-held. Author owns every step; the reader only follows.
 - **Anti-patterns**
   - Over-explaining mechanics — *why* belongs in explanation; the
-    tutorial just has the reader do it.
+    tutorial has the reader do it.
   - Assuming the reader will deviate or offering branches — one path,
     no choices.
   - Reference-style completeness — list only what this lesson touches,
@@ -70,15 +69,15 @@ Smell test before writing: is the reader *learning*, *doing*,
 - **Shape** — an ordered series of actions. Imperative. Starts at a
   realistic precondition, ends at the goal.
 - **Anti-patterns**
-  - Narrating wrapper/tool internals — the reader runs the command,
-    they don't need its call graph.
+  - Narrating wrapper/tool internals — the reader runs the command
+    and needs no call graph.
   - Restating idempotence or guarantees already in source comments —
     if the code says it, the how-to doesn't.
   - Predicting self-describing prompts or output — don't transcribe
     what the tool already tells the operator on screen.
   - Explanatory prose wrapped around code blocks ("documentation
     poetry") — if a paragraph doesn't change what the reader *types*,
-    cut it. (Primary motivating failure.)
+    cut it.
 
 ## Reference
 
@@ -94,7 +93,7 @@ Smell test before writing: is the reader *learning*, *doing*,
     entries stand alone.
   - Opinionated commentary or recommendations — state what is, not
     what you'd choose; advice belongs in how-to or explanation.
-  - Selective coverage — partial reference is a trap; if it's in
+  - Selective coverage — partial reference misleads; if it's in
     scope, document it or say it's out of scope.
 
 ## Explanation
@@ -109,7 +108,7 @@ Smell test before writing: is the reader *learning*, *doing*,
   - Drifting into runnable commands or step lists — link the how-to,
     don't inline it.
   - Ending with a recipe — if it tells the reader what to *do* next,
-    that's a how-to wearing an explanation's clothes.
+    that part is a how-to.
   - Pretending to be neutral reference — explanation takes positions;
     own them rather than disguising them as fact.
 

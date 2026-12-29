@@ -15,8 +15,8 @@ release (tagging, version-file edits) is out of scope.
 
 ## Defer to auto-tooling
 
-If any are present the changelog is auto-managed — surface the detection
-and stop unless the user overrides:
+Any of these marks the changelog as auto-managed. Report which one you
+found and stop unless the user overrides:
 
 - `.changeset/` — changesets
 - `.release-please-manifest.json` / `release-please-config.json` —
@@ -54,13 +54,13 @@ Pre-first-release mode).
 ## Pre-first-release mode
 
 Detect: `git tag` is empty AND no version sections appear below
-`[Unreleased]`. The project has never shipped — surface this explicitly
-and switch behavior.
+`[Unreleased]`. The project has never shipped; say so and apply this
+mode.
 
-Pre-first-release entries are not deltas; they're the inaugural feature
-set. Collapse to a single `### Added` bucket — every change is "added"
-from a future user's perspective. Don't author Changed / Removed / Fixed
-/ Deprecated / Security entries: they describe deltas no user will
+Pre-first-release entries list the inaugural feature set. Collapse to
+a single `### Added` bucket — every change is "added" from a future
+user's perspective. Don't author Changed / Removed / Fixed /
+Deprecated / Security entries: they describe deltas no user will
 witness. Fold runtime, dependency, or platform requirements into the
 matching Added line (e.g. "CLI tool, requires Node.js 20+" — not a
 separate Changed line).
@@ -76,32 +76,30 @@ future cutover is expected.
   YYYY-MM-DD`, newest first.
 - Section order (post-first-release): Added → Changed → Deprecated →
   Removed → Fixed → Security. Omit empty sections unless the file
-  already keeps them. Don't pre-seed empty subsection headers — add a
-  header only when its first entry lands. Pre-first-release uses `###
-  Added` only.
+  already keeps them. Add a subsection header only when its first entry
+  lands. Pre-first-release uses `### Added` only.
 - Comparison links at the bottom (`[X.Y.Z]: https://.../compare/...`).
 - Released versions are immutable. If a PR merged after its target tag,
-  move the entry from the released section back to `[Unreleased]` rather
-  than editing the released section.
+  move its entry from the released section back to `[Unreleased]`.
 
 ## Versioning
 
 Default: **semver 2.0.0** — MAJOR breaking, MINOR additions, PATCH fixes.
 
 Haskell (any of `*.cabal`, `cabal.project`, `stack.yaml`, `package.yaml`
-present): **PVP A.B.C.D**. Both `A` and `B` together form the major
-version — a bump in *either* means breaking change. `C` is for API
-additions. `D` is maintainer-defined, typically non-API patches. The
-leading `A` is the "epoch" — discretionary, used for major directional
-shifts and documented in the [PVP FAQ](https://pvp.haskell.org/faq/) as
-a recognized convention.
+present): **PVP A.B.C.D**. `A` and `B` together form the major version;
+a bump in *either* means a breaking change. `C` marks API additions.
+`D` is maintainer-defined, typically non-API patches. The leading `A`
+is the "epoch": discretionary, reserved for major directional shifts,
+and a recognized convention per the
+[PVP FAQ](https://pvp.haskell.org/faq/).
 
-Bootstrap names the scheme in the seeded header so future review
-classifications stay consistent. The skill does not perform bumps.
+At bootstrap, name the scheme in the seeded header so later reviews
+classify consistently. Version bumps are out of scope.
 
 ## Evidence
 
-Source entries from the repository, not invention:
+Source every entry from the repository:
 
 - `git status --short`, `git diff`, `git diff --cached` — pending changes.
 - `git log --oneline <last-tag>..HEAD` — commits since the last release.
@@ -117,16 +115,16 @@ from the diff, mark `TBD (owner needed)` instead of guessing.
 the versioning scheme (semver or PVP). No empty subsection headers under
 `[Unreleased]`. If pre-first-release (no git tags), note in the seed
 that entries collect under a single `### Added` until the first release
-cuts. Optionally backfill `## [X.Y.Z]` sections from existing git tags —
-ask first, never unsolicited. Do not propose adopting tooling.
+cuts. Optionally backfill `## [X.Y.Z]` sections from existing git tags,
+after asking. Do not propose adopting tooling.
 
 **Review** (CHANGELOG exists): walk commits since the last release tag
 (or since the last `[Unreleased]` update), apply the user-impact filter
 and the ruling-out heuristic, classify each kept change, and update
 `[Unreleased]`. Pre-first-release: single `### Added` bucket, fold
 runtime/dependency requirements into their feature lines.
-Post-first-release: classify into one of the six KAC sections. Used both
-during work as discoveries land and at release-prep time.
+Post-first-release: classify into one of the six KAC sections. Run a
+review during work as changes land and again at release prep.
 
 ## Procedure
 
@@ -134,7 +132,7 @@ during work as discoveries land and at release-prep time.
 2. Determine versioning scheme (PVP if Haskell, else semver).
 3. Detect pre-first-release: `git tag` empty AND no version sections
    below `[Unreleased]`. Surface the state; it changes step 6.
-4. Pick the mode: bootstrap / review.
+4. Pick the mode: bootstrap or review.
 5. Walk evidence; apply the user-impact filter and ruling-out heuristic;
    drop anything that fails.
 6. Map kept changes:

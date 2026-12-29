@@ -22,12 +22,12 @@ authorized users named (closed source).
 etc.) when they exist; where to get help (or explicit "no support"); how
 to contribute (or explicit "not accepting").
 
-**Final** — TOC for 10+ screens; split into files past that.
+**Final** — table of contents for 10+ screens; split into files past that.
 
 ## Badges (shields.io)
 
-Each badge earns its place: real-time, decision-relevant info not
-already visible on the rendered page (e.g. on github.com).
+Add a badge only for real-time, decision-relevant information that the
+rendered page (e.g. on github.com) doesn't already show.
 
 Usually qualifies:
 
@@ -61,6 +61,5 @@ from the page above?
 3. **Gaps** — walk the checklist to find reader needs *not yet*
    covered. The checklist is a prompt for missing needs, not a license
    for existing sections.
-4. Walk the badges against the principle; flag any that don't earn
-   their place.
+4. Test each badge against the badge principle; flag any that fails.
 5. Surface findings before editing. Apply only after scope is agreed.

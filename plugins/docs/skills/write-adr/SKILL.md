@@ -25,23 +25,23 @@ References:
 
 ## Template
 
-Detect, don't impose:
+Use the first that applies:
 
 1. If the repo already has ADRs (`docs/adr/`, `doc/adr/`,
    `docs/decisions/`, `docs/explanation/adr/`), read one and match
-   shape.
+   its shape.
 2. If repo-local `CLAUDE.md` names a template ("ADRs use MADR"),
-   respect it.
-3. Otherwise: **Nygard** for a single decision; escalate to **MADR**
-   only when alternatives analysis is genuinely load-bearing (3+
-   options worth comparing across multiple drivers). Call that case a
-   *comparison ADR*.
+   use it.
+3. Otherwise: **Nygard** for a single decision; **MADR** only when
+   the alternatives analysis is load-bearing (3+ options worth
+   comparing across multiple drivers). Call that case a *comparison
+   ADR*.
 
 ### Nygard skeleton
 
 - **Title** — `# N. <imperative phrase>` (e.g. "Use PostgreSQL").
-- **Status** — `Proposed` initially; user promotes to `Accepted`.
-  Don't pre-mark `Accepted`. Later values: *Accepted ADRs*.
+- **Status** — `Proposed` initially; the user promotes it to
+  `Accepted`. Later values: see *Accepted ADRs*.
 - **Context** — forces in play, constraints, what made this a
   decision.
 - **Decision** — `We will <do X>`. Active voice.
@@ -50,13 +50,13 @@ Detect, don't impose:
 
 ### MADR
 
-Use the upstream template at <https://adr.github.io/madr/>; don't
-re-derive it here. Sections that earn their weight: Decision Drivers,
-Considered Options (with pros/cons), Decision Outcome.
+Use the upstream template at <https://adr.github.io/madr/>. Put the
+weight in Decision Drivers, Considered Options (with pros/cons), and
+Decision Outcome.
 
 ## Decompose and verify
 
-Comparison ADRs only; a single-decision Nygard record skips it.
+Run this for comparison ADRs only.
 
 A comparison ADR that starts from an inherited conclusion
 reverse-justifies it with abstract drivers ("cross-surface leverage",
@@ -94,22 +94,22 @@ changed routes to a new ADR or a transition.
 ## Location and filename
 
 - Default `docs/adr/` for new repos. Match existing layout if present.
-- Filename: `NNNN-kebab-title.md`, NNNN is the next 4-digit sequence
-  (`0001`, `0002`, ...).
+- Filename: `NNNN-kebab-title.md`, where NNNN is the next 4-digit
+  sequence number (`0001`, `0002`, ...).
 - If no ADRs exist yet, scaffold `0000-record-architecture-decisions.md`
-  first (the meta-ADR establishing the practice itself).
+  first (the meta-ADR adopting the practice).
 
 ## Procedure
 
 1. A request about an Accepted ADR ("update ADR N to reflect X"):
    pick its transition from *Accepted ADRs* before opening the file.
    `Deprecated` stops here.
-2. Decide warranted vs. not. If not, stop.
+2. Decide whether an ADR is warranted. If not, stop.
 3. Detect template and location from existing ADRs or repo `CLAUDE.md`.
 4. For a comparison ADR, run *Decompose and verify* before drafting.
 5. Compute next sequence number. If first ADR, scaffold the meta-ADR
    too.
 6. Surface chosen template, location, and a one-line decision summary
    before drafting full content. Apply after agreement.
-7. Default Status to `Proposed`. The team promotes it after the
-   decision is actually made.
+7. Default Status to `Proposed`. The team promotes it once the
+   decision is made.
