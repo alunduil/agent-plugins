@@ -16,3 +16,6 @@ In Claude Code:
 - `milestones`: runs GitHub milestones as monthly OKRs.
   `plan-milestone` writes, assigns, and closes them; `score-milestone`
   scores their key results against each one's check.
+- `github-issues`: `create-issue` files an issue after checking for
+  duplicates, `link-issues` picks and applies the right relationship,
+  and `work-issue` checks an issue is still current before starting it.

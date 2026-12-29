@@ -11,6 +11,10 @@
     {
       "name": "milestones",
       "source": "./plugins/milestones"
+    },
+    {
+      "name": "github-issues",
+      "source": "./plugins/github-issues"
     }
   ]
 }
