@@ -29,9 +29,9 @@ git diff <merge-base> --
 ```
 
 For files the user names, `<merge-base>` is `HEAD` before the first
-round. Outside a report-only run, put its hash in the first round's
-ledger lines (see Record); a resumed run reads `git log` back from
-`HEAD` to that line and uses the hash written in it as `<merge-base>`.
+round. Outside a report-only run, put the line `merge-base: <hash>` in
+the first round's ledger lines (see Record); a resumed run reads `git
+log` back from `HEAD` to that line and uses that hash as `<merge-base>`.
 
 - Refactor only lines the change touches. Files the user names are in
   scope in full. File a smell outside the scope as a separate issue.
@@ -171,5 +171,5 @@ as a Gotcha, a note on what will surprise the PR's reviewers, in the
 move's name tells the PR's reviewers something the rest of the
 description doesn't, and only where the text it changed was as it stood
 on `<base>`: the PR's reviewers see that form in the diff, never a form
-one of the PR's commits wrote. In a branch run every move is on lines a
-PR commit wrote, so each stays in its own commit body.
+one of the PR's commits wrote. In a branch run every move is on lines
+one of the PR's commits wrote, so each stays in its own commit.
