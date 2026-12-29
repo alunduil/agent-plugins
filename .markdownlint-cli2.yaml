@@ -1,0 +1,4 @@
+config:
+  # A table row can't wrap.
+  MD013:
+    tables: false

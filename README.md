@@ -24,3 +24,7 @@ In Claude Code:
   what the repo's linters can't check. The `require-draft-pr` hook
   blocks a GitHub MCP call that would open a PR as ready, or mark one
   ready.
+- `docs`: `write-readme`, `write-contributing`, `write-adr`,
+  `write-changelog`, and `write-docs` audit and write each kind of
+  project document; `write-technical-prose` sets the register they
+  share.

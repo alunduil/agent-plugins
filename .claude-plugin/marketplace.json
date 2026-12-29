@@ -19,6 +19,10 @@
     {
       "name": "pull-requests",
       "source": "./plugins/pull-requests"
+    },
+    {
+      "name": "docs",
+      "source": "./plugins/docs"
     }
   ]
 }
