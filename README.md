@@ -92,10 +92,12 @@ bats --recursive plugins/*/tests
 
 `.claude/settings.json` enables every plugin in this repo from the
 published `alunduil` marketplace. Claude Code does not load a plugin
-that only project settings enable until that plugin is installed.
-Install each plugin that your user settings do not enable:
+that only project settings enable until you install it. Add the
+marketplace, then install each plugin that your user settings do not
+enable:
 
 ```text
+claude plugin marketplace add alunduil/agent-plugins
 claude plugin install <plugin>@alunduil -s project
 ```
 
