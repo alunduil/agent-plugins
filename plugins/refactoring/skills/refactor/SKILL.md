@@ -37,8 +37,8 @@ Each round has four steps: find, classify, apply, record.
 
 ### Find
 
-Start a fresh read-only subagent each round, so it doesn't anchor on
-earlier rounds. Brief it with:
+Start a fresh read-only reviewer subagent each round, so it doesn't
+anchor on earlier rounds. Brief it with:
 
 - The diff command and the files in scope.
 - The reader of each file: who maintains the code, or who reads the
