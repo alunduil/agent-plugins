@@ -104,15 +104,14 @@ Put every finding in one class:
 
 Apply each integrated finding as one move:
 
-1. Make the move. Name it from the catalogue only when it fits the
-   entry's definition and preserves behaviour. A behaviour change gets
-   no catalogue name.
+1. Make the move.
 2. Run the repo's sensors. When the move caused a failure, discard its
    uncommitted edits (`git restore <files>`) and dismiss the finding
    with the failure as its reason.
-3. Commit the move alone, so a bad move reverts alone. A named move's
-   subject names it ("Extract function for the retry backoff"); an
-   unnamed move's subject states the change plainly. Record catalogue
+3. Commit the move alone, so a bad move reverts alone. Name a move
+   from the catalogue only when it fits the entry's definition and
+   preserves behaviour; its subject names it ("Extract function for the
+   retry backoff"). Any other move's subject states the change plainly. Record catalogue
    entries considered and declined for these lines in the commit body.
 
 ### Record
