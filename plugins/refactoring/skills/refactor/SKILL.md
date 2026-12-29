@@ -1,6 +1,6 @@
 ---
 name: refactor
-description: Improve a change's code and prose with refactorings from Martin Fowler's catalogue, round after round, until a round finds nothing worth integrating. Use when asked to refactor or improve a PR, a branch's diff, or a document, or to apply Fowler's refactorings. Each round, a fresh reviewer reports smells. Each finding is integrated, rejected as reversing a settled decision, or dismissed. Each integrated move is committed alone. Pass "report only" to stop after classifying the first round's findings.
+description: Improve a change's code and prose with refactorings from Martin Fowler's catalogue, round after round, until a round finds nothing to integrate. Use when asked to refactor or improve a PR, a branch's diff, or a document, or to apply Fowler's refactorings, or to find and fix code smells. Each round, a fresh reviewer reports smells. Each finding is integrated, rejected as reversing a settled decision, or dismissed. Each integrated move is committed alone. Pass "report only" to stop after classifying the first round's findings.
 ---
 
 # Refactor
@@ -18,8 +18,9 @@ the change's prose after this skill runs.
 
 The input is the checked-out branch's change against its base, or files
 the user names. For a PR, check its branch out first. `<base>` is the
-PR's base branch, or the default branch when the branch has no PR. Get
-the merge-base and the touched lines:
+PR's base branch, or the default branch when the branch has no PR.
+For files the user names, `<merge-base>` is `HEAD` before the first
+round. Get the merge-base and the touched lines:
 
 ```bash
 git fetch origin <base>
@@ -78,15 +79,17 @@ each:
 - Comments that explain a block: Extract Function, Introduce
   Assertion.
 
-Prose smells, with the refactorings that fix each:
+Prose smells, with the code refactorings that fix each, applied to
+sentences, paragraphs, and sections:
 
 - A fact in the wrong section: Slide Statements within a section,
   Move Function across sections.
 - A paragraph doing two jobs: Extract Function.
 - A section or bullet that adds nothing: Inline Function, Remove Dead
   Code.
-- The same fact said twice: Slide Statements to merge the statements, or
-  Remove Dead Code and link to the one that remains.
+- The same fact said twice: Slide Statements to bring the statements
+  together and keep one, or Remove Dead Code and link to the one that
+  remains.
 - One thing under several names, an unclear referent, or a metaphor
   where a plain term exists: Rename Variable.
 - Chronology tangled with analysis: Split Phase.
@@ -102,8 +105,8 @@ Put every finding in one class:
   an earlier commit of the same lines shows (`git log -p
   <merge-base>..HEAD -- <file>`). Reject it.
 - **Dismiss**: anything else, with a one-line reason. Dismiss an
-  extraction of a function, file, or section before its third use,
-  unless it names an obvious concept.
+  extraction of a function, file, or section unless the extracted
+  content would have at least three uses or names an obvious concept.
 
 ### Apply
 
@@ -118,16 +121,17 @@ Apply each integrated finding as one move:
    Name a move after a catalogue entry only when it fits the entry's
    definition and preserves behaviour; the commit subject then names the
    entry ("Extract function for the retry backoff"). Any other move's
-   subject states the change plainly. List catalogue entries considered
-   and declined for the move's lines in the commit body.
+   subject states the change plainly. In the commit body, list any other
+   catalogue entries you considered for the move's lines and why you
+   didn't apply them.
 
 ### Record
 
 Add one ledger line per choice the round made: what changed, or what
-was kept, and why. Put the round's lines in the body of its last
+was kept, and why. Put the round's ledger lines in the body of its last
 commit, so `git log <merge-base>..HEAD` recovers the ledger after an
-interruption. A round with no commit carries its lines to the next
-commit, or to the Report.
+interruption. A round with no commit carries its ledger lines to the
+next commit, or to the Report.
 
 ## Stop
 
