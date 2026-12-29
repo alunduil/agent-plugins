@@ -1,6 +1,6 @@
 ---
 name: review-prose
-description: Review and rewrite every piece of prose a branch or PR introduces or changes — code comments, docstrings, Markdown docs, READMEs, ADRs, skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh reviewer subagents in rounds, commits each round, and stops at a fixed point or on oscillation. Use when asked to review a PR's docs, comments, or prose, or after refactoring a branch.
+description: Review and rewrite every piece of prose a branch or PR introduces or changes — code comments, docstrings, Markdown docs, READMEs, ADRs, skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round, and stops at a fixed point or on oscillation. Use when asked to review a PR's docs, comments, or prose, or after refactoring a branch.
 ---
 
 # Review prose
@@ -13,7 +13,7 @@ so fresh subagents review it and the author applies their findings.
 Run it after refactoring, since refactoring writes prose: extracted
 functions get docstrings. Run it again after any later edit.
 
-## Scope
+## Enumerate the surfaces
 
 Enumerate every surface from the branch; never sample. `<base>` is the
 PR's base branch, or the default branch with no PR.
@@ -78,13 +78,13 @@ Pages:
   control is written in the conditional.
 - Every `#anchor` link resolves after headings change.
 
-## Round
+## Run a round
 
 Each round runs three subagents in parallel, each new and given no
 earlier round's context, so none anchors on an earlier reading. Every
 subagent reports findings only and edits nothing.
 
-1. **Reviewer.** Give it the scoped files and commit messages. Paste
+1. **Reviewer.** Give it the surfaces. Paste
    the `write-technical-prose` rules and the checklist into its
    prompt; a subagent given only a reference misses them. If the repo
    has `.vale.ini`, it runs Vale on the files and reports only the
@@ -95,7 +95,7 @@ subagent reports findings only and edits nothing.
    conversation. It reports each passage it can't follow. Prose that
    needs the code to make sense either restates the code or is missing
    context.
-3. **Audience.** Give it the scoped surfaces and the user's voice
+3. **Audience.** Give it the surfaces and the user's voice
    guide if they supplied one. It names the reader of each surface:
    future maintainer, PR reviewer, Claude loading AI-targeted text, or
    external contributor. It checks each surface against that reader,
@@ -119,9 +119,9 @@ Instruct every subagent to:
 - Skip a finding whose fix would break another check, so the rounds
   converge.
 
-## Ledger
+## Keep a ledger
 
-A fresh reviewer has no memory of earlier rounds. When two wordings
+A fresh subagent has no memory of earlier rounds. When two wordings
 both pass the checklist, it can switch between them each round:
 widening a claim's scope, then narrowing it, then widening it again.
 The ledger stops that.
@@ -134,7 +134,7 @@ The ledger stops that.
   `git log <base>..HEAD` then recovers the ledger after an
   interruption.
 
-## Triage
+## Triage findings
 
 Classify every finding before applying any:
 
@@ -152,7 +152,7 @@ evidence doesn't settle it, ask the user.
 
 ## Procedure
 
-1. Enumerate the surfaces per *Scope*. Ask the user for their external
+1. Enumerate the surfaces. Ask the user for their external
    voice guide if any surface is posted under their name in a repo
    they don't own.
 2. Run a round.
@@ -162,12 +162,12 @@ evidence doesn't settle it, ask the user.
 5. Commit the round as "Apply prose review round N", so it reverts
    alone.
 6. Repeat from step 2 until a round has nothing to integrate. That
-   round is the fixed point. Fresh reviewers keep finding something,
+   round is the fixed point. Fresh subagents keep finding something,
    so a round with no findings at all is not the target.
 7. Stop early, and report, when a round integrates a rewrite of a
    sentence that an earlier round changed.
 
-## Report
+## Report the result
 
 End with:
 
