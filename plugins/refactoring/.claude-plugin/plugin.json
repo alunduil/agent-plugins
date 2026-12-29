@@ -1,0 +1,12 @@
+{
+  "name": "refactoring",
+  "version": "0.1.0",
+  "description": "Refactor a change's code and prose with Fowler's catalogue until a round finds nothing to integrate.",
+  "author": {
+    "name": "Alex Brandt",
+    "url": "https://github.com/alunduil"
+  },
+  "homepage": "https://github.com/alunduil/agent-plugins",
+  "repository": "https://github.com/alunduil/agent-plugins",
+  "keywords": ["refactoring", "fowler", "code-quality"]
+}
