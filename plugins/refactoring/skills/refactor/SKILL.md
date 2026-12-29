@@ -25,11 +25,8 @@ git diff <merge-base> --
 ```
 
 - Refactor only lines the change touches. Files the user names are in
-  scope in full. A smell outside them, or a
-  move that touches another concern, becomes a separate issue.
-- The rule of three gates extraction: extract a function, file, or
-  section at its third use, or sooner when it names an obvious
-  concept.
+  scope in full. A smell outside them, or a move that touches another
+  concern, becomes a separate issue.
 - Find the repo's sensors before the first round: `.pre-commit-config.yaml`,
   a `justfile` or `Makefile`, the CI workflows, and `CLAUDE.md` or
   `CONTRIBUTING.md`.
@@ -98,7 +95,9 @@ Put every finding in one class:
   an earlier version of the same lines shows
   (`git log -p <merge-base>..HEAD -- <file>`). Reject it and pin the
   choice in the ledger.
-- **Dismiss**: anything else, with a one-line reason.
+- **Dismiss**: anything else, with a one-line reason. Dismiss an
+  extraction of a function, file, or section before its third use,
+  unless it names an obvious concept.
 
 ### Apply
 
