@@ -29,8 +29,9 @@ git diff <merge-base> --
 ```
 
 For files the user names, `<merge-base>` is `HEAD` before the first
-round. Put its hash in the first round's ledger lines; a resumed run
-reads `git log` back from `HEAD` to that line.
+round. Outside a report-only run, put its hash in the first round's
+ledger lines; a resumed run reads `git log` back from `HEAD` to that
+line.
 
 - Refactor only lines the change touches. Files the user names are in
   scope in full. File a smell outside the scope, or a finding whose fix
@@ -50,8 +51,8 @@ Each round has four steps: Find, Classify, Apply, Record.
 Start a fresh read-only reviewer subagent each round, so it doesn't
 anchor on earlier rounds. Brief it with:
 
-- For a branch, the diff command and the touched files. For named
-  files, the files, read in full.
+- For a branch, the diff command with `<merge-base>` filled in, and
+  the touched files. For named files, the files, read in full.
 - The reader of each file: who maintains the code, or who reads the
   document and what they already know. Include any format the repo
   requires for that document.
@@ -148,7 +149,8 @@ its ledger lines go in the Report.
   findings are all dismissed or rejected as reversals has nothing to
   integrate.
 - If a move's commit undoes an earlier round's move, a reversal
-  Classify missed, revert the new commit, stop, and write the Report.
+  Classify missed, revert the new commit, stop, and write the Report
+  with this round's ledger lines.
 - A "report only" request skips locating the sensors and stops after the
   first Find and Classify, reporting the findings by class. It lists
   findings outside the scope in place of filing issues.
@@ -162,7 +164,7 @@ with its reason. Then list the issues Scope filed and, outside a
 report-only run, the last round's ledger lines.
 
 When writing or regenerating the PR's description, mention a move only
-as a Gotcha in the `create-pr` skill's format, where installed, and only
+as a Gotcha, in the `create-pr` skill's format where installed, and only
 where the move's name tells the PR's reviewers something the rest of the
 description doesn't. Leave out any move on lines this PR added, even
 when its name would help: the PR's reviewers never see those lines'
