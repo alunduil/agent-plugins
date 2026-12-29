@@ -84,20 +84,20 @@ Each round runs three subagents in parallel, each new and given no
 earlier round's context, so none anchors on an earlier reading. Every
 subagent reports findings only and edits nothing.
 
-1. **Reviewer.** Give it the surfaces. Paste
-   the `write-technical-prose` rules and the checklist into its
-   prompt; a subagent given only a reference misses them. If the repo
-   has `.vale.ini`, it runs Vale on the files and reports only the
-   errors, plus the warnings and suggestions it agrees with. Quoted
-   text, such as another program's output, stays verbatim.
+1. **Reviewer.** Give it the surfaces. Paste the `write-technical-prose`
+   rules and the checklist into its prompt; a subagent given only a
+   reference misses them. If the repo has `.vale.ini`, it runs Vale on
+   the files and reports only the errors, plus the warnings and
+   suggestions it agrees with. Quoted text, such as another program's
+   output, stays verbatim.
 2. **Fresh-context reader.** Give it only the prose: extracted
    comments, docstrings, docs, and commit messages, with no code and no
    conversation. It reports each passage it can't follow. Prose that
    needs the code to make sense either restates the code or is missing
    context.
-3. **Audience.** Give it the surfaces and the user's voice
-   guide if they supplied one. It names the reader of each surface:
-   future maintainer, PR reviewer, Claude loading AI-targeted text, or
+3. **Audience.** Give it the surfaces and the user's voice guide if
+   they supplied one. It names the reader of each surface: future
+   maintainer, PR reviewer, Claude loading AI-targeted text, or
    external contributor. It checks each surface against that reader,
    and also:
    - AI-targeted text (skills, `CLAUDE.md`, prompts, hooks) loads
@@ -152,9 +152,8 @@ evidence doesn't settle it, ask the user.
 
 ## Procedure
 
-1. Enumerate the surfaces. Ask the user for their external
-   voice guide if any surface is posted under their name in a repo
-   they don't own.
+1. Enumerate the surfaces. Ask the user for their external voice guide
+   if any surface is posted under their name in a repo they don't own.
 2. Run a round.
 3. Triage its findings. Apply the integrated ones.
 4. Run the repo's sensors (formatter, linters, tests), and fix what
