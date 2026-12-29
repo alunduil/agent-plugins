@@ -42,6 +42,7 @@ ledger lines (see Record); a resumed run reads `git log` back from
   Look in `.pre-commit-config.yaml`, a `justfile` or `Makefile`, the CI
   workflows, and `CLAUDE.md` or `CONTRIBUTING.md`. Run them once to
   learn which checks already fail.
+- A report-only run changes both bullets above; see Stop.
 
 ## Round
 
@@ -108,8 +109,8 @@ sentences, paragraphs, and sections:
 
 Put every finding in one class:
 
-- **Integrate**: it improves the change for its reader, and no rule
-  under Dismiss names it.
+- **Integrate**: it improves the code or prose for its reader, and no
+  rule under Dismiss names it.
 - **Reverse**: it changes a choice the ledger records, or restores a
   form an earlier commit of the same lines shows (`git log -p
   <merge-base>..HEAD -- <file>`). Reject it.
@@ -158,11 +159,11 @@ its ledger lines go in the Report.
 
 ## Report
 
-For each round, list the findings by class: each integrated move with
-its commit, or in a report-only run with its replacement, each reversal
-with the ledger line or earlier commit it matches, and each dismissal
-with its reason. Then list the issues Scope filed and, outside a
-report-only run, the last round's ledger lines.
+For each round, list the findings by class: each integrated finding with
+its move's commit, or in a report-only run with its replacement, each
+reversal with the ledger line or earlier commit it matches, and each
+dismissal with its reason. Then list the issues Scope filed and, outside
+a report-only run, the last round's ledger lines.
 
 When writing or regenerating the PR's description, mention a move only
 as a Gotcha, a note on what will surprise the PR's reviewers, in the
