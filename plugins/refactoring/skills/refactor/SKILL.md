@@ -16,7 +16,7 @@ changes it.
 
 The input is the checked-out branch's change against its base: a PR
 (check its branch out first), the branch's diff, or files the user
-names. Find the base and the touched lines:
+names. Get the base and the touched lines:
 
 ```bash
 git fetch origin <base>
