@@ -52,9 +52,9 @@ want:
 - `prek`: the `lint-on-edit` hook runs the repo's prek hooks on each
   file Claude edits and returns any failure to Claude.
 - `refactoring`: `refactor` applies Fowler's refactoring catalogue to
-  the code and prose a branch changes, or files you name, one commit per
-  refactoring, repeating until a pass finds nothing to change. Run it
-  before `review-prose`.
+  the code and prose a branch changes, or files you name. It makes one
+  commit per refactoring, repeating until a pass finds nothing to
+  change. Run it before `review-prose`.
 
 ## Naming
 

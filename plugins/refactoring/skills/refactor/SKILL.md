@@ -1,25 +1,26 @@
 ---
 name: refactor
-description: Improve a change's code and prose with refactorings from Martin Fowler's catalogue, round after round, until a round finds nothing to integrate. Use when asked to refactor or improve a PR, a branch's diff, or a document, or to apply Fowler's refactorings, or to find and fix code smells. Each round, a fresh reviewer reports smells. Each finding is integrated, rejected as reversing a settled decision, or dismissed. Each integrated move is committed alone. Pass "report only" to stop after classifying the first round's findings.
+description: Improve a branch's changed code and prose, or named files, with refactorings from Martin Fowler's catalogue, round after round, until a round finds nothing to integrate. Use when asked to refactor or improve a PR, a branch's diff, a file, or a document, or to apply Fowler's refactorings, or to find and fix code smells. Each round, a fresh reviewer reports smells. Each finding is integrated, rejected as reversing a settled decision, or dismissed. Each integrated finding is committed alone. Pass "report only" to stop after classifying the first round's findings.
 ---
 
 # Refactor
 
 Run Fowler's catalogue (<https://refactoring.com/catalog/>) over a
-change in rounds. A round's moves, each one integrated finding, can
-expose smells its reviewer could not report, so the loop repeats. Claude
-Code's built-in `/simplify` makes one cleanup pass as one set of edits;
-this skill commits each move alone and stops at a fixed point. The
-`review-pr` skill, where installed, judges the same change and reports;
-this skill changes it. The `review-prose` skill, where installed, checks
-the change's prose after this skill runs.
+branch's change, or files the user names, in rounds. A round's moves,
+each one integrated finding, can expose smells its reviewer could not
+report, so the loop repeats. Claude Code's built-in `/simplify` makes
+one cleanup pass as one set of edits; this skill commits each move alone
+and stops at a fixed point. The `review-pr` skill, where installed,
+judges the same change and reports; this skill changes it. The
+`review-prose` skill, where installed, checks the change's prose after
+this skill runs.
 
 ## Scope
 
 The input is the checked-out branch's change against its base, or files
 the user names. For a PR, check its branch out first. `<base>` is the
-PR's base branch, or the default branch when the branch has no PR.
-Get the merge-base and the touched lines:
+PR's base branch, or the default branch when the branch has no PR. Get
+the merge-base, `<merge-base>` below, and the touched lines:
 
 ```bash
 git fetch origin <base>
@@ -85,7 +86,7 @@ each:
 Prose smells, with the code refactorings that fix each, applied to
 sentences, paragraphs, and sections:
 
-- A fact in the wrong section: Slide Statements within a section,
+- A fact in the wrong place: Slide Statements within a section,
   Move Function across sections.
 - A paragraph doing two jobs: Extract Function.
 - A section or bullet that adds nothing: Inline Function, Remove Dead
