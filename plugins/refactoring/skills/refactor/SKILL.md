@@ -6,19 +6,20 @@ description: Improve a change's code and prose with refactorings from Martin Fow
 # Refactor
 
 Run Fowler's catalogue (<https://refactoring.com/catalog/>) over a
-change in rounds. A round's moves can expose smells the round could not
-see, so the loop repeats. Claude Code's built-in `/simplify` makes one
-cleanup pass in one change; this skill commits each move alone and
-stops at a fixed point.
-The `review-pr` skill, where installed, judges the same change and
-reports; this skill changes it. The `review-prose` skill, where
-installed, checks the change's prose after this skill runs.
+change in rounds. A round's moves, each one integrated finding, can
+expose smells its reviewer could not report, so the loop repeats. Claude
+Code's built-in `/simplify` makes one cleanup pass as one set of edits;
+this skill commits each move alone and stops at a fixed point. The
+`review-pr` skill, where installed, judges the same change and reports;
+this skill changes it. The `review-prose` skill, where installed, checks
+the change's prose after this skill runs.
 
 ## Scope
 
 The input is the checked-out branch's change against its base, or files
-the user names. For a PR, check its branch out first. Get the base and
-the touched lines:
+the user names. For a PR, check its branch out first. `<base>` is the
+PR's base branch, or the default branch when the branch has no PR. Get
+the merge-base and the touched lines:
 
 ```bash
 git fetch origin <base>
@@ -48,7 +49,8 @@ anchor on earlier rounds. Brief it with:
   document and what they already know. Include any format the repo
   requires for that document.
 - The code or prose smell list below that fits each file.
-- The settled-decisions ledger, as "keep these as they are".
+- The settled-decisions ledger (see Record), as "keep these as they
+  are".
 - "Report findings only. Do not edit files."
 - For each finding: file and line, the catalogue entry, the current
   text, and the replacement. Rank by value, skip matters of taste, and
@@ -133,8 +135,9 @@ commit, or to the Report.
   findings are all dismissed or reversed has nothing to integrate.
 - If a move's commit undoes an earlier round's move, revert the new
   commit, stop, and write the Report.
-- A "report only" request skips locating the sensors and stops after
-  the first Find and Classify, reporting the findings by class.
+- A "report only" request skips locating the sensors and stops after the
+  first Find and Classify, reporting the findings by class. It lists
+  findings outside the scope in place of filing issues.
 
 ## Report
 
@@ -143,8 +146,9 @@ its commit, each reversal with the ledger line or earlier commit it
 matches, and each dismissal with its reason. Then list the issues Scope
 filed.
 
-In a PR description, mention a move only as a Gotcha in the `create-pr`
-skill's format, where installed, and only where the move's name tells
-the PR's reviewers something the rest of the description doesn't.
-Leave out any move on lines this PR added, even when its name would
-help: the PR's reviewers never see those lines' earlier form.
+When writing or regenerating the PR's description, mention a move only
+as a Gotcha in the `create-pr` skill's format, where installed, and only
+where the move's name tells the PR's reviewers something the rest of the
+description doesn't. Leave out any move on lines this PR added, even
+when its name would help: the PR's reviewers never see those lines'
+earlier form.
