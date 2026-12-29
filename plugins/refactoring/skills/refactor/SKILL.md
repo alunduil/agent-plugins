@@ -153,9 +153,9 @@ its ledger lines go in the Report.
 - If a move's commit undoes an earlier round's move, a reversal
   Classify missed, revert the new commit, stop, and write the Report
   with this round's ledger lines.
-- A "report only" request skips locating the sensors and stops after the
-  first Find and Classify, reporting the findings by class. It lists
-  the issues it would file in place of filing them.
+- A report-only run skips locating the sensors and stops after the first
+  Find and Classify, reporting the findings by class. It lists the
+  issues it would file in place of filing them.
 
 ## Report
 
@@ -170,6 +170,7 @@ as a Gotcha, a note on what will surprise the PR's reviewers, in the
 `create-pr` skill's format where installed. Mention it only where the
 move's name tells the PR's reviewers something the rest of the
 description doesn't, and only where the text it changed was as it stood
-at `<merge-base>`. A move on lines one of the PR's earlier commits wrote
-stays in its own commit body: the PR's reviewers see the `<merge-base>`
-form in the diff, never that commit's form.
+at `<merge-base>`: the PR's reviewers see that form in the diff, never
+a form one of the PR's commits wrote. In a branch run every move is on
+lines a PR commit wrote, so each stays in its own commit body; only a
+named-files run's moves can be Gotchas.
