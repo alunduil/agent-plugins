@@ -33,7 +33,7 @@ git diff <merge-base> --
 
 ## Round
 
-Each round has four steps: find, classify, apply, record.
+Each round has four steps: Find, Classify, Apply, Record.
 
 ### Find
 
