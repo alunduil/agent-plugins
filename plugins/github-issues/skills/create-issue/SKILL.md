@@ -1,11 +1,11 @@
 ---
 name: create-issue
-description: File a new GitHub issue in the checked-out repo — search first for duplicates/adjacent issues to update or reference, detect the repo's issue template if any, then compose title/body/labels/milestone matching house style. Use when asked to file, create, open, report, or track an issue.
+description: File a new GitHub issue in the checked-out repo — search first for duplicate or adjacent issues to update or cite, detect the repo's issue template, then compose title, body, labels, and milestone in house style. Use when asked to file, create, open, report, or track an issue.
 ---
 
 # Create issue
 
-Don't file first. Search and inspect before composing.
+Search and inspect before composing.
 
 ## GitHub API budget
 
@@ -24,7 +24,7 @@ session and parallel agent; REST has its own. Once GraphQL runs out,
 
 ## Dedup pre-flight
 
-Open *and* closed — omitting `--state` searches both:
+Search open *and* closed issues; omitting `--state` covers both:
 
 ```bash
 gh search issues "<keywords>" --repo <owner>/<repo> --limit 20
@@ -32,20 +32,19 @@ gh search issues "<keywords>" --repo <owner>/<repo> --limit 20
 
 Read near-matches with `gh api repos/:owner/:repo/issues/<N>`. Decide:
 
-- **Same outcome already open** — update the existing one
+- **Same outcome already open** — update the existing issue
   (`mcp__github__issue_write` with `method: update` for the body,
-  `mcp__github__add_issue_comment` for new context). Don't file a new
-  one.
+  `mcp__github__add_issue_comment` for new context).
 - **Same outcome closed for stale reasons** — reopen it
   (`mcp__github__issue_write`, `method: update`, `state: open`) with a
-  comment citing what changed. Don't file a new one.
+  comment citing what changed.
 - **Adjacent** (same area, different angle) — file new, cite the
-  existing in *Additional context*; consider a `link-issues` edge.
+  existing one in *Additional context*; consider a `link-issues` edge.
 - **Partially covers** — narrow the new issue to the uncovered
   slice; cross-reference both ways.
 - **Nothing close** — file new.
 
-If torn, surface the call rather than silently pick.
+If torn, surface the call to the user.
 
 ## Detect repo conventions
 
@@ -59,23 +58,23 @@ gh api 'repos/:owner/:repo/issues?per_page=5&state=all' \
   --jq '.[].title'                       # skim recent house style
 ```
 
-Template present → read it and fill its fields into the body.
-Templates encode the project's required fields; don't bypass with a
-freeform body.
+If a template exists, read it and fill its fields into the body. It
+encodes the project's required fields.
 
 ## Standard structure (no template)
 
-- **Title** — statement true when done. Active voice, outcome.
-  *"Profile writes persist across API restarts in Firestore"*,
-  not *"Fix profile persistence"*.
-- **Summary** — 1-2 sentences. What this delivers.
-- **Motivation** — what problem, dependency, or opportunity drives
+- **Title** — a statement true when done, in active voice, naming the
+  outcome. *"Profile writes persist across API restarts in
+  Firestore"*, not *"Fix profile persistence"*.
+- **Summary** — 1-2 sentences on what this delivers.
+- **Motivation** — the problem, dependency, or opportunity that drives
   it. Cite the trigger (PR review, incident, related issue).
-- **Scope** — concrete changes, specific enough to start without
-  guessing. Bullets, not prose.
-- **Acceptance criteria** — measurable conditions, `- [ ]` task-list.
-- **Additional context** — links, screenshots, related issues, only
-  when they help. Skip the section if empty.
+- **Scope** — concrete changes as bullets, specific enough to start
+  without guessing.
+- **Acceptance criteria** — measurable conditions as a `- [ ]` task
+  list.
+- **Additional context** — links, screenshots, or related issues, only
+  when they help. Omit the section when empty.
 
 Name every machine, repository, and date: a hostname in place of
 "this host", `owner/repo#N` in place of "here", `2026-11-14` in place
@@ -83,18 +82,18 @@ of "today". The issue is read later, from another context.
 
 ## Labels and milestones
 
-- Pick existing labels. Don't invent inline — if nothing fits, skip
-  or raise the label question separately.
-- Milestone: assign if closing the issue moves one of the
-  milestone's key results (its "As measured by" checklist). Unset
-  otherwise. Never use milestones as labels.
+- Pick existing labels. If none fits, skip labels or raise the label
+  question separately.
+- Milestone: assign it if closing the issue moves one of the
+  milestone's key results (its "As measured by" checklist). Otherwise
+  leave it unset. Never use milestones as labels.
 - Creating a new milestone → `plan-milestone` skill.
-- Relating to other issues/PRs → `link-issues` skill, after submit.
+- Relating to other issues or PRs → `link-issues` skill, after submit.
 
 ## Submit
 
-Filing creates shared state — propose the body before submitting on
-any non-obvious choice (scope, label call, dedup verdict).
+Filing creates shared state. When any choice is non-obvious (scope,
+label call, dedup verdict), propose the body before submitting.
 
 File with the issue-write tool (`mcp__github__issue_write`, `method:
 create`), or `gh api repos/:owner/:repo/issues -f title=... -f
@@ -105,9 +104,9 @@ body=...`:
 
 ## Procedure
 
-1. Search open + closed; decide update / reopen / new / link.
-2. Detect template; else prepare standard structure.
-3. Fetch labels and milestones; pick fitters or skip.
+1. Search open and closed issues; decide update, reopen, new, or link.
+2. Detect the template; without one, use the standard structure.
+3. Fetch labels and milestones; pick the ones that fit or skip.
 4. Compose; surface non-obvious choices.
-5. Submit; capture URL.
-6. Apply cross-edges via `link-issues` if related.
+5. Submit; capture the URL.
+6. If related, apply cross-edges via `link-issues`.

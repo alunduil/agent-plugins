@@ -1,11 +1,11 @@
 ---
 name: link-issues
-description: Relate GitHub issues and PRs — pick the right edge type (blocked-by via GraphQL, parent/sub-issue, Closes/Fixes in PR body, plain mention) and apply it. Use when asked to link, block, depend on, make a subtask of, or close-on-merge.
+description: Relate GitHub issues and PRs — pick the edge type (blocked-by via GraphQL, parent/sub-issue, Closes/Fixes in PR body, plain mention) and apply it. Use when asked to link, block, depend on, make a subtask of, or close-on-merge.
 ---
 
 # Link issues
 
-Pick the *strongest accurate* relationship — but no stronger.
+Pick the strongest relationship that is accurate.
 
 ## Decision tree
 
@@ -14,16 +14,14 @@ Pick the *strongest accurate* relationship — but no stronger.
 - **blocked-by / blocks** — A can't proceed or ship until B lands.
   Both are peer-sized; B is *not* a piece of A. Surfaces in the
   dependency graph and gates closing.
-- **parent / sub-issue** — A is decomposition of parent B's work.
-  Sub wouldn't exist on its own; parent isn't done until subs are.
-  Subs roll up into parent's progress.
-- **plain `#N` mention** — context only, no causal edge. Discussion,
+- **parent / sub-issue** — A decomposes parent B's work. The sub
+  wouldn't exist on its own; the parent isn't done until its subs
+  are. Subs roll up into the parent's progress.
+- **plain `#N` mention** — context only, no causal edge: discussion,
   prior art, "see also". Default when nothing stronger fits.
 
-The trap: reaching for parent/sub-issue when blocked-by is what's
-meant, because sub-issues were the only hierarchy GitHub had for
-years. Size test — peer-sized → blocked-by; smaller-than-parent →
-sub-issue.
+Choose between blocked-by and sub-issue by size: peer-sized →
+blocked-by; smaller than the parent → sub-issue.
 
 ## How to apply each
 
@@ -42,8 +40,8 @@ close, fix, resolve (any tense).
 
 Two round-trips minimum: GraphQL executes one operation per request
 and `Mutation` doesn't expose `repository`, so query and mutation
-can't share a document. The lookup is aliased so both IDs return in
-one call (one rate-limit point), then the mutation runs.
+can't share a document. Alias the lookup so both IDs return in one
+call, costing one rate-limit point.
 
 ```bash
 read A_ID B_ID <<<"$(gh api graphql \
@@ -65,8 +63,8 @@ gh api graphql -f a="$A_ID" -f b="$B_ID" -f query='
   }'
 ```
 
-Cross-repo: lift each alias above `repository` so each issue gets
-its own repo selection in the same query:
+Cross-repo: put each alias on `repository`, so each issue selects its
+own repo in the same query:
 
 ```graphql
 a: repository(owner: $oA, name: $rA) { issue(number: $nA) { id } }
@@ -75,13 +73,12 @@ b: repository(owner: $oB, name: $rB) { issue(number: $nB) { id } }
 
 Removal: `removeBlockedBy(input: { issueId, blockingIssueId })`.
 Read: `Issue.blockedBy`, `Issue.blocking`, `Issue.issueDependenciesSummary`.
-Use `-f` (not `-F`) for `ID!` variables — `-F` coerces to Int/Bool.
+Pass `ID!` variables with `-f`; `-F` coerces values to Int or Bool.
 
 ### Parent / sub-issue
 
-REST (no GraphQL needed). `sub_issue_id` is the sub's **database id**
-(`.id` from the REST issue endpoint), not its number or node id; one
-extra GET resolves it.
+Use REST. `sub_issue_id` is the sub's **database id** (`.id` from the
+REST issue endpoint), not its number or node id.
 
 ```bash
 SUB_ID=$(gh api repos/OWNER/REPO/issues/<sub> --jq '.id')
@@ -98,16 +95,16 @@ endpoints.
 
 ### Plain mention
 
-Just `#123` in the body. No tooling.
+Write `#123` in the body.
 
 ## Procedure
 
-1. Read both issues — what each is *for*. Don't link from the user's
-   framing alone.
+1. Read both issues to learn what each is *for*, beyond the user's
+   framing.
 2. Apply the strongest accurate edge using the size test: peer-sized
-   → blocked-by; smaller-than-parent → sub-issue; resolved-by-merge →
-   Closes; otherwise → plain mention. If torn between two, surface;
-   don't silently pick.
+   → blocked-by; smaller than the parent → sub-issue; resolved by
+   merge → Closes; otherwise → plain mention. If torn between two,
+   surface the choice to the user.
 3. Verify it reads back: `Issue.blockedBy` / `Issue.subIssues` for
    graph edges, the PR body for Closes.
 4. A blocked-by edge on an issue in a milestone: place the blocker
