@@ -34,3 +34,5 @@ In Claude Code:
 - `security-modeling`: `draw-data-flow-diagram` draws a system's data
   flows and trust boundaries in Mermaid, and `model-threats` walks that
   diagram with STRIDE.
+- `renovate`: `configure-renovate` writes or audits `renovate.json`,
+  checking for dependencies that can never update yet look current.

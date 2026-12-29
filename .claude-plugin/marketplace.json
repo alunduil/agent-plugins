@@ -31,6 +31,10 @@
     {
       "name": "security-modeling",
       "source": "./plugins/security-modeling"
+    },
+    {
+      "name": "renovate",
+      "source": "./plugins/renovate"
     }
   ]
 }

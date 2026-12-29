@@ -1,4 +1,6 @@
 config:
-  # A table row can't wrap.
+  # Table rows can't wrap, and a code sample's lines are meant to be
+  # copied as they are.
   MD013:
     tables: false
+    code_blocks: false
