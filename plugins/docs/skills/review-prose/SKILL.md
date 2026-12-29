@@ -8,8 +8,8 @@ description: Review and rewrite every piece of prose a branch or PR introduces o
 Vale checks mechanics. This skill checks what Vale can't: register,
 redundancy with the code, and whether a sentence is history rather
 than documentation. An author rereading their own text sees what they
-meant to write, so fresh subagents review it and the author applies
-the subagents' findings.
+meant to write, so fresh subagents review it, and the agent running
+this skill (the author) applies their findings.
 
 Run it after refactoring, since refactoring writes prose: extracted
 functions get docstrings. Run it again after any later edit.
@@ -37,18 +37,18 @@ in the `github` plugin writes them.
 
 Belongs in the tree:
 
-- A comment earns its place only if it would be true and useful to a
-  stranger in 18 months. Keep timeless why, non-obvious patterns, and
+- Keep a comment only if it would be true and useful to a stranger in
+  18 months. Keep timeless why, non-obvious patterns, and
   protocol details the code doesn't show.
 - Cut prose that restates what a line, command, or config already
   says.
 - Change narration ("previously", "now uses", "fixed X", "this PR")
   moves to the commit message.
-- The why stays at the decision site. Cut a helper's docstring that
-  restates its caller's decision.
-- State the rule, not an inventory. A copied `if:` expression, a list
-  of the files a rule applies to, or "X is the only step that does Y
-  today" goes stale silently; state the criterion instead.
+- The why stays in the code that makes the decision. Cut a helper's
+  docstring that restates its caller's decision.
+- Replace an inventory with the criterion behind it: a copied `if:`
+  expression, a list of the files a rule applies to, or "X is the only
+  step that does Y today" goes stale silently.
 - Keep every sentence that discloses a speculation or a limit ("wider
   than the call sites that exist today"). Cutting one makes the rest
   read as grounded.
@@ -77,22 +77,23 @@ Pages:
   prose structure. Link to an argument instead of repeating it on
   another page. Use one term per concept. Move content to the page it
   serves.
-- Claims agree across pages and with the evidence they cite. A planned
-  feature or safeguard is written in the conditional ("would block").
+- Claims agree across pages and with the evidence they cite. Write a
+  planned feature or safeguard in the conditional ("would block").
 - Every `#anchor` link resolves after headings change.
 
 ## Run a round
 
-Each round runs three subagents in parallel, each new and given no
-earlier round's context, so none anchors on an earlier reading. Every
+Each round runs three subagents in parallel, each new and given
+nothing from earlier rounds except the ledger, so none anchors on an
+earlier reading. Every
 subagent reports findings only and edits nothing.
 
 1. **Reviewer.** Give it the surfaces. Paste the `write-technical-prose`
    rules and the checklist into its prompt; a subagent given only the
-   skill's name misses its rules. If the repo has `.vale.ini`, it runs
-   Vale on the files and reports only the errors, plus the warnings and
-   suggestions it agrees with. Quoted text, such as another program's
-   output, stays verbatim.
+   skill's name misses the rules. If the repo has `.vale.ini`, the
+   reviewer runs Vale on the files and reports only the errors, plus
+   the warnings and suggestions it agrees with. It proposes no change
+   to quoted text, such as another program's output.
 2. **Fresh-context reader.** Give it only the prose surfaces:
    comments, docstrings, docs, skill text, commit messages, and names,
    with no code and no conversation. It reports each passage it can't
@@ -106,9 +107,13 @@ subagent reports findings only and edits nothing.
    - AI-targeted text (skills, `CLAUDE.md`, prompts, hooks), which
      loads every relevant turn, is concise and is written as positive
      instructions that state the chosen approach without naming the
-     rejected one. A prohibition with no alternative stays negative.
-   - Text posted under the user's name in a repo they don't own
-     follows the user's voice guide.
+     rejected one. A prohibition with no alternative stays negative,
+     and a review checklist may name the defect it detects.
+   - A skill's `description:` loads every session and decides whether
+     the skill triggers, so it names the requests that should trigger
+     it.
+   - Text the user submits to a repo they don't own follows the user's
+     voice guide.
 
 Instruct every subagent to:
 
@@ -125,8 +130,8 @@ Instruct every subagent to:
 
 ## Keep a ledger
 
-The ledger lists the choices rounds have settled between two wordings
-that both pass the checklist. A fresh subagent has no memory of
+The ledger lists each choice an earlier round made between two
+wordings that both pass the checklist. A fresh subagent has no memory of
 earlier rounds, so it can switch between such wordings each round:
 widening a claim's scope, then narrowing it, then widening it again.
 The ledger stops that.
@@ -161,18 +166,17 @@ evidence doesn't settle it, ask the user.
    own, ask them for their voice guide.
 2. Run a round.
 3. Triage its findings. Apply the integrated ones. Record integrated
-   commit-message findings for the report instead; they don't count
-   toward step 6.
+   commit-message findings for the report instead.
 4. Run the repo's sensors (formatter, linters, tests), and fix what
    they report.
-5. Commit the round as "Apply prose review round N", so one
-   `git revert` undoes it.
+5. If the round changed files, commit it as
+   "Apply prose review round N", so one `git revert` undoes it.
 6. Repeat from step 2 until a round has nothing to integrate. That
    round is the fixed point. Fresh subagents always report something,
    so count only integrated findings other than commit-message ones.
-7. Stop early, after committing, when a fix applied this round turns
-   out to restore a wording an earlier round replaced. That is
-   oscillation; report it.
+7. Stop early, after committing, when a fix applied this round
+   restores a wording an earlier round replaced: a reversal that
+   triage missed. That is oscillation; report it.
 
 ## Report the result
 
