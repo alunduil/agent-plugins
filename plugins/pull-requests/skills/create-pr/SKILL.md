@@ -31,11 +31,11 @@ gh api repos/:owner/:repo/pulls \
   --jq ".[] | select(.head.ref==\"$branch\") | {number, state, url}"
 # Commits in this PR.
 git log --oneline main..HEAD
-# Iterating? Read the current title and body.
+# Iterating on an existing PR.
 gh api repos/:owner/:repo/pulls/<N> --jq '{title, body}'
 ```
 
-- Existing PR for the branch → iterate on it, don't open a second.
+- Existing PR for the branch → iterate on it.
 - Find the issue this resolves (branch name, commit trailers, the
   task). A PR that closes one carries `Closes #<N>` in the body.
 
@@ -48,8 +48,8 @@ ls .github/pull_request_template.md \
    docs/pull_request_template.md 2>/dev/null
 ```
 
-Template present → fill its sections; don't swap its structure for
-ours. Absent → use the structure below.
+Template present → fill its sections and keep its structure.
+Absent → use the structure below.
 
 ## Body structure (no template)
 
@@ -77,7 +77,7 @@ shows.
 - **Verification** — *how we know it's correct.* A bullet per material
   check beyond CI, past tense ("ran X, confirmed Y"). Skip trivial
   steps. Omit the section when CI covers everything; unverified items
-  go in Gotchas, not here.
+  go in Gotchas.
 
 ## House rules
 
@@ -87,17 +87,17 @@ shows.
   outcome changed, via the PR-update tool
   (`mcp__github__update_pull_request`, or `gh api -X PATCH
   repos/:owner/:repo/pulls/<N>`). Appending each round drifts toward
-  changelog narration. Before the update,
-  `diff -u` the live title and body against Claude's last write this
-  session, else against the new ones. If they differ, show the diff
-  and ask: merge the edits in, overwrite, or stop.
-- **Description, not comments.** Carry updates in the body — the single
-  source of truth. The only allowed PR comment is a direct reply to an
-  existing comment on that PR.
+  changelog narration. Before the update, `diff -u` the live title and
+  body against the ones Claude last wrote this session, or against the
+  new ones when Claude hasn't written any. If they differ, show the
+  diff and ask: merge the edits in, overwrite, or stop.
+- **Description, not comments.** Carry updates in the body, the single
+  source of truth. Comment only to reply to an existing comment on that
+  PR.
 - **External repos use a different voice.** On a repo the user doesn't
   own, the description follows the user's voice guide for external
-  posts when one is loaded (conversational, hedged, first-person) — not
-  the structured blocks above, which are for our own repos.
+  posts when one is loaded (conversational, hedged, first-person) in
+  place of the structured blocks above.
 
 ## Open the PR
 
@@ -165,4 +165,4 @@ it already uses `PULL_REQUEST_TEMPLATE.md` for other GitHub files.
 4. Open as a draft with `Closes #<N>`; capture the URL.
 5. Assign the PR.
 6. Iterating later → check the live title and body for edits, then
-   regenerate the whole body and retitle if needed, never append.
+   regenerate the whole body and retitle if needed.

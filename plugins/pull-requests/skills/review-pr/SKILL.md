@@ -5,9 +5,9 @@ description: Review a pull request's diff against the cross-repo judgment bar �
 
 # Review PR
 
-The repo's sensors already assert what a machine can. This review is
-the residue: whether the change is *right*, not whether it is clean.
-Read the diff — the tree is context, not the subject. `/code-review`
+The repo's sensors already assert what a machine can. Review the
+residue: whether the change is *right*, not whether it is clean.
+Review the diff, reading the tree only for context. `/code-review`
 hunts bugs and cleanups in the same diff; this is the judgment pass
 beside it.
 
@@ -47,8 +47,7 @@ as review prose tells the author nothing new.
 
 ## Scope
 
-What the discovered sensors assert draws the review's boundary, in both
-directions:
+The discovered sensors set the review's boundary in both directions:
 
 - A sensor covers it → it drops out. `shellcheck` owns quoting, the
   type checker owns annotations, `detect-private-key` owns anything
