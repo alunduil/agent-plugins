@@ -49,7 +49,8 @@ Each round has four steps: Find, Classify, Apply, Record.
 Start a fresh read-only reviewer subagent each round, so it doesn't
 anchor on earlier rounds. Brief it with:
 
-- The diff command and the files in scope.
+- The diff command and the files in scope, with named files read in
+  full.
 - The reader of each file: who maintains the code, or who reads the
   document and what they already know. Include any format the repo
   requires for that document.
@@ -57,9 +58,9 @@ anchor on earlier rounds. Brief it with:
 - The settled-decisions ledger (see Record), as "keep these as they
   are".
 - "Report findings only. Do not edit files."
-- For each finding: file and line, the catalogue entry, the current
-  text, and the replacement. Rank by value, skip matters of taste, and
-  keep the report under 400 words.
+- For each finding: file and line, the catalogue entry if one fits,
+  the current text, and the replacement. Rank by value, skip matters of
+  taste, and keep the report under 400 words.
 
 Code smells, from Fowler's vocabulary, with the refactorings that fix
 each:
@@ -104,9 +105,10 @@ sentences, paragraphs, and sections:
 
 Put every finding in one class:
 
-- **Integrate**: it improves the change for its reader.
-- **Reverse**: it restores an earlier form, one the ledger names or one
-  an earlier commit of the same lines shows (`git log -p
+- **Integrate**: it improves the change for its reader, and no rule
+  under Dismiss names it.
+- **Reverse**: it changes a choice the ledger records, or restores a
+  form an earlier commit of the same lines shows (`git log -p
   <merge-base>..HEAD -- <file>`). Reject it.
 - **Dismiss**: anything else, with a one-line reason. Dismiss a
   finding Scope files as an issue, citing the issue. Dismiss an
