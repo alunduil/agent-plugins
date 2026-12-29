@@ -1,6 +1,6 @@
 ---
 name: review-prose
-description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, Markdown docs, READMEs, ADRs, skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round's fixes, and stops when a round has nothing to integrate. Use when asked to review a PR's docs, comments, or prose, or after refactoring a branch.
+description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, Markdown docs, READMEs, architecture decision records (ADRs), skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round's fixes, and stops when a round has nothing to integrate. Use when asked to review a PR's docs, comments, or prose, or after refactoring a branch.
 ---
 
 # Review prose
@@ -9,7 +9,7 @@ Vale checks mechanics. This skill checks what Vale can't: register,
 redundancy with the code, and whether a sentence is history rather
 than documentation. An author rereading their own text sees what they
 meant to write, so fresh subagents review it, and the agent running
-this skill (the author) applies their findings.
+this skill (the author) applies the subagents' findings.
 
 Run it after refactoring, since refactoring adds prose: extracted
 functions get docstrings. Run it again after any later edit.
@@ -99,7 +99,8 @@ nothing.
    the warnings and suggestions it agrees with. It leaves quoted text,
    such as another program's output, as written.
 2. **Fresh-context reader.** Give it only the prose surfaces:
-   comments, docstrings, docs, skill text, commit messages, and names,
+   comments, docstrings, docs, skill and `CLAUDE.md` text, commit
+   messages, and names,
    with no code and no conversation. It reports each passage it can't
    follow, citing the rule that a reader without the code or the
    conversation can follow every passage. Prose that needs the code to
@@ -144,7 +145,7 @@ both pass, it can switch between them each round: widening a claim's
 scope, then narrowing it, then widening it again. The ledger stops
 that.
 
-- After triage, add one line for each reversed finding and each
+- After triage, add one line for each finding classed Reverse and each
   finding dismissed as a preference, such as "the subject of the opening
   sentence in `docs/install.md` is the operator".
 - Put the round's ledger lines in that round's commit message body.
@@ -170,7 +171,8 @@ Classify every finding before applying any:
   dismiss it as a preference and pin the current form in the ledger.
 
 Settle each meaning question from the evidence the claim cites. If the
-evidence doesn't settle it, ask the user. A settled meaning question
+evidence doesn't settle it, ask the user, and leave the claim as
+written until they answer. A settled meaning question
 is integrated when the claim changes and dismissed when it stands.
 
 ## Procedure
@@ -186,7 +188,8 @@ is integrated when the claim changes and dismissed when it stands.
    "Apply prose review round N", so one `git revert` undoes it. A
    round that changed no files passes its ledger lines to the next
    round's commit, or to the report if the loop stops.
-6. Repeat from step 2 until a round has nothing to integrate. That
+6. Repeat from step 2 until a round has nothing to integrate. Fixes
+   from step 4 don't count. That
    round is the fixed point. Fresh subagents usually report something,
    so count only integrated findings other than commit-message ones.
 7. Stop early, after committing, when a fix applied this round
