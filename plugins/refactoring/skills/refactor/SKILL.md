@@ -29,7 +29,8 @@ git diff <merge-base> --
 ```
 
 For files the user names, `<merge-base>` is `HEAD` before the first
-round.
+round. Put its hash in the first round's ledger lines, so a resumed run
+can find it.
 
 - Refactor only lines the change touches. Files the user names are in
   scope in full. File a smell outside the scope, or a finding whose fix
@@ -153,9 +154,10 @@ in the Report.
 ## Report
 
 For each round, list the findings by class: each integrated move with
-its commit, each reversal with the ledger line or earlier commit it
-matches, and each dismissal with its reason. Then list the issues Scope
-filed and the last round's ledger lines.
+its commit, or in a report-only run with its replacement, each reversal
+with the ledger line or earlier commit it matches, and each dismissal
+with its reason. Then list the issues Scope filed and the last round's
+ledger lines.
 
 When writing or regenerating the PR's description, mention a move only
 as a Gotcha in the `create-pr` skill's format, where installed, and only
