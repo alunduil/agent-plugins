@@ -10,7 +10,8 @@ change in rounds. A round's moves can expose smells the round could not
 see, so the loop repeats. `/simplify` makes one cleanup pass in one
 change; this skill commits each move alone and stops at a fixed point.
 The `review-pr` skill, where installed, judges the same change and
-reports; this skill changes it.
+reports; this skill changes it. The `review-prose` skill, where
+installed, checks the change's prose after this skill runs.
 
 ## Scope
 
