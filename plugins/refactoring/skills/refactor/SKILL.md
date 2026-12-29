@@ -170,5 +170,6 @@ as a Gotcha, a note on what will surprise the PR's reviewers, in the
 `create-pr` skill's format where installed. Mention it only where the
 move's name tells the PR's reviewers something the rest of the
 description doesn't, and only where the text it changed was as it stood
-at `<merge-base>`. The PR's reviewers see that form in the diff, never
-a form one of the PR's earlier commits wrote.
+at `<merge-base>`. A move on lines one of the PR's earlier commits wrote
+stays in its own commit body: the PR's reviewers see the `<merge-base>`
+form in the diff, never that commit's form.
