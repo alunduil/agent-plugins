@@ -1,6 +1,6 @@
 ---
 name: score-milestone
-description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Runs a weekly check-in that writes nothing, and grades the objective on or after the due date. Use when asked to score, grade, review, or check in on a milestone, check progress on its key results, or record a month-end result.
+description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Runs a weekly check-in that writes nothing, and grades the objective on or after the due date. Use when asked to score or grade a milestone, review its progress, or check in on it, check progress on its key results, or record a month-end result.
 ---
 
 # Score milestone
@@ -56,9 +56,7 @@ For each key result, run or read the check it names:
 - **Count:** enumerate every item counted, across repositories when
   the key result spans them. Cite the list and the fraction.
 
-Issues and pull requests in the milestone show where to look, but
-never count as evidence. When an issue has closed and its key
-result's check still fails, the check decides the score.
+Issues and pull requests in the milestone show where to look.
 
 When a check can't be run (no access, ambiguous wording), say so and
 propose no score for that key result.
@@ -76,21 +74,21 @@ For each objective, report:
   and pull requests merged.
 - The issues to work first this week, by the ranking.
 - Each open issue the Inbox project hides: one shown Closed while
-  open, or one blocked by an issue in neither its objective's
-  milestones, an earlier-ranked one, nor the canonical milestone's
-  `Exceptions:`. Propose moving the blocker in, ranking its
-  objective earlier, or correcting the status, per plan-milestone's
-  *Blockers*.
+  open, or one blocked by an issue that is in none of its
+  objective's milestones or an earlier-ranked milestone, and isn't
+  recorded in the canonical milestone's `Exceptions:`. Propose moving
+  the blocker in, ranking the blocker's objective earlier, or
+  correcting the status, per plan-milestone's *Blockers*.
 
-Flag a committed objective that can no longer credibly reach 1.0,
-with the key results holding it back, that week. Give the user the
+In the check-in that finds it, flag a committed objective that can
+no longer reach 1.0, and name the key results short of target. Give the user the
 options: move other work to deliver it, or accept the miss and its
 postmortem.
 
 ## Propose scores
 
-Grade on the due date's day or after. This section and *Grade the
-objective* run then.
+Run *Propose scores* and *Grade the objective* on the due date's day
+or after.
 
 - Score each key result from its evidence. Use the partial-credit
   rule the milestone states; otherwise score the share of the

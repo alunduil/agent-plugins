@@ -1,6 +1,6 @@
 ---
 name: plan-milestone
-description: Create, scope, assign, and close GitHub milestones as monthly OKRs written to Google's OKR playbook — one committed or aspirational objective per milestone, ranked by month, key results as an "As measured by" checklist scored 0.0–1.0. Use when adding a milestone, planning a month's objectives, writing or reviewing an objective and its key results, deciding whether work or a blocker belongs in one, or at month end to grade and close the month. Never as labels.
+description: Create, scope, assign, and close GitHub milestones as monthly OKRs written to Google's OKR playbook — one committed or aspirational objective per milestone, ranked by month, key results as an "As measured by" checklist scored 0.0–1.0. Use when adding a milestone, planning a month's objectives, writing or reviewing an objective and its key results, deciding whether work or a blocker belongs in one, or at month end to close the month's milestones and plan the next.
 ---
 
 # Plan milestone
@@ -13,8 +13,8 @@ playbook](https://www.whatmatters.com/resources/google-okr-playbook).
 departs; read it before changing a rule.
 
 Milestones cover the Inbox repositories: every non-archived
-repository with issues enabled owned by `alunduil`, `dungeon-studio`,
-or `qua-world`. Their issues are tracked on the [Inbox project](https://github.com/users/alunduil/projects/3).
+repository, with issues enabled, that `alunduil`, `dungeon-studio`, or
+`qua-world` owns. Their issues are tracked on the [Inbox project](https://github.com/users/alunduil/projects/3).
 
 Objectives run on a monthly cycle:
 
@@ -70,10 +70,10 @@ milestone and a supporting milestone in each other repository.
 - **Supporting:** same title and due date. Its description links the
   canonical milestone, and its key results state what its repository
   contributes, per *Writing key results*; together they cover the
-  repository's part, not the whole objective. Measure a contribution
-  that only unblocks a canonical key result, such as a decision
-  another repository builds on, by the count it changes, such as
-  rules decided:
+  repository's part, not the whole objective. When a contribution
+  only unblocks a canonical key result, such as a decision another
+  repository builds on, measure the count it changes, such as rules
+  decided:
 
   ```markdown
   Supports: <canonical milestone URL>
@@ -87,7 +87,8 @@ milestone and a supporting milestone in each other repository.
 
 Edit the canonical milestone first, then check each supporting one
 still contributes to it. `milestone_drift` lists the supporting
-milestones whose title or due date differ.
+milestones whose title or due date differ from their canonical
+milestone's.
 
 ## Writing the objective
 
@@ -120,8 +121,8 @@ Key results are measurable outcomes that prove the objective.
   confirm it on the live system.
 - A verb like consult, help, analyse, or participate marks an
   activity, and so does a finished document, a closed issue, or
-  compliance inside a date window; restate it as the count or rate
-  it changes.
+  compliance inside a date window; restate such a key result as the
+  count or rate it changes.
 - Name the effect a user sees. A release, merge, or launch counts
   only as evidence of that effect.
 - A grader scores it 0.0–1.0 at review without asking the author.
@@ -193,13 +194,12 @@ since they share one person's time. A supporting milestone counts
 toward its canonical one.
 
 - The month's capacity is its throughput: the mean number of
-  objectives closed per month over the last three months, or the
-  months available if fewer, by the month in their titles in
-  `inbox_objectives closed`.
-- Committed objectives use most of the month's capacity, not all of
-  it. Committed and aspirational objectives together need somewhat
-  more than the month's capacity; if they fit, the aspirational ones
-  are commitments in practice.
+  objectives in `inbox_objectives closed` per title month, over the
+  last three months, or the months available if fewer.
+- Committed objectives use most of the month's capacity. Committed
+  and aspirational objectives together need somewhat more than the
+  month's capacity; if they fit, the aspirational ones are
+  commitments in practice.
 - Plan at most one more committed objective than last month, and
   only when every committed objective titled with last month, open or
   closed, scored 1.0.
@@ -224,7 +224,7 @@ Other groupings use other tools:
 ## Faults
 
 A fault that blocks ranked work and has been reported in two issues
-is fixed in the capacity committed objectives leave free, ahead of the
+is fixed in the capacity that committed objectives leave free, ahead of the
 next ranked issue, with no milestone. A fault that needs more than
 that capacity, or returns after a fix, gets an objective stated as the
 service level its users see, ranked like any other.
@@ -251,13 +251,13 @@ At the start of each month:
    objective*, *Writing key results*, and *Committed or
    aspirational*.
 4. Give each draft to a fresh subagent with the playbook's text and
-   this skill's tests, and none of your reasoning. Ask it for every
-   failed test, citing the test or playbook passage, and to mark a
-   failure blocking when a grader couldn't score a key result, or
-   show the key results sufficient, until it is fixed. Revise and
+   this skill's tests, and none of your reasoning. Ask it to list
+   every failed test, citing the test or playbook passage. A failure
+   is blocking when, until it is fixed, a grader can't score a key
+   result or can't show the key results sufficient. Revise and
    repeat, up to three rounds. Stop sooner when a round finds more
-   blocking failures than the one before: the revisions are adding
-   text, not fixing it. Then show the user any failures left.
+   blocking failures than the round before. Then show the user any
+   failures left.
 5. Show the month's plan to the user per *Presenting milestones*, and
    confirm it before writing it.
 
@@ -269,9 +269,10 @@ propose a rewrite only when it carries into the next month.
 
 Run on the month's last day or after.
 
-1. Move each candidate that has key results, all of which reached
-   their targets during the month being closed, to that month. Then grade every
-   objective titled with that month with the `score-milestone` skill.
+1. Move each candidate that has key results to the month being
+   closed when all of them reached their targets during that month.
+   Then grade every objective titled with that month with the
+   `score-milestone` skill.
 2. List the open issues in the canonical and supporting milestones.
    Close the objective's milestones only when there are none and a
    later milestone restates each aspirational key result below 1.0.
@@ -349,7 +350,7 @@ milestone_drift() {
 inbox_objectives open    # this month's objectives and the candidates
 inbox_objectives closed  # velocity check: throughput
 inbox_objectives all     # velocity check: last month's committed scores
-milestone_drift          # supporting milestones out of line
+milestone_drift          # supporting milestones whose title or due date differs
 
 gh api repos/:owner/:repo/milestones \
   -f title='2026-11: <objective>' \

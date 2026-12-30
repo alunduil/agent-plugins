@@ -28,7 +28,7 @@ a team to one person working across many repositories with agents.
 | Work goes to the highest-ranked objective with an open, unblocked issue | Departure: the sources say nothing about order within a cycle. |
 | Weekly check-in that writes nothing; grades on the due date's day or after | Weekly: checking in is "action to get it back on track", and grading's purpose is "to provide the impetus to craft new OKRs for the next OKR cycle". Tracking: "Tracking should be an integral part of every week". |
 | Check-in reports each measure and a red/yellow/green confidence | Tracking: altitude ("Where are we?") and attitude ("How do we feel about achieving our Key Result?"). |
-| Check-in flags issues the Inbox project hides | Weekly: check-ins ask "Are there any blockers that could stop you from achieving your objectives?" "2026-11: Every coding agent reads the same repo guide" missed 1.0 on issues shown Closed or blocked by later-ranked work. |
+| Check-in flags issues the Inbox project hides | Weekly: check-ins ask "Are there any blockers that could stop you from achieving your objectives?" "2026-11: Every coding agent reads the same repo guide" missed 1.0 because issues were shown Closed or blocked by later-ranked work. |
 | A candidate whose key results reach their targets during the month being closed is moved to that month and graded | Departure: keeps each month's history true to when the work happened. |
 | Planned objectives, carried or candidate, are moved to the month | Departure: the title month is the month the work is planned for, so check-ins and grades follow its due date. |
 | A candidate's month is set by asking the user what it ranks between | Departure: the month is its rank. |
@@ -55,15 +55,15 @@ a team to one person working across many repositories with agents.
 | Outcomes, not activities | Playbook: "must describe outcomes, not activities"; the consult, help, analyze, participate test. |
 | A release or launch is only evidence | Playbook, trap 5's "Launch X". |
 | Graded without asking the author | Playbook: "objectively assign a grade". Grading: "verify the score, with no debate". |
-| Measure, baseline, and target, with a `Baselines:` line | Departure: the sources never require a baseline. The playbook's "Improve daily sign-ups by 25 percent by May 1" implies one. The 2027-02 draft of "The work that matters most to me gets done first" passed the old format with "the ADR is written". |
+| Measure, baseline, and target, with a `Baselines:` line | Departure: the sources never require a baseline. The playbook's "Improve daily sign-ups by 25 percent by May 1" implies one. The 2027-02 draft of "The work that matters most to me gets done first" passed a format without baselines with the key result "the architecture decision record (ADR) is written". |
 | One plain sentence per key result; commands, populations, windows, and exclusions on a `Grading:` line | Playbook: "Make sure the metrics are unambiguous". Departure in the plain sentence and separate line: the 2027-01 plan's review rounds moved commands and regexes into key results, and blocking failures rose from 6 to 9. |
 | Baselines read from the repository that manages the thing, then confirmed live | Departure: the sources say nothing on evidence. A 2027-01 draft missed TrueNAS's Tailscale serve file, which the live app hid and Terraform held. |
 | Partial credit is the share of the distance from baseline to target, held to 0.0–1.0 | Grading: "For every Key Result, we mark how far we got." |
 | Together sufficient | Playbook, trap 6. Departure in narrowing the objective: the 2027-01 title "Nothing I encrypt today can be decrypted by a future quantum computer" claimed channels its non-goals excluded. |
 | Two to four per objective | Departure: the sources give no number. |
-| Dated only when the target has a date of its own | Playbook: "Use real dates." Departure from forcing early dates: a measure with a baseline shows each day whether the plan is real. |
+| Dated only when the target has a date of its own | Playbook: "Use real dates." Departure in leaving other key results undated: a measure with a baseline shows its progress each day. |
 | Supporting milestones state their repository's contribution | Playbook: "OKRs committing to each group's contribution should appear explicitly in each such group's OKRs." |
-| A fresh subagent reviews each draft, up to three rounds, stopping when blocking failures rise | Departure: the sources don't review drafts. On 2026-12-28 a reviewer given the playbook found five faults a session had missed. The 2027-01 plan's rounds went from 6 to 9 blocking failures. |
+| A fresh subagent reviews each draft, up to three rounds, stopping when blocking failures rise | Departure: the sources don't review drafts. On 2026-12-28 a reviewer given the playbook found five failed tests a session had missed. The 2027-01 plan's rounds went from 6 to 9 blocking failures. |
 | The standard applies to objectives planned into a month | Changes: "The bar for changing OKRs should be high." |
 
 ## Committed or aspirational
@@ -86,7 +86,7 @@ a team to one person working across many repositories with agents.
 | --- | --- |
 | Committed uses most capacity; together somewhat more | Playbook, trap 4. |
 | Capacity is the last three months' throughput, or the months available | Changes: "Use what you've learned about your real capacity". Departure in the three-month window. |
-| At most one more committed objective than last month, after a clean month | Departure: a local limit on committing more. |
+| At most one more committed objective than last month, only when every committed objective titled with last month scored 1.0 | Departure: a local limit on committing more. |
 | Aspirational objectives always at 1.0 are aimed too low | Playbook's 0.7 expectation; Grading: "if you’re consistently scoring 100% on all your Aspirational OKRs – that’s sandbagging." |
 | A fault reported twice that blocks ranked work uses the free capacity | Playbook, trap 4 leaves capacity outside committed objectives. Departure in the two-report threshold: the `~/.cache` cleaner fault waited unranked through three reports. |
 
@@ -98,7 +98,7 @@ a team to one person working across many repositories with agents.
 | Objective score is the mean | Grading: "Each one counts equally toward the OKR score." |
 | Dated `Scored` line kept; later grades add `Rescored` | Departure: keeps each month's score comparable when milestones stay open. |
 | Committed miss gets a postmortem of the grading lesson's four questions, and an issue per change it names | Playbook: "requires a postmortem". Grading: the four questions. Departure in filing issues, and in tracing each obstacle to its cause: the 2026-11 and 2026-12 postmortems found work hidden by board status and a later-ranked blocker. |
-| Aspirational objectives get a self-assessment; committed at 1.0 get no reflection | Grading pairs every grade with self-assessment and reflection. Departure: for one person, reflection earns its time where a commitment missed. |
+| Aspirational objectives get a self-assessment; committed at 1.0 get no reflection | Grading pairs every grade with self-assessment and reflection. Departure: for one person, reflection is worth one person's time only after a committed miss. |
 | Supporting milestones carry the canonical `Scored`, `Rescored`, and `Self-assessment` lines | Departure: GitHub shows each repository's milestone on its own. |
 
 ## GitHub mechanics
