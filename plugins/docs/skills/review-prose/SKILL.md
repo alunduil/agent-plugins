@@ -1,6 +1,6 @@
 ---
 name: review-prose
-description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, user-facing strings, metadata fields, Markdown docs, READMEs, architecture decision records (ADRs), skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round's fixes, and stops when a round has nothing to integrate. Use when asked to review a PR's docs, comments, user-facing messages, or prose, or after refactoring a branch.
+description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, user-facing strings, metadata fields, Markdown docs, READMEs, architecture decision records (ADRs), skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round's fixes, and stops when a round has nothing to integrate. Use when asked to review a PR's docs, comments, user-facing strings, or prose, or after refactoring a branch.
 ---
 
 # Review prose
@@ -65,11 +65,11 @@ Sentences:
   Literal verbs: a control blocks or allows an actor; it doesn't
   "hold" one.
 - Reword any garden-path sentence: one that misparses on first
-  reading. Check that each relative clause attaches to the intended
-  noun, that a dropped "that" doesn't make a clause's
-  subject read as the verb's object ("the check found the file
-  contained errors"), and that no list reads as a continuation of the
-  sentence before it.
+  reading. Check that:
+  - each relative clause attaches to the intended noun.
+  - a dropped "that" doesn't make a clause's subject read as the
+    verb's object ("the check found the file contained errors").
+  - no list reads as a continuation of the sentence before it.
 - Every "it", "that", and "such" has one possible antecedent.
 - Reword a line that starts with `#`. Git deletes it from a commit
   message written in an editor, and `#` followed by a space renders as
@@ -107,12 +107,12 @@ nothing.
    the warnings and suggestions it agrees with. It leaves quoted text,
    such as another program's output, as written.
 2. **Fresh-context reader.** Give it the text of every surface,
-   without the code around it and without the conversation. It reports
-   each passage it can't follow, citing the rule that a reader without
-   the code or the conversation can follow every passage. Prose that
-   needs the code to make sense either restates the code or is missing
-   context. Pair each user-facing string with the condition under
-   which the program displays it.
+   without the code around it and without the conversation, and pair
+   each user-facing string with the condition under which the program
+   displays it. It reports each passage it can't follow, citing the
+   rule that a reader without the code or the conversation can follow
+   every passage. Prose that needs the code to make sense either
+   restates the code or is missing context.
 3. **Audience.** Give it the surfaces and the user's voice guide if
    they supplied one. It names the reader of each surface: future
    maintainer, PR reviewer, user of the program, Claude loading
@@ -199,13 +199,13 @@ is integrated when the claim changes and dismissed when it stands.
    "Apply prose review round N", so one `git revert` undoes it. A
    round that changed no files passes its ledger lines to the next
    round's commit, or to the report if the loop stops.
-6. Repeat from step 2 until a round has nothing to integrate. Fixes
-   from step 4 don't count. That
-   round is the fixed point. Fresh subagents usually report something,
-   so count only integrated findings that change files.
+6. Repeat from step 2 until a round integrates no finding that
+   changes files; that round is the fixed point. Fresh subagents
+   usually report something, so dismissed and reversed findings don't
+   count, and neither do fixes from step 4.
 7. Stop early, after committing, when a fix applied this round
-   restores a wording an earlier round replaced: a reversal that
-   triage missed. That is oscillation; report it.
+   restores a wording an earlier round replaced. That is oscillation;
+   report it.
 
 ## Report the result
 
