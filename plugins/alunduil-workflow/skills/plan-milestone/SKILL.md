@@ -34,7 +34,7 @@ key results are written or rechecked when its month is planned.
 - **Title:** `YYYY-MM: <objective>` — e.g. `2026-11: Secrets resolve
   from 1Password on every host`. The month prefix ranks and filters;
   the objective reads in issue sidebars.
-- **Due date:** last day of the ranked month. To move an objective to
+- **Due date:** last day of the title month. To move an objective to
   another month, change the month prefix and the due date on its
   canonical and every supporting milestone.
 - **Description:**
@@ -125,7 +125,7 @@ Key results are measurable outcomes that prove the objective.
   count or rate it changes.
 - Name the effect a user sees. A release, merge, or launch counts
   only as evidence of that effect.
-- A grader scores it 0.0–1.0 at review without asking the author.
+- A grader scores each key result 0.0–1.0 at review without asking the author.
   Partial credit is the share of the distance covered from baseline
   to target, held to 0.0–1.0, unless the milestone states another
   rule.
@@ -143,7 +143,7 @@ Key results are measurable outcomes that prove the objective.
 Set the type when the objective's month is planned, and keep it
 until month end. A candidate's type is provisional.
 
-- **Committed:** the ranked month will deliver it; other work moves
+- **Committed:** the title month will deliver it; other work moves
   to make room. Expected score 1.0. A lower score needs a postmortem
   and a one-line reason.
 - **Aspirational:** the end state worth reaching, even without a
@@ -190,7 +190,7 @@ milestones, so a blocker outside them hides the ranked work.
 ## Velocity
 
 Capacity counts distinct objectives across every Inbox repository,
-since they share one person's time. A supporting milestone counts
+since every repository shares one person's time. A supporting milestone counts
 toward its canonical one.
 
 - The month's capacity is its throughput: the mean number of
@@ -204,7 +204,7 @@ toward its canonical one.
   only when every committed objective titled with last month, open or
   closed, scored 1.0.
 - Aspirational objectives that keep scoring 1.0 are aimed too low;
-  aim the next one further out.
+  set the next one's targets higher.
 - A repository with no ranked objective has no milestone.
 
 ## Assigning issues
@@ -223,20 +223,18 @@ Other groupings use other tools:
 
 ## Faults
 
-A fault that blocks ranked work and has been reported in two issues
-is fixed in the capacity that committed objectives leave free, ahead of the
-next ranked issue, with no milestone. A fault that needs more than
+Fix a fault that blocks ranked work and has been reported in two
+issues in the capacity that committed objectives leave free, ahead of
+the next ranked issue, with no milestone. A fault that needs more than
 that capacity, or returns after a fix, gets an objective stated as the
 service level its users see, ranked like any other.
 
 ## Presenting milestones
 
-Show a review of the open milestones, a month plan, or a month-end
-review as an OKR planning session. Group milestones by month. For
-each one, list its objective, its type, its key results, then its
-issues by title. An issue title
-that doesn't read clearly in that list is a finding: propose a new
-title.
+When showing open milestones, a month plan, or a month-end review,
+group milestones by month. For each one, list its objective, its
+type, its key results, then its issues by title. An issue title that
+doesn't read clearly in that list is a finding: propose a new title.
 
 ## Planning a month
 

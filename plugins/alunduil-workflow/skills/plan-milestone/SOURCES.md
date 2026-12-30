@@ -98,7 +98,7 @@ a team to one person working across many repositories with agents.
 | Objective score is the mean | Grading: "Each one counts equally toward the OKR score." |
 | Dated `Scored` line kept; later grades add `Rescored` | Departure: keeps each month's score comparable when milestones stay open. |
 | Committed miss gets a postmortem of the grading lesson's four questions, and an issue per change it names | Playbook: "requires a postmortem". Grading: the four questions. Departure in filing issues, and in tracing each obstacle to its cause: the 2026-11 and 2026-12 postmortems found work hidden by board status and a later-ranked blocker. |
-| Aspirational objectives get a self-assessment; committed at 1.0 get no reflection | Grading pairs every grade with self-assessment and reflection. Departure: for one person, reflection is worth one person's time only after a committed miss. |
+| Aspirational objectives get a self-assessment; committed at 1.0 get no reflection | Grading pairs every grade with self-assessment and reflection. Departure: for one person, a postmortem is worth the time only after a committed miss. |
 | Supporting milestones carry the canonical `Scored`, `Rescored`, and `Self-assessment` lines | Departure: GitHub shows each repository's milestone on its own. |
 
 ## GitHub mechanics

@@ -1,6 +1,6 @@
 ---
 name: score-milestone
-description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Runs a weekly check-in that writes nothing, and grades the objective on or after the due date. Use when asked to score or grade a milestone, review its progress, or check in on it, check progress on its key results, or record a month-end result.
+description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Runs a weekly check-in that writes nothing, and grades the objective on or after the due date. Use when asked to score or grade a milestone, review its progress, check in on it, or record a month-end result.
 ---
 
 # Score milestone
@@ -41,13 +41,14 @@ Find milestones with the functions in plan-milestone's
 A description starting `Supports: <URL>` marks a supporting milestone,
 and the URL names its canonical milestone. The canonical milestone's
 key results grade the objective. Its supporting milestones share its
-title, name it in their `Supports:` line, and hold key results for
+title and hold key results for
 their own repository's contribution; score those too, but leave them
 out of the objective's score.
 
 ## Gather evidence
 
-For each key result, run or read the check it names:
+For each key result, run or read the check that its sentence and the
+milestone's `Grading:` line name:
 
 - **Command:** run it. Cite the command and the relevant output.
 - **Observable state:** query it live: a repository setting, a
@@ -73,22 +74,24 @@ For each objective, report:
 - What changed in the last seven days: the milestone's issues closed
   and pull requests merged.
 - The issues to work first this week, by the ranking.
-- Each open issue the Inbox project hides: one shown Closed while
-  open, or one blocked by an issue that is in none of its
-  objective's milestones or an earlier-ranked milestone, and isn't
-  recorded in the canonical milestone's `Exceptions:`. Propose moving
-  the blocker in, ranking the blocker's objective earlier, or
-  correcting the status, per plan-milestone's *Blockers*.
+- Each open issue the Inbox project hides:
+  - one shown Closed while open;
+  - one blocked by an issue outside its objective's milestones and
+    every earlier-ranked milestone, unless the canonical milestone's
+    `Exceptions:` records that blocker.
 
-In the check-in that finds it, flag a committed objective that can
-no longer reach 1.0, and name the key results short of target. Give the user the
-options: move other work to deliver it, or accept the miss and its
-postmortem.
+  Propose moving the blocker in, ranking the blocker's objective
+  earlier, or correcting the status, per plan-milestone's *Blockers*.
+
+Flag a committed objective that can no longer reach 1.0 in the first
+check-in that finds it, and name the key results short of target.
+Give the user the options: move other work to deliver it, or accept
+the miss and its postmortem.
 
 ## Propose scores
 
-Run *Propose scores* and *Grade the objective* on the due date's day
-or after.
+Run *Propose scores* and *Grade the objective* on or after the due
+date.
 
 - Score each key result from its evidence. Use the partial-credit
   rule the milestone states; otherwise score the share of the
@@ -110,14 +113,14 @@ or after.
 - A committed objective below 1.0 adds its postmortem's obstacles
   answer, in one line: `Scored 0.8 on 2026-11-30: <reason>.`
 - The latest `Scored` or `Rescored` line is the title month's score,
-  and velocity reads it, so keep each once written. A carried
-  milestone's later grade adds a line below the earlier ones with the
-  new due date: `Rescored 0.9 on 2026-12-31.` Each later month adds
-  another.
+  and plan-milestone's velocity check reads it, so keep each once
+  written. A carried milestone's later grade adds a line below the
+  earlier ones with the new due date: `Rescored 0.9 on 2026-12-31.`
+  Each later month adds another.
 
 Later months are planned from these scores, so record each as
-measured, without rounding up. Show the user how to read the
-objective's score for its type:
+measured. Show the user how to read the objective's score for its
+type:
 
 - **Committed:** 1.0 is expected and reads green; anything lower is a
   miss and reads red.
@@ -154,8 +157,6 @@ After scoring the objective, with the user:
    objective's key results below 1.0.
 
 ## Write the scores
-
-Write nothing until the user confirms the drafts.
 
 1. Draft the canonical milestone's new description, then each
    supporting milestone's from its own key results. Copy the
