@@ -87,8 +87,6 @@ milestone and a supporting milestone in each other repository.
   <Partial credit and Baselines lines as in Shape>
   ```
 
-The canonical key results grade the objective. A supporting
-milestone's key results show whether its repository did its part.
 Edit the canonical milestone first, then check each supporting one
 still contributes to it. `milestone_drift` lists the supporting
 milestones whose title or due date differ.
