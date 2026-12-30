@@ -146,8 +146,8 @@ After scoring the objective, with the user:
    `create-issue` skill.
 2. **Aspirational:** offer a self-assessment: the user's judgement of
    the score, such as a 0.6 against unexpected obstacles. Record it
-   on its own line after the `Scored` line, `Self-assessment:
-   <note>.`, so the measured score stays as measured.
+   on its own line after the latest `Scored` or `Rescored` line,
+   `Self-assessment: <note>.`, so the measured score stays as measured.
 3. **Committed at 1.0:** no reflection.
 4. Keep every aspirational key result below 1.0 on the list until it
    reaches 1.0. Settle with the user whether its milestone stays open
