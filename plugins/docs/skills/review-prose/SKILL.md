@@ -52,7 +52,8 @@ Belongs in the tree:
 - Move change narration ("previously", "now uses", "fixed X", "this
   PR") to the commit message.
 - A comment keeps only the reason a stranger needs to leave the code
-  as it is, usually one sentence. Move the data behind that reason,
+  as it is, usually one sentence. Merge a reason that spans several
+  sentences into one. Move the data behind that reason,
   such as measurements, sample windows, margins, the chosen value's
   cost, and how the value was found, to the commit message.
 - A decision's reason stays in the code that makes the decision. Cut a
