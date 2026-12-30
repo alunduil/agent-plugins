@@ -115,14 +115,13 @@ Key results are measurable outcomes that prove the objective.
   <target>`. Keep it to that one sentence, readable at a glance; put
   commands, populations, windows, and exclusions on the `Grading:`
   line.
-  A finished document, a closed issue, or compliance inside
-  a date window isn't a measure of progress; restate it as the count
-  or rate it changes.
 - Read each baseline from the repository that manages the thing,
   such as its Terraform, chezmoi source, or CI configuration, then
   confirm it on the live system.
 - A verb like consult, help, analyse, or participate marks an
-  activity; restate it as what the activity produces.
+  activity, and so does a finished document, a closed issue, or
+  compliance inside a date window; restate it as the count or rate
+  it changes.
 - Name the effect a user sees. A release, merge, or launch counts
   only as evidence of that effect.
 - A grader scores it 0.0–1.0 at review without asking the author.
