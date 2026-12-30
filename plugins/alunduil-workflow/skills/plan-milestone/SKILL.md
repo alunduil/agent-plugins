@@ -271,7 +271,8 @@ Run on the month's last day or after.
    their targets during the month being closed, to that month. Then grade every
    objective titled with that month with the `score-milestone` skill.
 2. List the open issues in the canonical and supporting milestones.
-   Close the objective's milestones only when there are none.
+   Close the objective's milestones only when there are none and a
+   later milestone restates each aspirational key result below 1.0.
    Otherwise leave them open with their issues in place, and carry
    the objective into next month's plan.
 3. Show the user the review per *Presenting milestones*, with
