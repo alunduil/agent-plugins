@@ -29,8 +29,8 @@ a team to one person working across many repositories with agents.
 | Weekly check-in that writes nothing; grades on the due date's day or after | Weekly: checking in is "action to get it back on track", and grading's purpose is "to provide the impetus to craft new OKRs for the next OKR cycle". Tracking: "Tracking should be an integral part of every week". |
 | Check-in reports each measure and a red/yellow/green confidence | Tracking: altitude ("Where are we?") and attitude ("How do we feel about achieving our Key Result?"). |
 | Check-in flags issues the Inbox project hides | Weekly: check-ins ask "Are there any blockers that could stop you from achieving your objectives?" The 2026-11 repo guide missed 1.0 on issues shown Closed or blocked by later-ranked work. |
-| An objective whose key results reach their targets early is renamed to its month and graded | Departure: keeps each month's history true to when the work happened. |
-| Planned objectives, carried or candidate, are renamed to the month | Departure: the title month is the month the work is planned for, so check-ins and grades follow its due date. |
+| An objective whose key results reach their targets early is moved to its month and graded | Departure: keeps each month's history true to when the work happened. |
+| Planned objectives, carried or candidate, are moved to the month | Departure: the title month is the month the work is planned for, so check-ins and grades follow its due date. |
 | A candidate's month is set by asking the user what it ranks between | Departure: the month is its rank. |
 | A committed objective at risk is raised that week | Playbook: "The expected score for a committed OKR is 1.0". Tracking: a monthly check-in "can't serve as an effective early warning signal". |
 | A milestone with open issues stays open and is carried forward | Playbook: aspirational OKRs "should remain on a team's OKR list until they are completed". Departure for committed objectives: closing one hid unfinished work in 2026-11. |
@@ -97,7 +97,7 @@ a team to one person working across many repositories with agents.
 | Score from each key result's own check; issues aren't evidence | Grading: "verify the score, with no debate"; Playbook: outcomes. |
 | Objective score is the mean | Grading: "Each one counts equally toward the OKR score." |
 | Dated `Scored` line kept; later grades add `Rescored` | Departure: keeps each month's score comparable when milestones stay open. |
-| Committed miss gets a postmortem of the four reflection questions, and an issue per change it names | Playbook: "requires a postmortem". Grading: the four questions. Departure in filing issues, and in tracing each obstacle to its cause: the 2026-11 and 2026-12 postmortems found work hidden by board status and a later-ranked blocker. |
+| Committed miss gets a postmortem of the grading lesson's four questions, and an issue per change it names | Playbook: "requires a postmortem". Grading: the four questions. Departure in filing issues, and in tracing each obstacle to its cause: the 2026-11 and 2026-12 postmortems found work hidden by board status and a later-ranked blocker. |
 | Aspirational objectives get a self-assessment; committed at 1.0 get no reflection | Grading pairs every grade with self-assessment and reflection. Departure: for one person, reflection earns its time where a commitment missed. |
 | Supporting milestones carry the canonical `Scored`, `Rescored`, and `Self-assessment` lines | Departure: GitHub shows each repository's milestone on its own. |
 
