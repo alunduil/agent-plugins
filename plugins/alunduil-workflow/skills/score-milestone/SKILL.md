@@ -22,8 +22,6 @@ written before kinds were dropped ends `— deliverable` or
 `— observation`; keep the kind and append the score after it:
 `— deliverable, 1.0`.
 
-Each key result is a measure with a baseline and a target, scored
-0.0–1.0.
 Issues are the work that moves a key result. Score every key result
 from its own check, whatever state its issues are in.
 
