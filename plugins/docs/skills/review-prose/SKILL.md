@@ -37,7 +37,7 @@ branch, or the default branch when the branch has no PR.
   the merge settings:
 
   ```bash
-  gh api repos/:owner/:repo --jq '{allow_squash_merge, allow_merge_commit, allow_rebase_merge, squash_merge_commit_title, squash_merge_commit_message, merge_commit_message}'
+  gh api repos/:owner/:repo --jq '{allow_squash_merge, allow_merge_commit, allow_rebase_merge, squash_merge_commit_message, merge_commit_message}'
   ```
 
   Review the text each allowed merge method keeps:
