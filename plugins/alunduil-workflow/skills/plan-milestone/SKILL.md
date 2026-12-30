@@ -1,12 +1,12 @@
 ---
 name: plan-milestone
-description: Create, scope, assign, and close GitHub milestones as monthly OKRs written to Google's OKR playbook — one committed or aspirational objective per milestone, ranked by month, key results as an "As measured by" checklist scored 0.0–1.0. Use when adding a milestone, planning a month's objectives, writing or reviewing an objective and its key results, deciding whether work or a blocker belongs in one, or at month end to close the month's milestones and plan the next.
+description: Create and scope GitHub milestones as monthly OKRs written to Google's OKR playbook, assign issues to them, and close them — one committed or aspirational objective per milestone, ranked by month. Use when adding a milestone, planning a month's objectives, ranking an objective or moving it to another month, writing or reviewing the wording of an objective and its key results, deciding whether work or a blocker belongs in one, or at month end to close the month's milestones and plan the next.
 ---
 
 # Plan milestone
 
 A milestone is one objective. Its issues are the work; its key
-results say whether the objective landed. Write and score them to
+results say whether the objective was achieved. Write and score them to
 [Google's OKR
 playbook](https://www.whatmatters.com/resources/google-okr-playbook).
 [SOURCES.md](SOURCES.md) gives each rule's source or the reason it
@@ -33,7 +33,7 @@ key results are written or rechecked when its month is planned.
 
 - **Title:** `YYYY-MM: <objective>` — e.g. `2026-11: Secrets resolve
   from 1Password on every host`. The month prefix ranks and filters;
-  the objective reads in issue sidebars.
+  the objective shows in issue sidebars.
 - **Due date:** last day of the title month. To move an objective to
   another month, change the month prefix and the due date on its
   canonical and every supporting milestone.
@@ -92,10 +92,10 @@ milestone's.
 
 ## Writing the objective
 
-The objective states the outcome at review.
+The objective states the outcome at month end.
 
 - Fits in the title, and a rational observer can tell whether it
-  landed.
+  was achieved.
 - Aggressive yet realistic.
 - Names a benefit to someone outside the work: the user at a host, a
   reader, a contributor. Test: could every key result score 1.0 with
@@ -125,12 +125,13 @@ Key results are measurable outcomes that prove the objective.
   count or rate it changes.
 - Name the effect a user sees. A release, merge, or launch counts
   only as evidence of that effect.
-- A grader scores each key result 0.0–1.0 at review without asking the author.
+- A grader scores each key result 0.0–1.0 at month end without asking the
+  author.
   Partial credit is the share of the distance covered from baseline
   to target, held to 0.0–1.0, unless the milestone states another
   rule.
 - Together they are sufficient: 1.0 on all of them means the
-  objective landed. Add or rework key results, or narrow the
+  objective was achieved. Add or rework key results, or narrow the
   objective, until that holds; a non-goal the objective still claims
   fails this test.
 - Two to four per objective.
@@ -223,9 +224,9 @@ Other groupings use other tools:
 
 ## Faults
 
-Fix a fault that blocks ranked work and has been reported in two
-issues in the capacity that committed objectives leave free, ahead of
-the next ranked issue, with no milestone. A fault that needs more than
+When two issues report a fault that blocks ranked work, fix it ahead
+of the next ranked issue, in the capacity that committed objectives
+leave free. Its issues take no milestone. A fault that needs more than
 that capacity, or returns after a fix, gets an objective stated as the
 service level its users see, ranked like any other.
 
@@ -268,7 +269,7 @@ propose a rewrite only when it carries into the next month.
 Run on the month's last day or after.
 
 1. Move each candidate that has key results to the month being
-   closed when all of them reached their targets during that month.
+   closed when all its key results reached their targets during that month.
    Then grade every objective titled with that month with the
    `score-milestone` skill.
 2. List the open issues in the canonical and supporting milestones.

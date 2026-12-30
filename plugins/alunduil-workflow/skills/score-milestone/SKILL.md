@@ -41,9 +41,8 @@ Find milestones with the functions in plan-milestone's
 A description starting `Supports: <URL>` marks a supporting milestone,
 and the URL names its canonical milestone. The canonical milestone's
 key results grade the objective. Its supporting milestones share its
-title and hold key results for
-their own repository's contribution; score those too, but leave them
-out of the objective's score.
+title and hold key results for their own repository's contribution;
+score those too, but leave them out of the objective's score.
 
 ## Gather evidence
 
