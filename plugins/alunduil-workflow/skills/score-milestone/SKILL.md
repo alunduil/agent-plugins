@@ -111,9 +111,10 @@ objective* run then.
 - A committed objective below 1.0 adds its postmortem's obstacles
   answer, in one line: `Scored 0.8 on 2026-11-30: <reason>.`
 - The latest `Scored` or `Rescored` line is the title month's score,
-  and velocity reads it, so keep each once written. A carried milestone's later grade adds a
-  line below the earlier ones with the new due date: `Rescored 0.9 on
-  2026-12-31.` Each later month adds another.
+  and velocity reads it, so keep each once written. A carried
+  milestone's later grade adds a line below the earlier ones with the
+  new due date: `Rescored 0.9 on 2026-12-31.` Each later month adds
+  another.
 
 Later months are planned from these scores, so record each as
 measured, without rounding up. Show the user how to read the
