@@ -69,9 +69,9 @@ milestone and a supporting milestone in each other repository.
   carries the full description and grades the objective.
 - **Supporting:** same title and due date. Its description links the
   canonical milestone, and its key results state what its
-  repository contributes. Each states a measure, baseline, and
-  target per *Writing key results*; together they cover the
-  repository's part, not the whole objective. A contribution that
+  repository contributes. They follow *Writing key
+  results* and together cover the repository's part, not the whole
+  objective. A contribution that
   only unblocks a canonical key result, such as a decision another
   repository builds on, is measured by the count it changes, such as
   rules decided:
