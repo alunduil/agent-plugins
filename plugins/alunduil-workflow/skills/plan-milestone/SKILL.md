@@ -128,8 +128,6 @@ Key results are measurable outcomes that prove the objective.
 - Name the effect a user sees. A release, merge, or launch counts
   only as evidence of that effect.
 - A grader scores it 0.0–1.0 at review without asking the author.
-  Name each metric's population and window: all repositories or
-  non-archived ones, all-time or this month.
   Partial credit is the share of the distance covered from baseline
   to target, held to 0.0–1.0, unless the milestone states another
   rule.
