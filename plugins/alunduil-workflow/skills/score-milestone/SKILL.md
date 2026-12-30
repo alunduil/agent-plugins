@@ -1,6 +1,6 @@
 ---
 name: score-milestone
-description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Runs a weekly check-in that writes nothing, and grades the objective on or after the due date. Use when asked to score or grade a milestone, review its progress, check in on it, or record a month-end result.
+description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Runs a weekly check-in, and grades the objective on or after the due date. Use when asked to score or grade a milestone, review its progress, check in on it, or record a month-end result.
 ---
 
 # Score milestone
@@ -72,7 +72,7 @@ writes nothing to the milestone. For each objective, report:
 - What changed in the last seven days: the milestone's issues closed
   and pull requests merged.
 - The issues to work first this week: the open, unblocked issues of
-  the highest-ranked objective, per
+  the highest-ranked objective that has any, per
   [plan-milestone's ranking](../plan-milestone/SKILL.md).
 - Each open issue the Inbox project hides:
   - one whose board status is Closed while the issue is open;
@@ -81,9 +81,11 @@ writes nothing to the milestone. For each objective, report:
     `Exceptions:` records that blocker. The Blocked column misses
     these because it ignores milestones.
 
-  Propose moving the blocker in, ranking the blocker's objective
-  earlier, or correcting the status, per
-  [plan-milestone's *Blockers*](../plan-milestone/SKILL.md#blockers).
+  For a Closed status, propose setting the board status to match the
+  open issue. For a blocked issue, propose moving the blocker into the
+  objective's milestones, ranking the blocker's objective earlier, or
+  recording the blocker in the canonical milestone's `Exceptions:`,
+  per [plan-milestone's *Blockers*](../plan-milestone/SKILL.md#blockers).
 
 When a check-in finds that a committed objective will not reach 1.0
 at the current pace, flag it and name the key results short of target.
@@ -136,9 +138,10 @@ Run these with the user after proposing the objective's score and
 before *Write the scores*:
 
 1. **Committed below 1.0:** hold a postmortem. Write it to improve
-   planning, and assign no blame. Draft an answer to each of the four
-   questions in [Ending the OKR Cycle](https://www.whatmatters.com/okrs-explained/grading-okrs)
-   from evidence, then confirm the answers with the user:
+   planning, and assign no blame. From evidence, draft an answer to
+   each of the four questions in
+   [Ending the OKR Cycle](https://www.whatmatters.com/okrs-explained/grading-okrs),
+   then confirm the answers with the user:
    - Did we accomplish the objective?
    - If not, what obstacles did we face? Trace each to its cause:
      the issue, board status, blocker, or decision that held the
@@ -155,8 +158,8 @@ before *Write the scores*:
    `Rescored` line, `Self-assessment: <note>.`, so the measured score
    stays as measured.
 3. **Committed at 1.0:** no reflection.
-4. Keep every aspirational key result below 1.0 on the list until it
-   reaches 1.0. Settle with the user whether its milestone stays open
+4. Keep every aspirational key result below 1.0 in a milestone until
+   it reaches 1.0. Settle with the user whether its milestone stays open
    or a later milestone restates it. Ask the user about a committed
    objective's key results below 1.0.
 

@@ -85,10 +85,8 @@ milestone and a supporting milestone in each other repository.
   <Partial credit, Baselines, and Grading lines as in Shape>
   ```
 
-Edit the canonical milestone first, then check each supporting one
-still contributes to it. `milestone_drift`, in *Operations*, lists
-the supporting milestones whose title or due date differs from their
-canonical milestone's.
+Edit the canonical milestone first, then run `milestone_drift` and
+check each supporting one still contributes to it.
 
 ## Writing the objective
 
@@ -148,8 +146,8 @@ until month end. A candidate's type is provisional.
 - **Aspirational:** the end state worth reaching, even without a
   clear path yet. Expected average around 0.7, with high variance.
   Test: does it meet or exceed what its users would ask for?
-  Key results short of 1.0 stay on the list until they reach 1.0,
-  carried into later milestones. Dropping one for lack of progress
+  Key results short of 1.0 stay in a milestone, open or restated in
+  a later one, until they reach 1.0. Dropping one for lack of progress
   hides a priority or capacity problem.
 
 Choose the type by intent: committed when other work will move to
@@ -239,10 +237,11 @@ doesn't read clearly in that list is a finding: propose a new title.
 
 At the start of each month:
 
-1. Run the velocity check, and size the month per *Velocity*.
-2. Take the objectives carried from last month, then the
-   highest-ranked candidates, until the plan meets *Velocity*. Move
-   each taken objective to this month.
+1. Run the velocity check in *Operations*, and size the month per
+   *Velocity*.
+2. Take the objectives carried from the month before the one being
+   planned, then the highest-ranked candidates, until the plan meets
+   *Velocity*. Move each taken objective to the month being planned.
 3. Set each objective's type, and write its key results or recheck
    existing ones, until they pass every test in *Writing the
    objective*, *Writing key results*, and *Committed or
