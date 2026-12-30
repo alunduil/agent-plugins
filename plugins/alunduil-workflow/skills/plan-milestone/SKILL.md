@@ -317,13 +317,17 @@ inbox_supporting() {
   inbox_milestones "$1" | awk -F'\t' '$3 != "-"'
 }
 
-milestone_get() {
+milestone_path() {
   local re='^https://github\.com/([^/]+/[^/]+)/milestone/([0-9]+)$'
-  gh api "$(sed -E "s#$re#repos/\\1/milestones/\\2#" <<<"$1")"
+  sed -E "s#$re#repos/\\1/milestones/\\2#" <<<"$1"
+}
+
+milestone_get() {
+  gh api "$(milestone_path "$1")"
 }
 
 milestone_patch() {
-  gh api -X PATCH "repos/:owner/:repo/milestones/$1" "${@:2}"
+  gh api -X PATCH "$(milestone_path "$1")" "${@:2}"
 }
 
 milestone_drift() {
@@ -348,15 +352,15 @@ gh api repos/:owner/:repo/milestones \
   -f description="$(cat description.md)"
 
 # Edit a description
-diff -u <(gh api repos/:owner/:repo/milestones/<num> --jq '.description') \
+diff -u <(milestone_get <milestone URL> | jq -r '.description') \
   last-written.md
-milestone_patch <num> -f description="$(cat description.md)"
+milestone_patch <milestone URL> -f description="$(cat description.md)"
 
 # Move to another month
-milestone_patch <num> -f title='2026-12: <objective>' \
+milestone_patch <milestone URL> -f title='2026-12: <objective>' \
   -f due_on='2026-12-31T23:59:59Z'
 
-milestone_patch <num> -f state=closed
+milestone_patch <milestone URL> -f state=closed
 ```
 
 Assign an issue with the issue-write tool (`mcp__github__issue_write`,
