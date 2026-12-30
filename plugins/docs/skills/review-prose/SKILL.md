@@ -8,12 +8,12 @@ description: Review and rewrite every piece of prose a branch introduces or chan
 Vale checks mechanics. This skill checks what Vale can't: register,
 redundancy with the code, and whether a sentence is history rather
 than documentation. An author rereading their own text sees what they
-meant to write, so fresh subagents review the text, and the agent
-running this skill (the author) triages the subagents' findings and
-applies the ones it integrates.
+meant to write, so fresh subagents review the text. The agent running
+this skill, the author, triages their findings and applies the ones it
+integrates.
 
-Run it after refactoring, since refactoring adds prose: extracted
-functions get docstrings. Run it again after any later edit.
+Run this skill after refactoring, since refactoring adds prose:
+extracted functions get docstrings. Run it again after any later edit.
 
 ## Enumerate the surfaces
 
@@ -125,8 +125,8 @@ nothing.
      rejected one. A prohibition with no alternative stays negative,
      and a review checklist may name the defect it detects.
    - A skill's `description:` loads every session, and Claude reads it
-     to decide whether to load the skill, so it names the requests that
-     should trigger the skill.
+     to decide whether to load the skill, so the description names the
+     requests that should trigger the skill.
    - Text the user submits to a repo they don't own follows the user's
      voice guide.
 
@@ -148,7 +148,7 @@ Instruct every subagent to:
 ## Keep a ledger
 
 The ledger lists each wording an earlier round pinned: the current
-form, kept when the round rejected a reversal or dismissed a passing
+form, kept when that round rejected a reversal or dismissed a passing
 alternative as a preference. A
 fresh subagent has no memory of earlier rounds, so when two wordings
 both pass, it can switch between them each round: widening a claim's
@@ -170,9 +170,9 @@ Classify every finding before applying any:
 - **Integrate.** The current text breaks a rule a subagent checks, or
   contradicts another passage. Apply the finding. Two subagents
   reporting the same problem independently is strong evidence for
-  integrating it. When the current text breaks a rule, integrate the
-  finding even if it restores an earlier form. When an earlier round
-  replaced that form, step 7 then stops the loop.
+  integrating it. Integrate the finding even if it restores an earlier
+  form. When an earlier round replaced that form, step 7 then stops
+  the loop.
 - **Reverse.** The current text passes every rule, and the finding
   changes a wording the ledger pins or restores a line the branch
   removed (`git log -p <base>..HEAD -- <file> | grep '^-'`). Compare
