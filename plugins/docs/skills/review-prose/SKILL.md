@@ -51,8 +51,14 @@ Belongs in the tree:
   says.
 - Move change narration ("previously", "now uses", "fixed X", "this
   PR") to the commit message.
-- The why stays in the code that makes the decision. Cut a helper's
-  docstring that restates its caller's decision.
+- A comment keeps only the reason a stranger needs to leave the code
+  as it is, usually one sentence. Move the data behind that reason,
+  such as measurements, sample windows, margins, and how the value was
+  found, to the commit message.
+- A decision's reason stays in the code that makes the decision. Cut a
+  helper's docstring that restates its caller's decision. A changed
+  value whose reason is obvious or lives in the commit message needs
+  no comment.
 - Replace an inventory, such as a copied `if:` expression, a list of
   the files a rule applies to, or "X is the only step that does Y
   today", with the criterion behind it. An inventory goes stale
@@ -114,7 +120,10 @@ nothing.
    emits it. It reports each passage it can't follow, citing the
    rule that a reader without the code or the conversation can follow
    every passage. Prose that needs the code to make sense either
-   restates the code or is missing context.
+   restates the code or is missing context. For a code comment, it
+   judges against the checklist item on supporting data: it proposes
+   adding missing context to the commit message and proposes cutting
+   any evidence the comment carries.
 3. **Audience.** Give it the surfaces and the user's voice guide if
    they supplied one. It names the reader of each surface: future
    maintainer, PR reviewer, person who runs the program, Claude
