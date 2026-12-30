@@ -115,7 +115,8 @@ Key results are measurable outcomes that prove the objective.
 - Each states a measure, its baseline, and its target, so anyone can
   read its progress on any day: `<measure> rises from <baseline> to
   <target>`. Keep it to that one sentence, readable at a glance; put
-  commands, populations, and exclusions on the `Grading:` line.
+  commands, populations, windows, and exclusions on the `Grading:`
+  line.
   A finished document, a closed issue, or compliance inside
   a date window isn't a measure of progress; restate it as the count
   or rate it changes.
