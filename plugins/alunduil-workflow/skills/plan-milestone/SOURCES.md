@@ -59,7 +59,7 @@ a team to one person working across many repositories with agents.
 | One plain sentence per key result; grading detail on a `Grading:` line | Playbook: "objectively assign a grade". Departure in the plain sentence and separate line: January 2027's review rounds moved commands and regexes into key results, and blocking faults rose from 6 to 9. |
 | Baselines read from the repository that manages the thing, then confirmed live | Departure: the sources say nothing on evidence. A January 2027 draft missed TrueNAS's Tailscale serve file, which the live app hid and Terraform held. |
 | Partial credit is the share of the distance from baseline to target, held to 0.0–1.0 | Grading: "For every Key Result, we mark how far we got." |
-| Together sufficient | Playbook, trap 6. |
+| Together sufficient | Playbook, trap 6. Departure in narrowing the objective: January 2027's quantum title claimed channels its non-goals excluded. |
 | Two to four per objective | Departure: the sources give no number. |
 | Dated only when the target has a date of its own | Playbook: "Use real dates." Departure from forcing early dates: a measure with a baseline shows each day whether the plan is real. |
 | Supporting milestones state their repository's contribution | Playbook: "OKRs committing to each group's contribution should appear explicitly in each such group's OKRs." |

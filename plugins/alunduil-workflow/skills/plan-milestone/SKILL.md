@@ -136,7 +136,9 @@ Key results are measurable outcomes that prove the objective.
   to target, held to 0.0–1.0, unless the milestone states another
   rule.
 - Together they are sufficient: 1.0 on all of them means the
-  objective landed. Add or rework key results until that holds.
+  objective landed. Add or rework key results, or narrow the
+  objective, until that holds; a non-goal the objective still claims
+  fails this test.
 - Two to four per objective.
 - Date a key result when its target has a date of its own, such as a
   release or a certificate renewal (`by 2026-11-14`). Otherwise it is
