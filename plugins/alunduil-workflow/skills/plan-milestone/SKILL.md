@@ -53,7 +53,7 @@ key results are written or rechecked when its month is planned.
 
   Baselines: <where and when each baseline was measured>
 
-  Grading: <optional: commands, populations, and exclusions a grader needs>
+  Grading: <optional: commands, populations, windows, and exclusions a grader needs>
 
   Non-goals: <optional, one line bounding scope>
 
