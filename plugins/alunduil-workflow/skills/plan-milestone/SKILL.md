@@ -252,10 +252,12 @@ At the start of each month:
    aspirational*.
 4. Give each draft to a fresh subagent with the playbook's text and
    this skill's tests, and none of your reasoning. Ask it for every
-   fault, citing the test or playbook passage it fails. Revise and
+   failed test, citing the test or playbook passage, and to mark a
+   failure blocking when a grader couldn't score a key result, or
+   show the key results sufficient, until it is fixed. Revise and
    repeat, up to three rounds. Stop sooner when a round finds more
-   blocking faults than the one before: the revisions are adding
-   text, not fixing it. Then show the user any faults left.
+   blocking failures than the one before: the revisions are adding
+   text, not fixing it. Then show the user any failures left.
 5. Show the month's plan to the user per *Presenting milestones*, and
    confirm it before writing it.
 

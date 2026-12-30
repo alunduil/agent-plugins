@@ -56,14 +56,14 @@ a team to one person working across many repositories with agents.
 | A release or launch is only evidence | Playbook, trap 5's "Launch X". |
 | Graded without asking the author | Playbook: "objectively assign a grade". Grading: "verify the score, with no debate". |
 | Measure, baseline, and target, with a `Baselines:` line | Departure: the sources never require a baseline. The playbook's "Improve daily sign-ups by 25 percent by May 1" implies one. The 2027-02 draft of "The work that matters most to me gets done first" passed the old format with "the ADR is written". |
-| One plain sentence per key result; commands, populations, windows, and exclusions on a `Grading:` line | Playbook: "Make sure the metrics are unambiguous". Departure in the plain sentence and separate line: the 2027-01 plan's review rounds moved commands and regexes into key results, and blocking faults rose from 6 to 9. |
+| One plain sentence per key result; commands, populations, windows, and exclusions on a `Grading:` line | Playbook: "Make sure the metrics are unambiguous". Departure in the plain sentence and separate line: the 2027-01 plan's review rounds moved commands and regexes into key results, and blocking failures rose from 6 to 9. |
 | Baselines read from the repository that manages the thing, then confirmed live | Departure: the sources say nothing on evidence. A 2027-01 draft missed TrueNAS's Tailscale serve file, which the live app hid and Terraform held. |
 | Partial credit is the share of the distance from baseline to target, held to 0.0–1.0 | Grading: "For every Key Result, we mark how far we got." |
 | Together sufficient | Playbook, trap 6. Departure in narrowing the objective: the 2027-01 title "Nothing I encrypt today can be decrypted by a future quantum computer" claimed channels its non-goals excluded. |
 | Two to four per objective | Departure: the sources give no number. |
 | Dated only when the target has a date of its own | Playbook: "Use real dates." Departure from forcing early dates: a measure with a baseline shows each day whether the plan is real. |
 | Supporting milestones state their repository's contribution | Playbook: "OKRs committing to each group's contribution should appear explicitly in each such group's OKRs." |
-| A fresh subagent reviews each draft, up to three rounds, stopping when blocking faults rise | Departure: the sources don't review drafts. On 2026-12-28 a reviewer given the playbook found five faults a session had missed. The 2027-01 plan's rounds went from 6 to 9 blocking faults. |
+| A fresh subagent reviews each draft, up to three rounds, stopping when blocking failures rise | Departure: the sources don't review drafts. On 2026-12-28 a reviewer given the playbook found five faults a session had missed. The 2027-01 plan's rounds went from 6 to 9 blocking failures. |
 | The standard applies to objectives planned into a month | Changes: "The bar for changing OKRs should be high." |
 
 ## Committed or aspirational
