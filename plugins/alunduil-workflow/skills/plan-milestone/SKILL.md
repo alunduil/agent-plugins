@@ -116,8 +116,7 @@ Key results are measurable outcomes that prove the objective.
   read its progress on any day: `<measure> rises from <baseline> to
   <target>`. Keep it to that one sentence, readable at a glance; put
   commands, populations, and exclusions on the `Grading:` line.
-  `Baselines:` records where and when each baseline was measured. A
-  finished document, a closed issue, or compliance inside
+  A finished document, a closed issue, or compliance inside
   a date window isn't a measure of progress; restate it as the count
   or rate it changes.
 - Read each baseline from the repository that manages the thing,
