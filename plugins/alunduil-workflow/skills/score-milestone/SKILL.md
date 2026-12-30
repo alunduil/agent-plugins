@@ -1,6 +1,6 @@
 ---
 name: score-milestone
-description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Runs a weekly check-in that writes nothing, and grades the objective after the due date. Use when asked to score, grade, review, or check in on a milestone, check progress on its key results, or record a month-end result.
+description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Runs a weekly check-in that writes nothing, and grades the objective on or after the due date. Use when asked to score, grade, review, or check in on a milestone, check progress on its key results, or record a month-end result.
 ---
 
 # Score milestone
