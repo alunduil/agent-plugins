@@ -245,8 +245,7 @@ At the start of each month:
 1. Run the velocity check, and size the month per *Velocity*.
 2. Take the objectives carried from last month, then the
    highest-ranked candidates, until the plan meets *Velocity*. Move
-   each taken objective to this month. A carried objective's `Scored`
-   line keeps last month's score.
+   each taken objective to this month.
 3. Set each objective's type, and write its key results or recheck
    existing ones, until they pass every test in *Writing the
    objective*, *Writing key results*, and *Committed or
