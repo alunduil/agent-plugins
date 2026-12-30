@@ -77,7 +77,8 @@ For each objective, report:
 - The issues to work first this week, by the ranking.
 - Each open issue the Inbox project hides: one shown Closed while
   open, or one blocked by an issue in neither its objective's
-  milestones nor an earlier-ranked one. Propose moving the blocker in, ranking its
+  milestones, an earlier-ranked one, nor the canonical milestone's
+  `Exceptions:`. Propose moving the blocker in, ranking its
   objective earlier, or correcting the status, per plan-milestone's
   *Blockers*.
 
