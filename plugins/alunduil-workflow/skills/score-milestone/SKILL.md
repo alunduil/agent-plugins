@@ -109,8 +109,8 @@ objective* run then.
   0.8 on 2026-11-30.` Write it only once every key result has a
   score. Ask the user to settle any key result whose check couldn't
   be run.
-- A committed objective below 1.0 adds its postmortem's one-line
-  reason: `Scored 0.8 on 2026-11-30: <reason>.`
+- A committed objective below 1.0 adds its postmortem's obstacles
+  answer, in one line: `Scored 0.8 on 2026-11-30: <reason>.`
 - The `Scored` line is the month's score, and velocity reads it, so
   keep it once written. A carried milestone's later grade adds a
   line below the earlier ones with the new due date: `Rescored 0.9 on
@@ -142,7 +142,6 @@ After scoring the objective, with the user:
      would we change?
    - What have we learned that might change our approach next month?
 
-   The obstacles answer, in one line, is the `Scored` line's reason.
    File an issue for each change the answers name, with the
    `create-issue` skill.
 2. **Aspirational:** offer a self-assessment: the user's judgement of
