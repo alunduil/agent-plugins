@@ -58,8 +58,8 @@ milestone's `Grading:` line name:
 
 Issues and pull requests in the milestone show where to look.
 
-When a check can't be run (no access, ambiguous wording), say so and
-propose no score for that key result.
+When a check can't be run (no access, ambiguous wording), say so,
+leave that key result unscored, and ask the user to settle it.
 
 ## Check in weekly
 
@@ -73,11 +73,11 @@ For each objective, report:
 - What changed in the last seven days: the milestone's issues closed
   and pull requests merged.
 - The issues to work first this week, by the ranking.
-- Each open issue the Inbox project hides, since its Blocked column
-  ignores milestones:
-  - one shown Closed while open;
+- Each open issue the Inbox project hides:
+  - one whose board status is Closed while the issue is open;
   - one blocked by an issue outside its objective's milestones and
-    every earlier-ranked milestone, unless the canonical milestone's
+    every earlier-ranked milestone, which the Blocked column misses
+    because it ignores milestones, unless the canonical milestone's
     `Exceptions:` records that blocker.
 
   Propose moving the blocker in, ranking the blocker's objective
@@ -108,10 +108,10 @@ date.
   0.0.
 - The objective's score is the mean of all its key results to one
   decimal, appended to the description with the due date: `Scored
-  0.8 on 2026-11-30.` Write it only once every key result has a
+  0.8 on 2026-11-30.` Draft it only once every key result has a
   score. Ask the user to settle any key result whose check couldn't
   be run.
-- A committed objective below 1.0 adds, in one line, the obstacles
+- For a committed objective below 1.0, add in one line the obstacles
   answer from its postmortem in *Reflect on the result*:
   `Scored 0.8 on 2026-11-30: <reason>.`
 - The latest `Scored` or `Rescored` line is the title month's score,
@@ -132,7 +132,8 @@ type:
 
 ## Reflect on the result
 
-After scoring the objective, with the user:
+After proposing the objective's score, and before *Write the
+scores*, with the user:
 
 1. **Committed below 1.0:** hold a postmortem. It improves planning
    and assigns no blame. Draft an answer to each of the grading

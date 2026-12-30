@@ -1,6 +1,6 @@
 ---
 name: plan-milestone
-description: Create and scope GitHub milestones as monthly OKRs written to Google's OKR playbook, assign issues to them, and close them — one committed or aspirational objective per milestone, ranked by month. Use when adding a milestone, planning a month's objectives, ranking an objective or moving it to another month, writing or reviewing the wording of an objective and its key results, deciding whether work or a blocker belongs in one, or at month end to close the month's milestones and plan the next.
+description: Create and scope GitHub milestones as monthly OKRs written to Google's OKR playbook, assign issues to them, and close them — one committed or aspirational objective per milestone, ranked by month. Use when adding a milestone, planning a month's objectives, ranking an objective or moving it to another month, writing or reviewing the wording of an objective and its key results, deciding whether work or a blocker belongs in one, showing open milestones or a month's plan, or at month end to close the month's milestones and plan the next.
 ---
 
 # Plan milestone
@@ -69,8 +69,8 @@ milestone and a supporting milestone in each other repository.
   carries the full description and grades the objective.
 - **Supporting:** same title and due date. Its description links the
   canonical milestone, and its key results state what its repository
-  contributes, per *Writing key results*; together they cover the
-  repository's part, not the whole objective. When a contribution
+  contributes, per *Writing key results*; together they cover only
+  that repository's part. When a contribution
   only unblocks a canonical key result, such as a decision another
   repository builds on, measure the count it changes, such as rules
   decided. A supporting milestone's description:
@@ -86,9 +86,9 @@ milestone and a supporting milestone in each other repository.
   ```
 
 Edit the canonical milestone first, then check each supporting one
-still contributes to it. `milestone_drift` lists the supporting
-milestones whose title or due date differ from their canonical
-milestone's.
+still contributes to it. `milestone_drift`, in *Operations*, lists
+the supporting milestones whose title or due date differs from their
+canonical milestone's.
 
 ## Writing the objective
 
@@ -101,8 +101,7 @@ The objective states the outcome at month end.
   reader, a contributor. Test: could every key result score 1.0 with
   nobody better off? If so, reword it around the benefit.
 - Starts from what that person needs. An objective reachable without
-  changing current work is business as usual; reword it around what
-  that person needs.
+  changing current work is business as usual; reword it.
 - Maintenance that takes a significant share of the month gets an
   objective too, stated as the service level users see, such as a
   certificate that never expires.
@@ -119,10 +118,10 @@ Key results are measurable outcomes that prove the objective.
 - Read each baseline from the repository that manages the thing,
   such as its Terraform, chezmoi source, or CI configuration, then
   confirm it on the live system.
-- A verb like consult, help, analyse, or participate marks an
-  activity, and so does a finished document, a closed issue, or
-  compliance inside a date window; restate such a key result as the
-  count or rate it changes.
+- A key result that uses a verb like consult, help, analyse, or
+  participate, or names a finished document, a closed issue, or
+  compliance inside a date window, describes an activity. Restate it
+  as the count or rate it changes.
 - Name the effect a user sees. A release, merge, or launch counts
   only as evidence of that effect.
 - A grader scores each key result 0.0–1.0 at month end without
@@ -259,8 +258,8 @@ At the start of each month:
 5. Show the month's plan to the user per *Presenting milestones*, and
    confirm it before writing it.
 
-These tests apply to objectives planned into a month. For an
-objective already running, point out where it falls short, and
+Apply these tests when an objective's month is planned. For an
+objective whose month is already under way, point out where it falls short, and
 propose a rewrite only when it carries into the next month.
 
 ## Month end
@@ -271,9 +270,10 @@ Run on the month's last day or after.
    closed when all its key results reached their targets during that
    month. Then grade every objective titled with that month with the
    `score-milestone` skill.
-2. List the open issues in the canonical and supporting milestones.
-   Close the objective's milestones only when there are none and a
-   later milestone restates each aspirational key result below 1.0.
+2. For each objective titled with that month, list the open issues in
+   its canonical and supporting milestones. Close those milestones
+   only when there are none and a later milestone restates each
+   aspirational key result below 1.0.
    Otherwise leave them open with their issues in place, and carry
    the objective into next month's plan.
 3. Show the user the review per *Presenting milestones*, with
@@ -382,9 +382,9 @@ milestone *number*, not the title.
    before creating it. Its key results wait for its month's plan.
 2. An objective added to the current month needs its key results
    now, per *Planning a month* steps 3–5. If the month's plan already
-   meets *Velocity*, surface that before creating it.
+   meets *Velocity*, tell the user before creating it.
 3. Assign issues per *Assigning issues*. Place their open blockers
    per *Blockers*.
-4. Each week, check in with the `score-milestone` skill. Run the
-   drift check after editing a canonical milestone.
+4. Each week, check in with the `score-milestone` skill. Run
+   `milestone_drift` after editing a canonical milestone.
 5. At month end, follow *Month end*.
