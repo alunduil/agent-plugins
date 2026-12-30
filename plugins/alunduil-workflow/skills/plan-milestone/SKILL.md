@@ -73,7 +73,7 @@ milestone and a supporting milestone in each other repository.
   repository's part, not the whole objective. When a contribution
   only unblocks a canonical key result, such as a decision another
   repository builds on, measure the count it changes, such as rules
-  decided:
+  decided. A supporting milestone's description:
 
   ```markdown
   Supports: <canonical milestone URL>
@@ -102,7 +102,7 @@ The objective states the outcome at month end.
   nobody better off? If so, reword it around the benefit.
 - Starts from what that person needs. An objective reachable without
   changing current work is business as usual; reword it around what
-  its users want.
+  that person needs.
 - Maintenance that takes a significant share of the month gets an
   objective too, stated as the service level users see, such as a
   certificate that never expires.
@@ -125,9 +125,8 @@ Key results are measurable outcomes that prove the objective.
   count or rate it changes.
 - Name the effect a user sees. A release, merge, or launch counts
   only as evidence of that effect.
-- A grader scores each key result 0.0–1.0 at month end without asking the
-  author.
-  Partial credit is the share of the distance covered from baseline
+- A grader scores each key result 0.0–1.0 at month end without
+  asking the author. Partial credit is the share of the distance covered from baseline
   to target, held to 0.0–1.0, unless the milestone states another
   rule.
 - Together they are sufficient: 1.0 on all of them means the
@@ -160,8 +159,8 @@ Marking a commitment aspirational lets it slip; marking an aspiration
 committed displaces work that is committed. A committed objective
 also needs every key result to have at least one assigned issue
 driving it, and no assigned issue with an open blocker outside the
-Inbox repositories. Until it does, file the missing issues or make it
-aspirational.
+Inbox repositories. Until it meets both, file the missing issues or
+make it aspirational.
 
 A key result whose path is unknown starts with a spike: an issue that
 finds the path and ends by filing the work or recording why there is
@@ -191,8 +190,8 @@ milestones, so a blocker outside them hides the ranked work.
 ## Velocity
 
 Capacity counts distinct objectives across every Inbox repository,
-since every repository shares one person's time. A supporting milestone counts
-toward its canonical one.
+since every repository shares one person's time. A supporting
+milestone counts toward its canonical one.
 
 - The month's capacity is its throughput: the mean number of
   objectives in `inbox_objectives closed` per title month, over the
@@ -224,8 +223,8 @@ Other groupings use other tools:
 
 ## Faults
 
-When two issues report a fault that blocks ranked work, fix it ahead
-of the next ranked issue, in the capacity that committed objectives
+When a fault that blocks ranked work has been reported in two issues,
+fix it ahead of the next ranked issue, in the capacity that committed objectives
 leave free. Its issues take no milestone. A fault that needs more than
 that capacity, or returns after a fix, gets an objective stated as the
 service level its users see, ranked like any other.
@@ -269,8 +268,8 @@ propose a rewrite only when it carries into the next month.
 Run on the month's last day or after.
 
 1. Move each candidate that has key results to the month being
-   closed when all its key results reached their targets during that month.
-   Then grade every objective titled with that month with the
+   closed when all its key results reached their targets during that
+   month. Then grade every objective titled with that month with the
    `score-milestone` skill.
 2. List the open issues in the canonical and supporting milestones.
    Close the objective's milestones only when there are none and a

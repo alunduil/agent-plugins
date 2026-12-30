@@ -26,13 +26,13 @@ a team to one person working across many repositories with agents.
 | Key results are written only when an objective's month is planned | Cadence: "set your OKRs only for the next cycle". |
 | The month prefix ranks candidates, objectives whose month hasn't been planned | Departure: one person works serially and needs an order for later objectives. A candidate's key results are written or rechecked only when its month is planned, so candidates aren't OKRs set ahead. |
 | Work goes to the highest-ranked objective with an open, unblocked issue | Departure: the sources say nothing about order within a cycle. |
-| Weekly check-in that writes nothing; grades on the due date's day or after | Weekly: checking in is "action to get it back on track", and grading's purpose is "to provide the impetus to craft new OKRs for the next OKR cycle". Tracking: "Tracking should be an integral part of every week". |
+| Weekly check-in that writes nothing; grades on or after the due date | Weekly: checking in is "action to get it back on track", and grading's purpose is "to provide the impetus to craft new OKRs for the next OKR cycle". Tracking: "Tracking should be an integral part of every week". |
 | Check-in reports each measure and a red/yellow/green confidence | Tracking: altitude ("Where are we?") and attitude ("How do we feel about achieving our Key Result?"). |
-| Check-in flags issues the Inbox project hides | Weekly: check-ins ask "Are there any blockers that could stop you from achieving your objectives?" "2026-11: Every coding agent reads the same repo guide" missed 1.0 because issues were shown Closed or blocked by later-ranked work. |
+| Check-in flags issues the Inbox project hides | Weekly: check-ins ask "Are there any blockers that could stop you from achieving your objectives?" The objective "2026-11: Every coding agent reads the same repo guide" missed 1.0 because issues were shown Closed or blocked by later-ranked work. |
 | A candidate whose key results reach their targets during the month being closed is moved to that month and graded | Departure: keeps each month's history true to when the work happened. |
 | Planned objectives, carried or candidate, are moved to the month | Departure: the title month is the month the work is planned for, so check-ins and grades follow its due date. |
 | A candidate's month is set by asking the user what it ranks between | Departure: the month is its rank. |
-| A committed objective at risk is raised that week | Playbook: "The expected score for a committed OKR is 1.0". Tracking: a monthly check-in "can't serve as an effective early warning signal". |
+| A committed objective that can no longer reach 1.0 is flagged in the first check-in that finds it | Playbook: "The expected score for a committed OKR is 1.0". Tracking: a monthly check-in "can't serve as an effective early warning signal". |
 | A milestone with open issues stays open and is carried forward | Playbook: aspirational OKRs "should remain on a team's OKR list until they are completed". Departure for committed objectives: closing one hid unfinished work in 2026-11. |
 | Scope is the Inbox repositories; velocity counts across them | Departure: one person's capacity spans every repository. |
 
@@ -41,7 +41,7 @@ a team to one person working across many repositories with agents.
 | Rule | Basis |
 | --- | --- |
 | Title is `YYYY-MM: <objective>` | Playbook: "If your Objective doesn't fit on one line, it probably isn't crisp enough." |
-| A rational observer can tell whether it landed | Playbook: "should be obvious to a rational observer whether an Objective has been achieved". |
+| A rational observer can tell whether it was achieved | Playbook: "should be obvious to a rational observer whether an Objective has been achieved". |
 | Aggressive yet realistic | Playbook. |
 | Could every key result score 1.0 with nobody better off? | Playbook, trap 5. |
 | Starts from what its users need; business as usual is reworded | Playbook, traps 2 and 3. |

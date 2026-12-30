@@ -29,8 +29,8 @@ each rule's source or the reason it departs.
 
 ## Find the milestones
 
-Find milestones with the functions in plan-milestone's
-*Operations*:
+Find milestones with the functions in
+[plan-milestone's *Operations*](../plan-milestone/SKILL.md#operations):
 
 - **A URL or title the user gives:** search `inbox_milestones all`.
 - **A weekly check-in or month-end grade with no milestone named:**
@@ -73,14 +73,16 @@ For each objective, report:
 - What changed in the last seven days: the milestone's issues closed
   and pull requests merged.
 - The issues to work first this week, by the ranking.
-- Each open issue the Inbox project hides:
+- Each open issue the Inbox project hides, since its Blocked column
+  ignores milestones:
   - one shown Closed while open;
   - one blocked by an issue outside its objective's milestones and
     every earlier-ranked milestone, unless the canonical milestone's
     `Exceptions:` records that blocker.
 
   Propose moving the blocker in, ranking the blocker's objective
-  earlier, or correcting the status, per plan-milestone's *Blockers*.
+  earlier, or correcting the status, per
+  [plan-milestone's *Blockers*](../plan-milestone/SKILL.md#blockers).
 
 Flag a committed objective that can no longer reach 1.0 in the first
 check-in that finds it, and name the key results short of target.
@@ -109,8 +111,9 @@ date.
   0.8 on 2026-11-30.` Write it only once every key result has a
   score. Ask the user to settle any key result whose check couldn't
   be run.
-- A committed objective below 1.0 adds its postmortem's obstacles
-  answer, in one line: `Scored 0.8 on 2026-11-30: <reason>.`
+- A committed objective below 1.0 adds, in one line, the obstacles
+  answer from its postmortem in *Reflect on the result*:
+  `Scored 0.8 on 2026-11-30: <reason>.`
 - The latest `Scored` or `Rescored` line is the title month's score,
   and plan-milestone's velocity check reads it, so keep each once
   written. A carried milestone's later grade adds a line below the
