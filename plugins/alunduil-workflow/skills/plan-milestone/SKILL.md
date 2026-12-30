@@ -178,10 +178,9 @@ milestones, so a blocker outside them hides the ranked work.
   blocker with no milestone to the objective's milestone in the
   blocker's repository.
 - **Blocker in a repository with no milestone for the objective:**
-  create a
-  supporting milestone there and, when the objective's month is
-  planned, add the key result the blocker moves; or record it in the
-  canonical milestone's `Exceptions:`.
+  create a supporting milestone there and, when the objective's month
+  is planned, add the key result the blocker moves; or record it in
+  the canonical milestone's `Exceptions:`.
 - **Blocker ranked later under another objective:** move the blocker
   into this objective's milestones, or rank its objective earlier.
 - **Blocker outside the Inbox repositories:** record it in
@@ -193,9 +192,9 @@ Capacity counts distinct objectives across every Inbox repository,
 since every repository shares one person's time. A supporting
 milestone counts toward its canonical one.
 
-- The month's capacity is its throughput: the mean number of
-  objectives in `inbox_objectives closed` per title month, over the
-  last three months, or the months available if fewer.
+- The month's capacity is the last three months' throughput: the
+  mean number of objectives in `inbox_objectives closed` per title
+  month, or over the months available if fewer.
 - Committed objectives use most of the month's capacity. Plan
   committed and aspirational objectives that together exceed the
   month's capacity somewhat; if they fit, the aspirational ones are
@@ -205,7 +204,6 @@ milestone counts toward its canonical one.
   scored 1.0.
 - Aspirational objectives that keep scoring 1.0 are aimed too low;
   set the next one's targets higher.
-- A repository with no ranked objective has no milestone.
 
 ## Assigning issues
 
@@ -382,9 +380,9 @@ milestone *number*, not the title.
    Draft its title, objective, and provisional type, revise until
    they pass *Writing the objective*, and confirm with the user
    before creating it. Its key results wait for its month's plan.
-2. An objective added to this month needs its key results
-   now, per *Planning a month* steps 3–5. If the month's plan already
-   meets *Velocity*, tell the user before creating it.
+2. An objective added to this month needs its key results now, per
+   *Planning a month* steps 3–5. If the month's plan already holds the
+   objectives *Velocity* allows, tell the user before creating it.
 3. Assign issues per *Assigning issues*. Place their open blockers
    per *Blockers*.
 4. Each week, check in with the `score-milestone` skill. Run

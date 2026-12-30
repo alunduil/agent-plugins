@@ -32,7 +32,7 @@ a team to one person working across many repositories with agents.
 | A candidate whose key results reach their targets during the month being closed is moved to that month and graded | Departure: keeps each month's history true to when the work happened. |
 | Planned objectives, carried or candidate, are moved to the month being planned | Departure: the title month is the month the work is planned for, so check-ins and grades follow its due date. |
 | A candidate's month is set by asking the user what it ranks between | Departure: the month is its rank. |
-| A committed objective that will not reach 1.0 at the current pace is flagged in the first check-in that finds it | Playbook: "The expected score for a committed OKR is 1.0". Tracking: a monthly check-in "can't serve as an effective early warning signal". |
+| A committed objective that will not reach 1.0 at the current pace is flagged in each check-in that finds it | Playbook: "The expected score for a committed OKR is 1.0". Tracking: a monthly check-in "can't serve as an effective early warning signal". |
 | A milestone with open issues stays open and is carried forward | Playbook: aspirational OKRs "should remain on a team's OKR list until they are completed". Departure for committed objectives: closing one hid unfinished work in 2026-11. |
 | Scope is the Inbox repositories; velocity counts across them | Departure: one person's capacity spans every repository. |
 
@@ -43,7 +43,7 @@ a team to one person working across many repositories with agents.
 | Title is `YYYY-MM: <objective>` | Playbook: "If your Objective doesn't fit on one line, it probably isn't crisp enough." |
 | A rational observer can tell whether it was achieved | Playbook: "should be obvious to a rational observer whether an Objective has been achieved". |
 | Aggressive yet realistic | Playbook. |
-| Could every key result score 1.0 with nobody better off? | Playbook, trap 5. |
+| Names a benefit to someone outside the work | Playbook, trap 5. |
 | Starts from what its users need; business as usual is reworded | Playbook, traps 2 and 3. |
 | Significant maintenance gets a service-level objective | Playbook, litmus tests: important activities "that aren't covered by OKRs … add more"; committed example "ensuring that a service meets its SLA". |
 | `Non-goals:` and `Exceptions:` lines | Departure: local bookkeeping. |
@@ -53,7 +53,7 @@ a team to one person working across many repositories with agents.
 | Rule | Basis |
 | --- | --- |
 | Outcomes, not activities | Playbook: "must describe outcomes, not activities"; the consult, help, analyze, participate test. |
-| A release or launch is only evidence | Playbook, trap 5's "Launch X". |
+| A release, merge, or launch is only evidence | Playbook, trap 5's "Launch X"; a release or merge is the same kind of output. |
 | Graded without asking the author | Playbook: "objectively assign a grade". Grading: "verify the score, with no debate". |
 | Measure, baseline, and target, with a `Baselines:` line | Departure: the sources never require a baseline. The playbook's "Improve daily sign-ups by 25 percent by May 1" implies one. Under a format without baselines, the 2027-02 draft of "The work that matters most to me gets done first" passed with the key result "the architecture decision record (ADR) is written". |
 | One plain sentence per key result; commands, populations, windows, and exclusions on a `Grading:` line | Playbook: "Make sure the metrics are unambiguous". Departure in the plain sentence and separate line: the 2027-01 plan's review rounds moved commands and regexes into key results, and blocking failures rose from 6 to 9. |

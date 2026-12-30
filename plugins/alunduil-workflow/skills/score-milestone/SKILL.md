@@ -71,7 +71,9 @@ writes nothing to the milestone. For each objective, report:
   what blocks it.
 - What changed in the last seven days: the milestone's issues closed
   and pull requests merged.
-- The issues to work first this week, by the ranking.
+- The issues to work first this week: the open, unblocked issues of
+  the highest-ranked objective, per
+  [plan-milestone's ranking](../plan-milestone/SKILL.md).
 - Each open issue the Inbox project hides:
   - one whose board status is Closed while the issue is open;
   - one blocked by an issue outside its objective's milestones and
@@ -83,8 +85,8 @@ writes nothing to the milestone. For each objective, report:
   earlier, or correcting the status, per
   [plan-milestone's *Blockers*](../plan-milestone/SKILL.md#blockers).
 
-When a check-in first finds that a committed objective will not reach
-1.0 at the current pace, flag it and name the key results short of target.
+When a check-in finds that a committed objective will not reach 1.0
+at the current pace, flag it and name the key results short of target.
 Give the user the options: move other work to deliver it, or accept
 the miss and its postmortem.
 
@@ -126,7 +128,6 @@ type:
 - **Committed:** 1.0 is expected and reads green; anything lower is a
   miss and reads red.
 - **Aspirational:** expect an average around 0.7, with high variance.
-  Judge the score against the month's other aspirational objectives.
   0.7–1.0 is green, 0.4–0.6 yellow, and 0.0–0.3 red.
 
 ## Reflect on the result
