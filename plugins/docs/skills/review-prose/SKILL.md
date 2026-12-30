@@ -45,9 +45,8 @@ branch, or the default branch when the branch has no PR.
     `PR_BODY`: the open PR's title and body.
   - Merge commits or rebase allowed, or squash merge with
     `squash_merge_commit_message` set to `COMMIT_MESSAGES`: the commit
-    messages,
-    `git log --format='%H%n%B' <base>..HEAD`, leaving out this skill's
-    own "Apply prose review round N" commits.
+    messages, `git log --format='%H%n%B' <base>..HEAD`, leaving out
+    this skill's own "Apply prose review round N" commits.
 - Names the diff introduces: functions, variables, files, skills,
   workflow and job names.
 
