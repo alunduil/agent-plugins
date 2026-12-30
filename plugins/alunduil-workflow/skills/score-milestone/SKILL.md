@@ -102,8 +102,8 @@ objective* run then.
 
 ## Grade the objective
 
-- A key result whose measure hasn't moved scores as measured,
-  usually 0.0.
+- A key result whose measure hasn't moved from its baseline scores
+  0.0.
 - The objective's score is the mean of all its key results to one
   decimal, appended to the description with the due date: `Scored
   0.8 on 2026-11-30.` Write it only once every key result has a
