@@ -1,6 +1,6 @@
 ---
 name: review-prose
-description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, Markdown docs, READMEs, architecture decision records (ADRs), skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round's fixes, and stops when a round has nothing to integrate. Use when asked to review a PR's docs, comments, or prose, or after refactoring a branch.
+description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, user-facing strings, metadata descriptions, Markdown docs, READMEs, architecture decision records (ADRs), skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round's fixes, and stops when a round has nothing to integrate. Use when asked to review a PR's docs, comments, or prose, or after refactoring a branch.
 ---
 
 # Review prose
@@ -23,6 +23,11 @@ branch, or the default branch when the branch has no PR.
   in full: a sentence the diff didn't touch can stop passing once its
   neighbours change.
 - Code comments and docstrings in changed source files.
+- User-facing strings in changed source files: error, log, and help
+  messages, prompts, and interface text.
+- Every human-readable field in changed metadata files, such as a
+  `description:` in a plugin or package manifest, a skill's front
+  matter, or an action's or workflow's inputs.
 - Changed Markdown docs, READMEs, ADRs, skill text, and `CLAUDE.md`
   text.
 - Commit messages: `git log --format='%H%n%B' <base>..HEAD`, leaving
@@ -59,9 +64,12 @@ Sentences:
 - Active voice, with the acting system or person as the subject.
   Literal verbs: a control blocks or allows an actor; it doesn't
   "hold" one.
-- Each sentence parses correctly on first reading. Check that each
-  relative clause attaches to the intended noun, and that no list
-  reads as a continuation of the sentence before it.
+- Each sentence parses correctly on first reading, with no garden-path
+  reading to back out of. Check that each relative clause attaches to
+  the intended noun, that a dropped "that" doesn't make a clause's
+  subject read as the verb's object ("the check found the file
+  contained errors"), and that no list reads as a continuation of the
+  sentence before it.
 - Every "it", "that", and "such" has one possible antecedent.
 - Reword a line that starts with `#`. Git deletes it from a commit
   message written in an editor, and `#` followed by a space renders as
@@ -99,8 +107,8 @@ nothing.
    the warnings and suggestions it agrees with. It leaves quoted text,
    such as another program's output, as written.
 2. **Fresh-context reader.** Give it only the prose surfaces:
-   comments, docstrings, docs, skill and `CLAUDE.md` text, commit
-   messages, and names,
+   comments, docstrings, user-facing strings, metadata fields, docs,
+   skill and `CLAUDE.md` text, commit messages, and names,
    with no code and no conversation. It reports each passage it can't
    follow, citing the rule that a reader without the code or the
    conversation can follow every passage. Prose that needs the code to
