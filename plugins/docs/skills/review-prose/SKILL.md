@@ -97,7 +97,7 @@ Pages:
 
 ## Run a round
 
-Each round, the author runs three new subagents in parallel and gives
+Each round, the author runs three fresh subagents in parallel and gives
 them nothing from earlier rounds except the ledger, so none anchors on
 an earlier reading. Every subagent reports findings only and edits
 nothing.
@@ -133,8 +133,8 @@ nothing.
 
 Instruct every subagent to:
 
-- Give each finding the file and line, the rule it breaks, the
-  current text, and the replacement.
+- Give each finding the file and line, or the commit hash, the rule
+  it breaks, the current text, and the replacement.
 - Report only text that breaks a rule or contradicts another passage.
   An empty report is a valid result.
 - Rank findings by value, and keep the report under 400 words.
