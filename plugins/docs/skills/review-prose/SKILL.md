@@ -39,6 +39,8 @@ branch, or the default branch when the branch has no PR.
   gh api repos/:owner/:repo --jq '{allow_squash_merge, allow_merge_commit, allow_rebase_merge, squash_merge_commit_title, squash_merge_commit_message}'
   ```
 
+  Review the text each allowed merge method keeps:
+
   - Squash merge allowed with `squash_merge_commit_message` set to
     `PR_BODY`: the open PR's title and body.
   - Merge commits or rebase allowed, or squash merge with
