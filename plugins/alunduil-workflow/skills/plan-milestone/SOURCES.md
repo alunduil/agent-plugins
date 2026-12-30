@@ -28,7 +28,7 @@ a team to one person working across many repositories with agents.
 | Work goes to the highest-ranked objective with an open, unblocked issue | Departure: the sources say nothing about order within a cycle. |
 | Weekly check-in that writes nothing; grades on the due date's day or after | Weekly: checking in is "action to get it back on track", and grading's purpose is "to provide the impetus to craft new OKRs for the next OKR cycle". Tracking: "Tracking should be an integral part of every week". |
 | Check-in reports each measure and a red/yellow/green confidence | Tracking: altitude ("Where are we?") and attitude ("How do we feel about achieving our Key Result?"). |
-| Check-in flags issues the Inbox project hides | Weekly: check-ins ask "Are there any blockers that could stop you from achieving your objectives?" The 2026-11 repo guide missed 1.0 on issues shown Closed or blocked by later-ranked work. |
+| Check-in flags issues the Inbox project hides | Weekly: check-ins ask "Are there any blockers that could stop you from achieving your objectives?" "2026-11: Every coding agent reads the same repo guide" missed 1.0 on issues shown Closed or blocked by later-ranked work. |
 | A candidate whose key results reach their targets early is moved to the current month and graded | Departure: keeps each month's history true to when the work happened. |
 | Planned objectives, carried or candidate, are moved to the month | Departure: the title month is the month the work is planned for, so check-ins and grades follow its due date. |
 | A candidate's month is set by asking the user what it ranks between | Departure: the month is its rank. |
@@ -59,7 +59,7 @@ a team to one person working across many repositories with agents.
 | One plain sentence per key result; grading detail on a `Grading:` line | Playbook: "objectively assign a grade". Departure in the plain sentence and separate line: the 2027-01 plan's review rounds moved commands and regexes into key results, and blocking faults rose from 6 to 9. |
 | Baselines read from the repository that manages the thing, then confirmed live | Departure: the sources say nothing on evidence. A 2027-01 draft missed TrueNAS's Tailscale serve file, which the live app hid and Terraform held. |
 | Partial credit is the share of the distance from baseline to target, held to 0.0–1.0 | Grading: "For every Key Result, we mark how far we got." |
-| Together sufficient | Playbook, trap 6. Departure in narrowing the objective: the 2027-01 quantum title claimed channels its non-goals excluded. |
+| Together sufficient | Playbook, trap 6. Departure in narrowing the objective: the 2027-01 title "Nothing I encrypt today can be decrypted by a future quantum computer" claimed channels its non-goals excluded. |
 | Two to four per objective | Departure: the sources give no number. |
 | Dated only when the target has a date of its own | Playbook: "Use real dates." Departure from forcing early dates: a measure with a baseline shows each day whether the plan is real. |
 | Supporting milestones state their repository's contribution | Playbook: "OKRs committing to each group's contribution should appear explicitly in each such group's OKRs." |
@@ -76,7 +76,7 @@ a team to one person working across many repositories with agents.
 | Aspirational expects about 0.7, with high variance, on the colour scale | Playbook; Grading's 0.7–1.0 green, 0.4–0.6 yellow, 0.0–0.3 red. |
 | Aspirational meets or exceeds what users would ask for | Playbook, trap 3. |
 | Committed needs an issue per key result and no outside blocker | Departure: one person can commit only work already filed and unblocked. |
-| An unknown path starts with a spike, outside committed objectives | Playbook: aspirational when the path is unclear (trap 1). Departure in the spike issue: the 2027-01 quantum objective was committed on an unchecked path. |
+| An unknown path starts with a spike, outside committed objectives | Playbook: aspirational when the path is unclear (trap 1). Departure in the spike issue: the 2027-01 objective "Nothing I encrypt today can be decrypted by a future quantum computer" was committed on an unchecked path. |
 | No `Type:` line means committed | Departure: default for older milestones. |
 | Older key results keep their `— deliverable` or `— observation` suffix | Departure: running milestones need no rewrite. |
 
