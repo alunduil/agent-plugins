@@ -180,8 +180,8 @@ milestones, so a blocker outside them hides the ranked work.
   blocker with no milestone to the objective's milestone in the
   blocker's repository.
 - **Blocker in a repository without the objective:** create a
-  supporting milestone there, with the key result the blocker moves
-  once the objective's month is planned, or record it in the
+  supporting milestone there and, when the objective's month is
+  planned, add the key result the blocker moves; or record it in the
   canonical milestone's `Exceptions:`.
 - **Blocker ranked later under another objective:** move the blocker
   into this objective's milestones, or rank its objective earlier.
