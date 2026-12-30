@@ -40,9 +40,11 @@ want:
   `write-changelog`, and `write-docs` audit and write each kind of
   project document; `write-technical-prose` sets the register they
   share. `review-prose` has fresh subagents review the comments, docs,
-  commit messages, and names that a branch changes, one round at a
-  time. It commits each round's fixes and stops when a round has
-  nothing left to fix.
+  and names that a branch changes, plus the text the repo's merge
+  keeps: the PR title and body, or the commit messages. It runs one
+  round at a time, commits each round's fixes to the branch, stops
+  when a round has nothing left to fix, and reports its findings on
+  that text.
 - `vale`: `configure-vale` sets up or audits a repo's Vale config and
   works through its findings, with a starter vocabulary in
   `accept.txt`.

@@ -1,6 +1,6 @@
 ---
 name: review-prose
-description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, user-facing strings, metadata fields, Markdown docs, READMEs, architecture decision records (ADRs), skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds and commits each round's fixes. Use when asked to review a PR's docs, comments, user-facing strings, or prose, or after refactoring a branch.
+description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, user-facing strings, metadata fields, Markdown docs, READMEs, architecture decision records (ADRs), skill and CLAUDE.md text, and names — for concision, register, and whether it belongs in the tree. Reports findings on the text the repo's merge keeps (PR title and body, or commit messages). Runs fresh subagents in rounds and commits each round's fixes. Use when asked to review a PR's docs, comments, user-facing strings, or prose, or after refactoring a branch.
 ---
 
 # Review prose
@@ -10,7 +10,8 @@ redundancy with the code, and whether a sentence is history rather
 than documentation. An author rereading their own text sees what they
 meant to write, so fresh subagents review the text. The agent running
 this skill, the author, triages the subagents' findings and applies
-the ones it integrates.
+the ones it integrates, except findings on the merge text, which it
+reports.
 
 Run this skill after refactoring, since refactoring adds prose:
 extracted functions get docstrings. Run it again after any later edit.
@@ -32,13 +33,24 @@ branch, or the default branch when the branch has no PR.
   workflow.
 - Changed Markdown docs, READMEs, ADRs, skill text, and `CLAUDE.md`
   text.
-- Commit messages: `git log --format='%H%n%B' <base>..HEAD`, leaving
-  out this skill's own "Apply prose review round N" commits.
+- The merge text: the text the repo's merge keeps in `git log`. Read
+  the merge settings:
+
+  ```bash
+  gh api repos/:owner/:repo --jq '{allow_squash_merge, allow_merge_commit, allow_rebase_merge, squash_merge_commit_message, merge_commit_message}'
+  ```
+
+  Review the text each allowed merge method keeps:
+
+  - Squash merge allowed with `squash_merge_commit_message` set to
+    `PR_BODY`, or merge commits allowed with `merge_commit_message`
+    set to `PR_BODY`: the open PR's title and body.
+  - Merge commits or rebase allowed, or squash merge with
+    `squash_merge_commit_message` set to `COMMIT_MESSAGES`: the commit
+    messages, `git log --format='%H%n%B' <base>..HEAD`, leaving out
+    this skill's own "Apply prose review round N" commits.
 - Names the diff introduces: functions, variables, files, skills,
   workflow and job names.
-
-The PR title and description are out of scope; the `create-pr` skill
-in the `github` plugin writes them.
 
 ## Checklist
 
@@ -50,13 +62,13 @@ Belongs in the tree:
 - Cut prose that restates what a line, command, or config already
   says.
 - Move change narration ("previously", "now uses", "fixed X", "this
-  PR") to the commit message.
+  PR") to the merge text.
 - A comment that explains a decision states in one sentence why a
   stranger should leave the code as it is. Merge a reason that spans
   several sentences into one. Move the evidence behind the reason to
-  the commit message: measurements, sample windows, margins, a
+  the merge text: measurements, sample windows, margins, a
   setting's cost, and how the setting's value was found. A changed
-  value whose reason is obvious or lives in the commit message needs
+  value whose reason is obvious or lives in the merge text needs
   no comment.
 - Put a comment that explains a decision in the code that makes the
   decision. Cut a helper's docstring that restates its caller's
@@ -68,7 +80,7 @@ Belongs in the tree:
 - Keep every sentence that discloses a speculation or a limit of a
   claim that stays in the text ("wider than the call sites that exist
   today"). Cutting one makes the rest read as grounded. Move a limit of
-  a comment's evidence to the commit message with that evidence.
+  a comment's evidence to the merge text with that evidence.
 
 Sentences:
 
@@ -82,10 +94,10 @@ Sentences:
     verb's object ("the check found the file contained errors").
   - no list reads as a continuation of the sentence before it.
 - Every "it", "that", and "such" has one possible antecedent.
-- In a commit message, or a prose line not meant as a heading, reword
-  a line that starts with `#`. Git deletes it from a commit message
-  written in an editor, and `#` followed by a space renders as a
-  Markdown heading.
+- In a commit message written in an editor, or a prose line not meant
+  as a heading, reword a line that starts with `#`. Git deletes it
+  from a commit message written in an editor, and `#` followed by a
+  space renders as a Markdown heading.
 - State the content itself. Cut metanarration: "the sections below",
   "as X explains", "we then looked at".
 - Spell out an acronym at first use unless every technical reader
@@ -126,7 +138,7 @@ nothing.
    restates the code or is missing context. For a code comment that
    explains a decision, it proposes stating a missing reason in the
    comment, in one sentence. For every code comment, it proposes adding
-   other missing context to the commit message and moving the comment's
+   other missing context to the merge text and moving the comment's
    evidence there.
 3. **Audience.** Give it the surfaces and the user's voice guide if
    they supplied one. It names the reader of each surface: future
@@ -146,8 +158,9 @@ nothing.
 
 Instruct every subagent to:
 
-- Give each finding the file and line, or the commit hash, the rule
-  it breaks, the current text, and the replacement.
+- Give each finding the file and line, the commit hash, or the PR
+  title or body, the rule it breaks, the current text, and the
+  replacement.
 - Report only text that breaks a rule or contradicts another passage.
   An empty report is a valid result.
 - Rank findings by value, and keep the report under 400 words.
@@ -182,7 +195,8 @@ that.
 Classify every finding before applying any:
 
 - **Integrate.** The current text breaks a rule a subagent checks, or
-  contradicts another passage. Apply the finding. Two subagents
+  contradicts another passage. Apply the finding, or record it for the
+  report when it is on the merge text. Two subagents
   reporting the same problem independently is strong evidence for
   integrating it. Integrate the finding even if it restores an earlier
   form. When an earlier round replaced that form, step 7 then stops
@@ -208,8 +222,8 @@ Integrate when the claim changes and as Dismiss when it stands.
 1. Enumerate the surfaces. If the branch is for a repo the user doesn't
    own, ask them for their voice guide.
 2. Run a round.
-3. Triage its findings. Apply the integrated ones. Record integrated
-   commit-message findings for the report instead.
+3. Triage its findings. Apply the integrated ones, except findings on
+   the merge text: record each of those once for the report.
 4. Run the repo's sensors (formatter, linters, tests), and fix what
    they report.
 5. If the round changed files, commit it as
@@ -231,8 +245,12 @@ End with:
 - The findings from each subagent, grouped by subagent, with each
   finding's classification and, for a dismissed finding, its reason.
 - The ledger.
-- Integrated commit-message findings, as text for the squash-merge
-  message. Leave the branch's commits unamended.
+- Integrated findings on the PR title and body, for the author to
+  apply when regenerating them through the `create-pr` skill in the
+  `github` plugin.
+- Integrated findings on commit messages. Leave the commits unamended:
+  the user decides whether to rewrite them, since a pushed commit takes
+  a force-push to rewrite.
 - Any meaning question still open, with its evidence.
 - Why the loop stopped: the fixed point, or the oscillation that ended
   it.
