@@ -135,8 +135,10 @@ before reporting the work done:
 2. Run the `review-prose` skill, where installed. It runs second
    because refactoring changes the prose `review-prose` reads.
 3. Push the skills' commits to the PR branch, then regenerate the PR
-   description through `create-pr` so the description states the merge
-   state, not the skills' review rounds.
+   title and description through `create-pr`, applying
+   `review-prose`'s findings on them, so the description states the
+   merge state, not the skills' review rounds. Show the user
+   `review-prose`'s findings on commit messages.
 
 ## Procedure
 
