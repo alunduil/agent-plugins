@@ -1,6 +1,6 @@
 ---
 name: review-prose
-description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, user-facing strings, metadata fields, Markdown docs, READMEs, architecture decision records (ADRs), skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round's fixes, and stops when a round has nothing to integrate. Use when asked to review a PR's docs, comments, or prose, or after refactoring a branch.
+description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, user-facing strings, metadata fields, Markdown docs, READMEs, architecture decision records (ADRs), skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round's fixes, and stops when a round has nothing to integrate. Use when asked to review a PR's docs, comments, user-facing messages, or prose, or after refactoring a branch.
 ---
 
 # Review prose
@@ -25,9 +25,9 @@ branch, or the default branch when the branch has no PR.
 - Code comments and docstrings in changed source files.
 - User-facing strings in changed source files: error, log, and help
   messages, prompts, and interface text.
-- Every human-readable field in changed metadata files, such as a
-  `description:` in a plugin or package manifest or a skill's front
-  matter, and the descriptions of an action's or workflow's inputs.
+- Every human-readable field in changed metadata files, such as
+  `description:` in a plugin manifest, package manifest, or skill
+  front matter, or the description of an action or workflow input.
 - Changed Markdown docs, READMEs, ADRs, skill text, and `CLAUDE.md`
   text.
 - Commit messages: `git log --format='%H%n%B' <base>..HEAD`, leaving
@@ -64,9 +64,9 @@ Sentences:
 - Active voice, with the acting system or person as the subject.
   Literal verbs: a control blocks or allows an actor; it doesn't
   "hold" one.
-- Each sentence parses correctly on first reading; reword any
-  garden-path sentence. Check that each relative clause attaches to
-  the intended noun, that a dropped "that" doesn't make a clause's
+- Reword any garden-path sentence: one that misparses on first
+  reading. Check that each relative clause attaches to the intended
+  noun, that a dropped "that" doesn't make a clause's
   subject read as the verb's object ("the check found the file
   contained errors"), and that no list reads as a continuation of the
   sentence before it.
@@ -106,14 +106,13 @@ nothing.
    reviewer runs Vale on the files and reports only the errors, plus
    the warnings and suggestions it agrees with. It leaves quoted text,
    such as another program's output, as written.
-2. **Fresh-context reader.** Give it only the prose surfaces:
-   comments, docstrings, user-facing strings, metadata fields, docs,
-   skill and `CLAUDE.md` text, commit messages, and names,
-   with no code and no conversation. Give each user-facing string with
-   the condition that shows it. It reports each passage it can't
-   follow, citing the rule that a reader without the code or the
-   conversation can follow every passage. Prose that needs the code to
-   make sense either restates the code or is missing context.
+2. **Fresh-context reader.** Give it the text of every surface,
+   without the code around it and without the conversation. It reports
+   each passage it can't follow, citing the rule that a reader without
+   the code or the conversation can follow every passage. Prose that
+   needs the code to make sense either restates the code or is missing
+   context. Pair each user-facing string with the condition under
+   which the program displays it.
 3. **Audience.** Give it the surfaces and the user's voice guide if
    they supplied one. It names the reader of each surface: future
    maintainer, PR reviewer, user of the program, Claude loading
@@ -203,7 +202,7 @@ is integrated when the claim changes and dismissed when it stands.
 6. Repeat from step 2 until a round has nothing to integrate. Fixes
    from step 4 don't count. That
    round is the fixed point. Fresh subagents usually report something,
-   so count only integrated findings other than commit-message ones.
+   so count only integrated findings that change files.
 7. Stop early, after committing, when a fix applied this round
    restores a wording an earlier round replaced: a reversal that
    triage missed. That is oscillation; report it.
