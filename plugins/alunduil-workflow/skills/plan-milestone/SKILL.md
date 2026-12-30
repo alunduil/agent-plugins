@@ -83,7 +83,7 @@ milestone and a supporting milestone in each other repository.
 
   - [ ] <this repository's contribution> rises from <baseline> to <target>.
 
-  <Partial credit and Baselines lines as in Shape>
+  <Partial credit, Baselines, and Grading lines as in Shape>
   ```
 
 Edit the canonical milestone first, then check each supporting one
