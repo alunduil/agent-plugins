@@ -232,8 +232,9 @@ End with:
 - The findings from each subagent, grouped by subagent, with each
   finding's classification and, for a dismissed finding, its reason.
 - The ledger.
-- Integrated findings on the PR title and body, for the `create-pr`
-  skill in the `github` plugin to apply when it regenerates them.
+- Integrated findings on the PR title and body, for the author to
+  apply when regenerating them through the `create-pr` skill in the
+  `github` plugin.
 - Integrated findings on commit messages. Leave the commits unamended:
   the user decides whether to rewrite them, since a pushed commit takes
   a force-push to rewrite.
