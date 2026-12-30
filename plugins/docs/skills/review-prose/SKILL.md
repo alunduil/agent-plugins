@@ -123,8 +123,9 @@ nothing.
    rule that a reader without the code or the conversation can follow
    every passage. Prose that needs the code to make sense either
    restates the code or is missing context. For a code comment, it
-   proposes adding missing context to the commit message and moving
-   any evidence the comment carries there.
+   proposes stating a missing reason in the comment, in one sentence.
+   It proposes moving other missing context, and any evidence the
+   comment carries, to the commit message.
 3. **Audience.** Give it the surfaces and the user's voice guide if
    they supplied one. It names the reader of each surface: future
    maintainer, PR reviewer, person who runs the program, Claude
