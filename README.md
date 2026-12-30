@@ -42,10 +42,9 @@ want:
   share. `review-prose` has fresh subagents review, one round at a time,
   the comments, docs, and names that a branch changes, plus the text
   the repo's merge keeps: the PR title and body, or the commit
-  messages. It
-  commits each round's fixes to the branch, reports its findings on
-  the PR text and commit messages, and stops when a round has nothing
-  left to fix.
+  messages. It commits each round's fixes to the branch, reports its
+  findings on the text the merge keeps, and stops when a round has
+  nothing left to fix.
 - `vale`: `configure-vale` sets up or audits a repo's Vale config and
   works through its findings, with a starter vocabulary in
   `accept.txt`.
