@@ -35,8 +35,9 @@ Find milestones with the functions in plan-milestone's
 
 - **A URL or title the user gives:** search `inbox_milestones all`.
 - **A weekly check-in or month-end grade with no milestone named:**
-  take every objective in `inbox_objectives open` titled with the
-  current month.
+  take every milestone in `inbox_milestones open` titled with the
+  month being checked in on or graded: the canonical milestones and
+  their supporting ones.
 
 A description starting `Supports: <URL>` marks a supporting milestone,
 and the URL names its canonical milestone. The canonical milestone's
