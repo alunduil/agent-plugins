@@ -302,7 +302,8 @@ inbox_milestones() {
       | [.title, .html_url,
          ($d | field("^Supports: (?<v>https://github\\.com/[^/\\s]+/[^/\\s]+/milestone/[0-9]+)"; "-")),
          ($d | field("Type: (?<v>[A-Za-z]+)"; "committed") | ascii_downcase),
-         ($d | field("(^|\\n)Scored (?<v>[0-9]+(\\.[0-9]+)?)"; "-"))]
+         ([$d | scan("(?:^|\\n)(?:Scored|Rescored) ([0-9]+(?:\\.[0-9]+)?)")]
+          | last // ["-"] | .[0])]
       | @tsv'
   done | sort
 }
