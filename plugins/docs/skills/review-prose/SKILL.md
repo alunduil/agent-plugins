@@ -1,6 +1,6 @@
 ---
 name: review-prose
-description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, user-facing strings, metadata descriptions, Markdown docs, READMEs, architecture decision records (ADRs), skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round's fixes, and stops when a round has nothing to integrate. Use when asked to review a PR's docs, comments, or prose, or after refactoring a branch.
+description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, user-facing strings, metadata fields, Markdown docs, READMEs, architecture decision records (ADRs), skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round's fixes, and stops when a round has nothing to integrate. Use when asked to review a PR's docs, comments, or prose, or after refactoring a branch.
 ---
 
 # Review prose
@@ -26,8 +26,8 @@ branch, or the default branch when the branch has no PR.
 - User-facing strings in changed source files: error, log, and help
   messages, prompts, and interface text.
 - Every human-readable field in changed metadata files, such as a
-  `description:` in a plugin or package manifest, a skill's front
-  matter, or an action's or workflow's inputs.
+  `description:` in a plugin or package manifest or a skill's front
+  matter, and the descriptions of an action's or workflow's inputs.
 - Changed Markdown docs, READMEs, ADRs, skill text, and `CLAUDE.md`
   text.
 - Commit messages: `git log --format='%H%n%B' <base>..HEAD`, leaving
@@ -64,8 +64,8 @@ Sentences:
 - Active voice, with the acting system or person as the subject.
   Literal verbs: a control blocks or allows an actor; it doesn't
   "hold" one.
-- Each sentence parses correctly on first reading, with no garden-path
-  reading to back out of. Check that each relative clause attaches to
+- Each sentence parses correctly on first reading; reword any
+  garden-path sentence. Check that each relative clause attaches to
   the intended noun, that a dropped "that" doesn't make a clause's
   subject read as the verb's object ("the check found the file
   contained errors"), and that no list reads as a continuation of the
@@ -109,15 +109,16 @@ nothing.
 2. **Fresh-context reader.** Give it only the prose surfaces:
    comments, docstrings, user-facing strings, metadata fields, docs,
    skill and `CLAUDE.md` text, commit messages, and names,
-   with no code and no conversation. It reports each passage it can't
+   with no code and no conversation. Give each user-facing string with
+   the condition that shows it. It reports each passage it can't
    follow, citing the rule that a reader without the code or the
    conversation can follow every passage. Prose that needs the code to
    make sense either restates the code or is missing context.
 3. **Audience.** Give it the surfaces and the user's voice guide if
    they supplied one. It names the reader of each surface: future
-   maintainer, PR reviewer, Claude loading AI-targeted text, or
-   external contributor. It checks each surface against that reader,
-   and checks that:
+   maintainer, PR reviewer, user of the program, Claude loading
+   AI-targeted text, or external contributor. It checks each surface
+   against that reader, and checks that:
    - AI-targeted text (skills, `CLAUDE.md`, prompts, hooks), which
      loads every relevant turn, is concise and is written as positive
      instructions that state the chosen approach without naming the
