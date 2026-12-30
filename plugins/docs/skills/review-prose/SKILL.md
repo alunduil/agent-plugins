@@ -51,12 +51,11 @@ Belongs in the tree:
   says.
 - Move change narration ("previously", "now uses", "fixed X", "this
   PR") to the commit message.
-- A comment keeps only the reason a stranger needs to leave the code
-  as it is, usually one sentence. Merge a reason that spans several
-  sentences into one. Move the data behind that reason,
-  such as measurements, sample windows, margins, the chosen value's
-  cost, and how the value was found, to the commit message.
-- A decision's reason stays in the code that makes the decision. Cut a
+- A comment that explains a decision states the reason a stranger
+  needs to leave the code as it is, in one sentence. Move the evidence
+  behind that reason, such as measurements, sample windows, margins, a
+  setting's cost, and how its value was found, to the commit message.
+- Put a decision's comment in the code that makes the decision. Cut a
   helper's docstring that restates its caller's decision. A changed
   value whose reason is obvious or lives in the commit message needs
   no comment.
@@ -67,7 +66,7 @@ Belongs in the tree:
 - Keep every sentence that discloses a speculation or a limit of a
   claim the text keeps ("wider than the call sites that exist today").
   Cutting one makes the rest read as grounded. A limit on evidence
-  moves with the evidence.
+  moves to the commit message with the evidence.
 
 Sentences:
 
@@ -123,8 +122,7 @@ nothing.
    rule that a reader without the code or the conversation can follow
    every passage. Prose that needs the code to make sense either
    restates the code or is missing context. For a code comment, it
-   judges against the checklist item on supporting data: it proposes
-   adding missing context to the commit message and proposes cutting
+   proposes adding missing context to the commit message and cutting
    any evidence the comment carries.
 3. **Audience.** Give it the surfaces and the user's voice guide if
    they supplied one. It names the reader of each surface: future
