@@ -56,14 +56,14 @@ a team to one person working across many repositories with agents.
 | A release or launch is only evidence | Playbook, trap 5's "Launch X". |
 | Graded without asking the author; population and window named | Playbook: "objectively assign a grade"; "Make sure the metrics are unambiguous". Grading: "verify the score, with no debate". |
 | Measure, baseline, and target, with a `Baselines:` line | Departure: the sources never require a baseline. The playbook's "Improve daily sign-ups by 25 percent by May 1" implies one. The 2027-02 draft of "The work that matters most to me gets done first" passed the old format with "the ADR is written". |
-| One plain sentence per key result; grading detail on a `Grading:` line | Playbook: "objectively assign a grade". Departure in the plain sentence and separate line: January 2027's review rounds moved commands and regexes into key results, and blocking faults rose from 6 to 9. |
-| Baselines read from the repository that manages the thing, then confirmed live | Departure: the sources say nothing on evidence. A January 2027 draft missed TrueNAS's Tailscale serve file, which the live app hid and Terraform held. |
+| One plain sentence per key result; grading detail on a `Grading:` line | Playbook: "objectively assign a grade". Departure in the plain sentence and separate line: the 2027-01 plan's review rounds moved commands and regexes into key results, and blocking faults rose from 6 to 9. |
+| Baselines read from the repository that manages the thing, then confirmed live | Departure: the sources say nothing on evidence. A 2027-01 draft missed TrueNAS's Tailscale serve file, which the live app hid and Terraform held. |
 | Partial credit is the share of the distance from baseline to target, held to 0.0–1.0 | Grading: "For every Key Result, we mark how far we got." |
-| Together sufficient | Playbook, trap 6. Departure in narrowing the objective: January 2027's quantum title claimed channels its non-goals excluded. |
+| Together sufficient | Playbook, trap 6. Departure in narrowing the objective: the 2027-01 quantum title claimed channels its non-goals excluded. |
 | Two to four per objective | Departure: the sources give no number. |
 | Dated only when the target has a date of its own | Playbook: "Use real dates." Departure from forcing early dates: a measure with a baseline shows each day whether the plan is real. |
 | Supporting milestones state their repository's contribution | Playbook: "OKRs committing to each group's contribution should appear explicitly in each such group's OKRs." |
-| A fresh subagent reviews each draft, up to three rounds, stopping when blocking faults rise | Departure: the sources don't review drafts. On 2026-12-28 a reviewer given the playbook found five faults a session had missed. January 2027's rounds went from 6 to 9 blocking faults. |
+| A fresh subagent reviews each draft, up to three rounds, stopping when blocking faults rise | Departure: the sources don't review drafts. On 2026-12-28 a reviewer given the playbook found five faults a session had missed. The 2027-01 plan's rounds went from 6 to 9 blocking faults. |
 | The standard applies to objectives planned into a month | Changes: "The bar for changing OKRs should be high." |
 
 ## Committed or aspirational
@@ -76,7 +76,7 @@ a team to one person working across many repositories with agents.
 | Aspirational expects about 0.7, with high variance, on the colour scale | Playbook; Grading's 0.7–1.0 green, 0.4–0.6 yellow, 0.0–0.3 red. |
 | Aspirational meets or exceeds what users would ask for | Playbook, trap 3. |
 | Committed needs an issue per key result and no outside blocker | Departure: one person can commit only work already filed and unblocked. |
-| An unknown path starts with a spike, outside committed objectives | Playbook: aspirational when the path is unclear (trap 1). Departure in the spike issue: January 2027's quantum objective was committed on an unchecked path. |
+| An unknown path starts with a spike, outside committed objectives | Playbook: aspirational when the path is unclear (trap 1). Departure in the spike issue: the 2027-01 quantum objective was committed on an unchecked path. |
 | No `Type:` line means committed | Departure: default for older milestones. |
 | Older key results keep their `— deliverable` or `— observation` suffix | Departure: running milestones need no rewrite. |
 
