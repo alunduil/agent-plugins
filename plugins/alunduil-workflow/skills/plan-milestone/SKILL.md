@@ -267,7 +267,7 @@ propose a rewrite only when it carries into the next month.
 
 Run on the month's last day or after.
 
-1. Move each later-ranked objective whose key results all reached
+1. Move each candidate whose key results all reached
    their targets this month to this month. Then grade every
    objective titled with this month with the `score-milestone`
    skill.
