@@ -104,8 +104,8 @@ nothing.
    prompt; a subagent given only the
    skill's name misses the rules. If the repo has `.vale.ini`, the
    reviewer runs Vale on the files and reports only the errors, plus
-   the warnings and suggestions it agrees with. It leaves quoted text,
-   such as another program's output, as written.
+   the warnings and suggestions it agrees with. The reviewer leaves
+   quoted text, such as another program's output, as written.
 2. **Fresh-context reader.** Give it the text of every surface,
    without the code around it and without the conversation, and pair
    each user-facing string with the condition under which the program
@@ -123,9 +123,9 @@ nothing.
      instructions that state the chosen approach without naming the
      rejected one. A prohibition with no alternative stays negative,
      and a review checklist may name the defect it detects.
-   - A skill's `description:` loads every session and decides whether
-     the skill triggers, so it names the requests that should trigger
-     it.
+   - A skill's `description:` loads every session, and Claude reads it
+     to decide whether to load the skill, so it names the requests that
+     should trigger the skill.
    - Text the user submits to a repo they don't own follows the user's
      voice guide.
 
@@ -197,9 +197,8 @@ is integrated when the claim changes and dismissed when it stands.
 4. Run the repo's sensors (formatter, linters, tests), and fix what
    they report.
 5. If the round changed files, commit it as
-   "Apply prose review round N", so one `git revert` undoes it. A
-   round that changed no files is the fixed point; its ledger lines go
-   to the report.
+   "Apply prose review round N", so one `git revert` undoes it. The
+   fixed-point round's ledger lines go to the report.
 6. Repeat from step 2 until a round integrates no finding that
    changes files; that round is the fixed point. Fresh subagents
    usually report something, so dismissed and reversed findings don't
