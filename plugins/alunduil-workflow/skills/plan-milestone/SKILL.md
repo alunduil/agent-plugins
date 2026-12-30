@@ -25,8 +25,8 @@ Objectives run on a monthly cycle:
 
 The month prefix ranks objectives by priority: an earlier month ranks
 higher. Work goes to the highest-ranked objective with an open,
-unblocked issue. An objective ranked after the current month is a
-candidate: its milestone holds the objective and its issues, and its
+unblocked issue. An objective whose month hasn't been planned yet is
+a candidate: its milestone holds the objective and its issues, and its
 key results are written or rechecked when its month is planned.
 
 ## Shape
