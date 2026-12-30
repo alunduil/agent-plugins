@@ -1,6 +1,6 @@
 ---
 name: review-prose
-description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, user-facing strings, metadata fields, Markdown docs, READMEs, architecture decision records (ADRs), skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round's fixes, and stops when a round has nothing to integrate. Use when asked to review a PR's docs, comments, user-facing strings, or prose, or after refactoring a branch.
+description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, user-facing strings, metadata fields, Markdown docs, READMEs, architecture decision records (ADRs), skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round's fixes, and stops when a round integrates no finding that changes files. Use when asked to review a PR's docs, comments, user-facing strings, or prose, or after refactoring a branch.
 ---
 
 # Review prose
@@ -109,7 +109,7 @@ nothing.
 2. **Fresh-context reader.** Give it the text of every surface,
    without the code around it and without the conversation, and pair
    each user-facing string with the condition under which the program
-   displays it. It reports each passage it can't follow, citing the
+   emits it. It reports each passage it can't follow, citing the
    rule that a reader without the code or the conversation can follow
    every passage. Prose that needs the code to make sense either
    restates the code or is missing context.
@@ -146,8 +146,9 @@ Instruct every subagent to:
 
 ## Keep a ledger
 
-The ledger lists each wording an earlier round pinned: a reversal it
-rejected, or a passing alternative it dismissed as a preference. A
+The ledger lists each wording an earlier round pinned: the current
+form, kept when the round rejected a reversal or dismissed a passing
+alternative as a preference. A
 fresh subagent has no memory of earlier rounds, so when two wordings
 both pass, it can switch between them each round: widening a claim's
 scope, then narrowing it, then widening it again. The ledger stops
@@ -175,8 +176,8 @@ Classify every finding before applying any:
   replacement that restores an earlier version's claim or scope is a
   reversal, even in different words. Reject the finding and pin the
   current form in the ledger. When the current text breaks a rule,
-  integrate the finding even if it restores an earlier form; step 7
-  then stops the loop.
+  integrate the finding even if it restores an earlier form. When an
+  earlier round replaced that form, step 7 then stops the loop.
 - **Dismiss.** Reject it with a one-line reason. When the current text
   already passes and the replacement is another passing wording,
   dismiss it as a preference and pin the current form in the ledger.
