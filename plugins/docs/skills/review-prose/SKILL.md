@@ -60,7 +60,7 @@ Belongs in the tree:
 - Cut prose that restates what a line, command, or config already
   says.
 - Move change narration ("previously", "now uses", "fixed X", "this
-  PR") to the commit message.
+  PR") to the merge text.
 - The why stays in the code that makes the decision. Cut a helper's
   docstring that restates its caller's decision.
 - Replace an inventory, such as a copied `if:` expression, a list of
