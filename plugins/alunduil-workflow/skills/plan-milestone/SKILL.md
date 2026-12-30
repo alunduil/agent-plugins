@@ -201,7 +201,7 @@ toward its canonical one.
   more than the month's capacity; if they fit, the aspirational ones
   are commitments in practice.
 - Plan at most one more committed objective than last month, and
-  only after a month where every committed objective scored 1.0.
+  only when every committed objective last month scored 1.0.
 - Aspirational objectives that keep scoring 1.0 are aimed too low;
   aim the next one further out.
 - A repository with no ranked objective has no milestone.
