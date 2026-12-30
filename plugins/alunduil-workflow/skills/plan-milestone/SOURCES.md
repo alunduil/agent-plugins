@@ -24,7 +24,7 @@ a team to one person working across many repositories with agents.
 | --- | --- |
 | Objectives run on a monthly cycle | Cadence: "Some pick a six-week cadence, or even a monthly one"; "Choose the cycle length that best aligns with your organization's natural rhythm". Objectives from 2026-10 to 2026-12 mostly took two to five weeks. |
 | Key results are written only when an objective's month is planned | Cadence: "set your OKRs only for the next cycle". |
-| The month prefix ranks candidates beyond the current month | Departure: one person works serially and needs an order for later objectives. Candidates carry no key results, so they aren't OKRs set ahead. |
+| The month prefix ranks candidates beyond the current month | Departure: one person works serially and needs an order for later objectives. A candidate's key results are written or rechecked only when its month is planned, so candidates aren't OKRs set ahead. |
 | Work goes to the highest-ranked objective with an open, unblocked issue | Departure: the sources say nothing about order within a cycle. |
 | Weekly check-in that writes nothing; grades on the due date's day or after | Weekly: checking in is "action to get it back on track", and grading's purpose is "to provide the impetus to craft new OKRs for the next OKR cycle". Tracking: "Tracking should be an integral part of every week". |
 | Check-in reports each measure and a red/yellow/green confidence | Tracking: altitude ("Where are we?") and attitude ("How do we feel about achieving our Key Result?"). |
@@ -54,9 +54,9 @@ a team to one person working across many repositories with agents.
 | --- | --- |
 | Outcomes, not activities | Playbook: "must describe outcomes, not activities"; the consult, help, analyze, participate test. |
 | A release or launch is only evidence | Playbook, trap 5's "Launch X". |
-| Graded without asking the author; population and window named | Playbook: "objectively assign a grade"; "Make sure the metrics are unambiguous". Grading: "verify the score, with no debate". |
+| Graded without asking the author | Playbook: "objectively assign a grade". Grading: "verify the score, with no debate". |
 | Measure, baseline, and target, with a `Baselines:` line | Departure: the sources never require a baseline. The playbook's "Improve daily sign-ups by 25 percent by May 1" implies one. The 2027-02 draft of "The work that matters most to me gets done first" passed the old format with "the ADR is written". |
-| One plain sentence per key result; grading detail on a `Grading:` line | Playbook: "objectively assign a grade". Departure in the plain sentence and separate line: the 2027-01 plan's review rounds moved commands and regexes into key results, and blocking faults rose from 6 to 9. |
+| One plain sentence per key result; commands, populations, windows, and exclusions on a `Grading:` line | Playbook: "Make sure the metrics are unambiguous". Departure in the plain sentence and separate line: the 2027-01 plan's review rounds moved commands and regexes into key results, and blocking faults rose from 6 to 9. |
 | Baselines read from the repository that manages the thing, then confirmed live | Departure: the sources say nothing on evidence. A 2027-01 draft missed TrueNAS's Tailscale serve file, which the live app hid and Terraform held. |
 | Partial credit is the share of the distance from baseline to target, held to 0.0–1.0 | Grading: "For every Key Result, we mark how far we got." |
 | Together sufficient | Playbook, trap 6. Departure in narrowing the objective: the 2027-01 title "Nothing I encrypt today can be decrypted by a future quantum computer" claimed channels its non-goals excluded. |
