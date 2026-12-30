@@ -29,7 +29,7 @@ a team to one person working across many repositories with agents.
 | Weekly check-in that writes nothing; grades on the due date's day or after | Weekly: checking in is "action to get it back on track", and grading's purpose is "to provide the impetus to craft new OKRs for the next OKR cycle". Tracking: "Tracking should be an integral part of every week". |
 | Check-in reports each measure and a red/yellow/green confidence | Tracking: altitude ("Where are we?") and attitude ("How do we feel about achieving our Key Result?"). |
 | Check-in flags issues the Inbox project hides | Weekly: check-ins ask "Are there any blockers that could stop you from achieving your objectives?" The 2026-11 repo guide missed 1.0 on issues shown Closed or blocked by later-ranked work. |
-| An objective whose key results reach their targets early is moved to its month and graded | Departure: keeps each month's history true to when the work happened. |
+| A candidate whose key results reach their targets early is moved to the current month and graded | Departure: keeps each month's history true to when the work happened. |
 | Planned objectives, carried or candidate, are moved to the month | Departure: the title month is the month the work is planned for, so check-ins and grades follow its due date. |
 | A candidate's month is set by asking the user what it ranks between | Departure: the month is its rank. |
 | A committed objective at risk is raised that week | Playbook: "The expected score for a committed OKR is 1.0". Tracking: a monthly check-in "can't serve as an effective early warning signal". |
