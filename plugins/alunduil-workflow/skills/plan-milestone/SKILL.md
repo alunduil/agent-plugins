@@ -66,8 +66,7 @@ An objective with work in several repositories has one canonical
 milestone and a supporting milestone in each other repository.
 
 - **Canonical:** in the repository holding most of the work. It
-  carries the full description, grades the objective, and counts
-  toward velocity.
+  carries the full description and grades the objective.
 - **Supporting:** same title and due date. Its description links the
   canonical milestone, and its key results state what its
   repository contributes. Each states a measure, baseline, and
