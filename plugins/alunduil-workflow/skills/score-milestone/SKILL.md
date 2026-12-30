@@ -64,8 +64,7 @@ leave that key result unscored, and ask the user to settle it.
 ## Check in weekly
 
 Before the milestone's due date (`due_on`), run a check-in. It
-writes nothing to the milestone.
-For each objective, report:
+writes nothing to the milestone. For each objective, report:
 
 - Each key result's measure now, against its baseline and target.
 - A confidence: green on track, yellow at risk, red off track, with
@@ -84,8 +83,8 @@ For each objective, report:
   earlier, or correcting the status, per
   [plan-milestone's *Blockers*](../plan-milestone/SKILL.md#blockers).
 
-When a check-in first finds that a committed objective can no longer
-reach 1.0, flag it and name the key results short of target.
+When a check-in first finds that a committed objective will not reach
+1.0 at the current pace, flag it and name the key results short of target.
 Give the user the options: move other work to deliver it, or accept
 the miss and its postmortem.
 
@@ -96,8 +95,9 @@ date.
 
 - Score each key result from its evidence. Use the partial-credit
   rule the milestone states; otherwise score the share of the
-  distance covered from baseline to target, held to 0.0–1.0: from 0
-  to 12 repositories, reaching 9 scores 0.75.
+  distance covered from baseline to target, held to 0.0–1.0. For
+  example, a key result from 0 to 12 repositories that reaches 9
+  scores 0.75.
 - Tick a key result that scores 1.0, and untick any other. Rescore
   ticked key results too, because a passing check can start failing.
 - Replace an existing score. Leave each key result's text unchanged.
@@ -135,9 +135,9 @@ Run these with the user after proposing the objective's score and
 before *Write the scores*:
 
 1. **Committed below 1.0:** hold a postmortem. Write it to improve
-   planning, and assign no blame. Draft an answer to each of the grading
-   lesson's four questions from evidence, then confirm it with the
-   user:
+   planning, and assign no blame. Draft an answer to each of the four
+   questions in [Ending the OKR Cycle](https://www.whatmatters.com/okrs-explained/grading-okrs)
+   from evidence, then confirm the answers with the user:
    - Did we accomplish the objective?
    - If not, what obstacles did we face? Trace each to its cause:
      the issue, board status, blocker, or decision that held the
@@ -150,9 +150,9 @@ before *Write the scores*:
    `create-issue` skill.
 2. **Aspirational:** offer a self-assessment: the user's judgement of
    the score, such as "a 0.6 is a strong result given unexpected
-   obstacles". Record it
-   on its own line after the latest `Scored` or `Rescored` line,
-   `Self-assessment: <note>.`, so the measured score stays as measured.
+   obstacles". Record it on its own line after the latest `Scored` or
+   `Rescored` line, `Self-assessment: <note>.`, so the measured score
+   stays as measured.
 3. **Committed at 1.0:** no reflection.
 4. Keep every aspirational key result below 1.0 on the list until it
    reaches 1.0. Settle with the user whether its milestone stays open

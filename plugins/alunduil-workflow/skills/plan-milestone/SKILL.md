@@ -177,7 +177,8 @@ milestones, so a blocker outside them hides the ranked work.
 - **Filing a blocked-by edge** on an issue in a milestone: assign a
   blocker with no milestone to the objective's milestone in the
   blocker's repository.
-- **Blocker in a repository without the objective:** create a
+- **Blocker in a repository with no milestone for the objective:**
+  create a
   supporting milestone there and, when the objective's month is
   planned, add the key result the blocker moves; or record it in the
   canonical milestone's `Exceptions:`.
@@ -195,13 +196,13 @@ milestone counts toward its canonical one.
 - The month's capacity is its throughput: the mean number of
   objectives in `inbox_objectives closed` per title month, over the
   last three months, or the months available if fewer.
-- Committed objectives use most of the month's capacity. Committed
-  and aspirational objectives together need somewhat more than the
-  month's capacity; if they fit, the aspirational ones are
+- Committed objectives use most of the month's capacity. Plan
+  committed and aspirational objectives that together exceed the
+  month's capacity somewhat; if they fit, the aspirational ones are
   commitments in practice.
-- Plan at most one more committed objective than last month, and
-  only when every committed objective titled with last month, open or
-  closed, scored 1.0.
+- Plan as many committed objectives as last month, or one more when
+  every committed objective titled with last month, open or closed,
+  scored 1.0.
 - Aspirational objectives that keep scoring 1.0 are aimed too low;
   set the next one's targets higher.
 - A repository with no ranked objective has no milestone.
@@ -224,13 +225,14 @@ Other groupings use other tools:
 
 When a fault that blocks ranked work has been reported in two issues,
 fix it ahead of the next ranked issue, in the capacity that committed
-objectives leave free. Its issues take no milestone. A fault that needs more than
-that capacity, or returns after a fix, gets an objective stated as the
-service level its users see, ranked like any other.
+objectives leave free. Its issues take no milestone. A fault that
+needs more than that capacity, or returns after a fix, gets an
+objective stated as the service level its users see, ranked like any
+other.
 
 ## Presenting milestones
 
-When showing open milestones, a month plan, or a month-end review,
+When showing open milestones, a month's plan, or a month-end review,
 group milestones by month. For each one, list its objective, its
 type, its key results, then its issues by title. An issue title that
 doesn't read clearly in that list is a finding: propose a new title.
@@ -258,9 +260,9 @@ At the start of each month:
 5. Show the month's plan to the user per *Presenting milestones*, and
    confirm it before writing it.
 
-Apply step 3's tests when an objective's month is planned. For an
-objective whose month is already under way, point out where it falls
-short, and propose a rewrite only when it carries into the next month.
+For an objective whose month is already under way, point out where
+it fails step 3's tests, and propose a rewrite only when it carries
+into the next month.
 
 ## Month end
 
@@ -380,7 +382,7 @@ milestone *number*, not the title.
    Draft its title, objective, and provisional type, revise until
    they pass *Writing the objective*, and confirm with the user
    before creating it. Its key results wait for its month's plan.
-2. An objective added to the current month needs its key results
+2. An objective added to this month needs its key results
    now, per *Planning a month* steps 3–5. If the month's plan already
    meets *Velocity*, tell the user before creating it.
 3. Assign issues per *Assigning issues*. Place their open blockers
