@@ -231,8 +231,8 @@ End with:
 - Integrated findings on the PR title and body, for the `create-pr`
   skill in the `github` plugin to apply when it regenerates them.
 - Integrated findings on commit messages. Leave the commits unamended:
-  rewriting a pushed commit takes a force-push, which the user decides
-  on.
+  the user decides whether to rewrite them, since a pushed commit takes
+  a force-push to rewrite.
 - Any meaning question still open, with its evidence.
 - Why the loop stopped: the fixed point, or the oscillation that ended
   it.
