@@ -32,8 +32,8 @@ branch, or the default branch when the branch has no PR.
   workflow.
 - Changed Markdown docs, READMEs, ADRs, skill text, and `CLAUDE.md`
   text.
-- The text the repo's merge keeps in `git log`. Read the merge
-  settings:
+- The merge text: the text the repo's merge keeps in `git log`. Read
+  the merge settings:
 
   ```bash
   gh api repos/:owner/:repo --jq '{allow_squash_merge, allow_merge_commit, allow_rebase_merge, squash_merge_commit_title, squash_merge_commit_message}'
@@ -206,8 +206,7 @@ Integrate when the claim changes and as Dismiss when it stands.
    own, ask them for their voice guide.
 2. Run a round.
 3. Triage its findings. Apply the integrated ones, except findings on
-   the PR title and body or on commit messages: record those for the
-   report.
+   the merge text: record those for the report.
 4. Run the repo's sensors (formatter, linters, tests), and fix what
    they report.
 5. If the round changed files, commit it as
