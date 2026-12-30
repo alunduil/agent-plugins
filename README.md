@@ -31,7 +31,7 @@ want:
 - `alunduil-workflow`: alunduil's own conventions, such as running
   GitHub milestones as monthly objectives and key results (OKRs).
   `plan-milestone` plans each month's objectives, assigns their
-  issues, and closes them; `score-milestone` checks in on their key
+  issues, and closes their milestones; `score-milestone` checks in on their key
   results weekly and, at month end, grades each key result against
   the check it names. The `require-draft-pr` hook keeps Claude's PRs
   drafts until alunduil marks them ready: it blocks a GitHub MCP call
