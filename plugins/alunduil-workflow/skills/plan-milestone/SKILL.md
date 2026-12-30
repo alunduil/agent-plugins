@@ -369,7 +369,7 @@ milestone *number*, not the title.
 
 1. A new objective is a candidate unless the user asks for it this
    month. Ask the user which objectives it ranks between; its month
-   follows from that, and its due date is that month's last day.
+   and due date follow from that.
    Draft its title, objective, and provisional type, revise until
    they pass *Writing the objective*, and confirm with the user
    before creating it. Its key results wait for its month's plan.
