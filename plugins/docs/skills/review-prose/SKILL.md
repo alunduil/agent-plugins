@@ -9,7 +9,8 @@ Vale checks mechanics. This skill checks what Vale can't: register,
 redundancy with the code, and whether a sentence is history rather
 than documentation. An author rereading their own text sees what they
 meant to write, so fresh subagents review the text, and the agent
-running this skill (the author) applies the subagents' findings.
+running this skill (the author) triages the subagents' findings and
+applies the ones it integrates.
 
 Run it after refactoring, since refactoring adds prose: extracted
 functions get docstrings. Run it again after any later edit.
@@ -95,9 +96,9 @@ Pages:
 
 ## Run a round
 
-Each round runs three subagents in parallel, each new and given
-nothing from earlier rounds except the ledger, so none anchors on an
-earlier reading. Every subagent reports findings only and edits
+Each round, the author runs three new subagents in parallel and gives
+them nothing from earlier rounds except the ledger, so none anchors on
+an earlier reading. Every subagent reports findings only and edits
 nothing.
 
 1. **Reviewer.** Give it the surfaces. Load the `write-technical-prose`
@@ -169,16 +170,16 @@ Classify every finding before applying any:
 - **Integrate.** The current text breaks a rule a subagent checks, or
   contradicts another passage. Apply the finding. Two subagents
   reporting the same problem independently is strong evidence for
-  integrating it.
+  integrating it. When the current text breaks a rule, integrate the
+  finding even if it restores an earlier form. When an earlier round
+  replaced that form, step 7 then stops the loop.
 - **Reverse.** The current text passes every rule, and the finding
   changes a wording the ledger pins or restores a line the branch
   removed (`git log -p <base>..HEAD -- <file> | grep '^-'`). Compare
   the replacement with every earlier version of the sentence. A
   replacement that restores an earlier version's claim or scope is a
   reversal, even in different words. Reject the finding and pin the
-  current form in the ledger. When the current text breaks a rule,
-  integrate the finding even if it restores an earlier form. When an
-  earlier round replaced that form, step 7 then stops the loop.
+  current form in the ledger.
 - **Dismiss.** Reject it with a one-line reason. When the current text
   already passes and the replacement is another passing wording,
   dismiss it as a preference and pin the current form in the ledger.
