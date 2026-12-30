@@ -1,6 +1,6 @@
 ---
 name: review-prose
-description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, user-facing strings, metadata fields, Markdown docs, READMEs, architecture decision records (ADRs), skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds, commits each round's fixes, and stops when a round integrates no finding that changes files. Use when asked to review a PR's docs, comments, user-facing strings, or prose, or after refactoring a branch.
+description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, user-facing strings, metadata fields, Markdown docs, READMEs, architecture decision records (ADRs), skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds and commits each round's fixes. Use when asked to review a PR's docs, comments, user-facing strings, or prose, or after refactoring a branch.
 ---
 
 # Review prose
@@ -8,8 +8,8 @@ description: Review and rewrite every piece of prose a branch introduces or chan
 Vale checks mechanics. This skill checks what Vale can't: register,
 redundancy with the code, and whether a sentence is history rather
 than documentation. An author rereading their own text sees what they
-meant to write, so fresh subagents review it, and the agent running
-this skill (the author) applies the subagents' findings.
+meant to write, so fresh subagents review the text, and the agent
+running this skill (the author) applies the subagents' findings.
 
 Run it after refactoring, since refactoring adds prose: extracted
 functions get docstrings. Run it again after any later edit.
@@ -115,9 +115,9 @@ nothing.
    restates the code or is missing context.
 3. **Audience.** Give it the surfaces and the user's voice guide if
    they supplied one. It names the reader of each surface: future
-   maintainer, PR reviewer, user of the program, Claude loading
-   AI-targeted text, or external contributor. It checks each surface
-   against that reader, and checks that:
+   maintainer, PR reviewer, person who runs the program, Claude
+   loading AI-targeted text, or external contributor. It checks each
+   surface against that reader, and checks that:
    - AI-targeted text (skills, `CLAUDE.md`, prompts, hooks), which
      loads every relevant turn, is concise and is written as positive
      instructions that state the chosen approach without naming the
@@ -198,8 +198,8 @@ is integrated when the claim changes and dismissed when it stands.
    they report.
 5. If the round changed files, commit it as
    "Apply prose review round N", so one `git revert` undoes it. A
-   round that changed no files passes its ledger lines to the next
-   round's commit, or to the report if the loop stops.
+   round that changed no files is the fixed point; its ledger lines go
+   to the report.
 6. Repeat from step 2 until a round integrates no finding that
    changes files; that round is the fixed point. Fresh subagents
    usually report something, so dismissed and reversed findings don't
