@@ -229,7 +229,8 @@ End with:
   finding's classification and, for a dismissed finding, its reason.
 - The ledger.
 - Integrated findings on the PR title and body, for the `create-pr`
-  skill to apply when it regenerates the description.
+  skill in the `github` plugin to apply when it regenerates the
+  description.
 - Integrated findings on commit messages. Leave the commits unamended:
   rewriting a pushed commit takes a force-push, which the user decides
   on.
