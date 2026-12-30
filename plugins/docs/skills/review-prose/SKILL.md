@@ -158,8 +158,9 @@ that.
   finding dismissed as a preference, such as "the subject of the opening
   sentence in `docs/install.md` is the operator".
 - Put the round's ledger lines in that round's commit message body,
-  or in the report when the round has no commit. `git log
-  <base>..HEAD` then recovers the ledger after an interruption.
+  or in the report when the round has no commit.
+  `git log <base>..HEAD` then recovers the ledger after an
+  interruption.
 
 ## Triage findings
 
