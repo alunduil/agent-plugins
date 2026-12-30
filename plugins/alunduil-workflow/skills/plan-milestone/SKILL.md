@@ -1,6 +1,6 @@
 ---
 name: plan-milestone
-description: Create, scope, assign, and close GitHub milestones as monthly OKRs written to Google's OKR playbook — one committed or aspirational objective per milestone, ranked by month, key results as an "As measured by" checklist scored 0.0–1.0. Use when adding a milestone, planning a month's objectives, writing or reviewing an objective and its key results, deciding whether work or a blocker belongs in one, or at month end after scoring. Never as labels.
+description: Create, scope, assign, and close GitHub milestones as monthly OKRs written to Google's OKR playbook — one committed or aspirational objective per milestone, ranked by month, key results as an "As measured by" checklist scored 0.0–1.0. Use when adding a milestone, planning a month's objectives, writing or reviewing an objective and its key results, deciding whether work or a blocker belongs in one, or at month end to grade and close the month. Never as labels.
 ---
 
 # Plan milestone
