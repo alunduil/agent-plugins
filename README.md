@@ -39,9 +39,10 @@ want:
 - `docs`: `write-readme`, `write-contributing`, `write-adr`,
   `write-changelog`, and `write-docs` audit and write each kind of
   project document; `write-technical-prose` sets the register they
-  share. `review-prose` has fresh subagents review the comments, docs,
-  and names that a branch changes, and the PR title and body or the
-  commit messages that the repo's merge keeps, one round at a time. It
+  share. `review-prose` has fresh subagents review, one round at a time,
+  the comments, docs, and names that a branch changes, plus the text
+  the repo's merge keeps: the PR title and body, or the commit
+  messages. It
   commits each round's fixes to the branch, reports its findings on
   the PR text and commit messages, and stops when a round has nothing
   left to fix.
