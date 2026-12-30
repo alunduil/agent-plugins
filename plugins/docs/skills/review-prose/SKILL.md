@@ -83,10 +83,10 @@ Sentences:
     verb's object ("the check found the file contained errors").
   - no list reads as a continuation of the sentence before it.
 - Every "it", "that", and "such" has one possible antecedent.
-- In a commit message, or a prose line not meant as a heading, reword
-  a line that starts with `#`. Git deletes it from a commit message
-  written in an editor, and `#` followed by a space renders as a
-  Markdown heading.
+- In a commit message written in an editor, or a prose line not meant
+  as a heading, reword a line that starts with `#`. Git deletes it
+  from a commit message written in an editor, and `#` followed by a
+  space renders as a Markdown heading.
 - State the content itself. Cut metanarration: "the sections below",
   "as X explains", "we then looked at".
 - Spell out an acronym at first use unless every technical reader
@@ -143,8 +143,9 @@ nothing.
 
 Instruct every subagent to:
 
-- Give each finding the file and line, or the commit hash, the rule
-  it breaks, the current text, and the replacement.
+- Give each finding the file and line, the commit hash, or the PR
+  title or body, the rule it breaks, the current text, and the
+  replacement.
 - Report only text that breaks a rule or contradicts another passage.
   An empty report is a valid result.
 - Rank findings by value, and keep the report under 400 words.
@@ -179,7 +180,8 @@ that.
 Classify every finding before applying any:
 
 - **Integrate.** The current text breaks a rule a subagent checks, or
-  contradicts another passage. Apply the finding. Two subagents
+  contradicts another passage. Apply the finding, or record it for the
+  report when it is on the merge text. Two subagents
   reporting the same problem independently is strong evidence for
   integrating it. Integrate the finding even if it restores an earlier
   form. When an earlier round replaced that form, step 7 then stops
