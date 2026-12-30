@@ -201,7 +201,8 @@ toward its canonical one.
   more than the month's capacity; if they fit, the aspirational ones
   are commitments in practice.
 - Plan at most one more committed objective than last month, and
-  only when every committed objective last month scored 1.0.
+  only when every committed objective titled with last month, open or
+  closed, scored 1.0.
 - Aspirational objectives that keep scoring 1.0 are aimed too low;
   aim the next one further out.
 - A repository with no ranked objective has no milestone.
@@ -343,7 +344,8 @@ milestone_drift() {
 }
 
 inbox_objectives open    # this month's objectives and the candidates
-inbox_objectives closed  # velocity check: throughput and past scores
+inbox_objectives closed  # velocity check: throughput
+inbox_objectives all     # velocity check: last month's committed scores
 milestone_drift          # supporting milestones out of line
 
 gh api repos/:owner/:repo/milestones \
