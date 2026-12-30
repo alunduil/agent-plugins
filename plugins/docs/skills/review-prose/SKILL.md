@@ -53,8 +53,8 @@ Belongs in the tree:
   PR") to the commit message.
 - A comment keeps only the reason a stranger needs to leave the code
   as it is, usually one sentence. Move the data behind that reason,
-  such as measurements, sample windows, margins, and how the value was
-  found, to the commit message.
+  such as measurements, sample windows, margins, the chosen value's
+  cost, and how the value was found, to the commit message.
 - A decision's reason stays in the code that makes the decision. Cut a
   helper's docstring that restates its caller's decision. A changed
   value whose reason is obvious or lives in the commit message needs
@@ -63,9 +63,10 @@ Belongs in the tree:
   the files a rule applies to, or "X is the only step that does Y
   today", with the criterion behind it. An inventory goes stale
   silently.
-- Keep every sentence that discloses a speculation or a limit ("wider
-  than the call sites that exist today"). Cutting one makes the rest
-  read as grounded.
+- Keep every sentence that discloses a speculation or a limit of a
+  claim the text keeps ("wider than the call sites that exist today").
+  Cutting one makes the rest read as grounded. A limit on evidence
+  moves with the evidence.
 
 Sentences:
 
