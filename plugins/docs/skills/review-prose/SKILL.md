@@ -9,8 +9,8 @@ Vale checks mechanics. This skill checks what Vale can't: register,
 redundancy with the code, and whether a sentence is history rather
 than documentation. An author rereading their own text sees what they
 meant to write, so fresh subagents review the text. The agent running
-this skill, the author, triages their findings and applies the ones it
-integrates.
+this skill, the author, triages the subagents' findings and applies
+the ones it integrates.
 
 Run this skill after refactoring, since refactoring adds prose:
 extracted functions get docstrings. Run it again after any later edit.
@@ -108,7 +108,7 @@ nothing.
    the warnings and suggestions it agrees with. The reviewer leaves
    quoted text, such as another program's output, as written.
 2. **Fresh-context reader.** Give it the text of every surface,
-   without the code around it and without the conversation, and pair
+   without the surrounding code or the conversation, and pair
    each user-facing string with the condition under which the program
    emits it. It reports each passage it can't follow, citing the
    rule that a reader without the code or the conversation can follow
@@ -124,9 +124,9 @@ nothing.
      instructions that state the chosen approach without naming the
      rejected one. A prohibition with no alternative stays negative,
      and a review checklist may name the defect it detects.
-   - A skill's `description:` loads every session, and Claude reads it
-     to decide whether to load the skill, so the description names the
-     requests that should trigger the skill.
+   - A skill's `description:` names the requests that should trigger
+     the skill. Claude reads it every session to decide whether to load
+     the skill.
    - Text the user submits to a repo they don't own follows the user's
      voice guide.
 
@@ -142,7 +142,7 @@ Instruct every subagent to:
 - Flag a fix that would change a claim's meaning as a **meaning
   question**, with the evidence the claim cites, instead of proposing
   a rewrite.
-- Skip a finding whose fix would break another check, so the rounds
+- Skip a finding whose fix would break another rule, so the rounds
   converge.
 
 ## Keep a ledger
