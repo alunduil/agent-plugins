@@ -58,8 +58,9 @@ Belongs in the tree:
   setting's cost, and how the setting's value was found. A changed
   value whose reason is obvious or lives in the commit message needs
   no comment.
-- Put a decision's comment in the code that makes the decision. Cut a
-  helper's docstring that restates its caller's decision.
+- Put a comment that explains a decision in the code that makes the
+  decision. Cut a helper's docstring that restates its caller's
+  decision.
 - Replace an inventory, such as a copied `if:` expression, a list of
   the files a rule applies to, or "X is the only step that does Y
   today", with the criterion behind it. An inventory goes stale
