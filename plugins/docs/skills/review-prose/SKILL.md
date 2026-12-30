@@ -1,6 +1,6 @@
 ---
 name: review-prose
-description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, user-facing strings, metadata fields, Markdown docs, READMEs, architecture decision records (ADRs), skill and CLAUDE.md text, and names — for concision, register, and whether it belongs in the tree, and reports findings on the text the repo's merge keeps (PR title and body, or commit messages). Runs fresh subagents in rounds and commits each round's fixes. Use when asked to review a PR's docs, comments, user-facing strings, or prose, or after refactoring a branch.
+description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, user-facing strings, metadata fields, Markdown docs, READMEs, architecture decision records (ADRs), skill and CLAUDE.md text, and names — for concision, register, and whether it belongs in the tree. Reports findings on the text the repo's merge keeps (PR title and body, or commit messages). Runs fresh subagents in rounds and commits each round's fixes. Use when asked to review a PR's docs, comments, user-facing strings, or prose, or after refactoring a branch.
 ---
 
 # Review prose
