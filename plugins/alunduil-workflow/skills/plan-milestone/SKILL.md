@@ -266,8 +266,8 @@ propose a rewrite only when it carries into the next month.
 
 Run on the month's last day or after.
 
-1. Move each candidate whose key results all reached their targets
-   during the month being closed to that month. Then grade every
+1. Move each candidate that has key results, all of which reached
+   their targets during the month being closed, to that month. Then grade every
    objective titled with that month with the `score-milestone` skill.
 2. List the open issues in the canonical and supporting milestones.
    Close the objective's milestones only when there are none.
