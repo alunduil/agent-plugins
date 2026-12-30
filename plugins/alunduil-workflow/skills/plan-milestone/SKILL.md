@@ -230,9 +230,10 @@ service level its users see, ranked like any other.
 
 ## Presenting milestones
 
-Show a sweep, a month plan, or a month-end review as an OKR planning
-session. Group milestones by month. For each one, list its objective,
-its type, its key results, then its issues by title. An issue title
+Show a review of the open milestones, a month plan, or a month-end
+review as an OKR planning session. Group milestones by month. For
+each one, list its objective, its type, its key results, then its
+issues by title. An issue title
 that doesn't read clearly in that list is a finding: propose a new
 title.
 
