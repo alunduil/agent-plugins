@@ -27,7 +27,8 @@ branch, or the default branch when the branch has no PR.
   messages, prompts, and interface text.
 - Every human-readable field in changed metadata files, such as
   `description:` in a plugin manifest, package manifest, or skill
-  front matter, or the description of an action or workflow input.
+  front matter, or the description of an input to an action or
+  workflow.
 - Changed Markdown docs, READMEs, ADRs, skill text, and `CLAUDE.md`
   text.
 - Commit messages: `git log --format='%H%n%B' <base>..HEAD`, leaving
@@ -101,8 +102,7 @@ nothing.
 
 1. **Reviewer.** Give it the surfaces. Load the `write-technical-prose`
    skill, and paste its rules and the checklist into the reviewer's
-   prompt; a subagent given only the
-   skill's name misses the rules. If the repo has `.vale.ini`, the
+   prompt. If the repo has `.vale.ini`, the
    reviewer runs Vale on the files and reports only the errors, plus
    the warnings and suggestions it agrees with. The reviewer leaves
    quoted text, such as another program's output, as written.
@@ -157,9 +157,9 @@ that.
 - After triage, add one line for each finding classed Reverse and each
   finding dismissed as a preference, such as "the subject of the opening
   sentence in `docs/install.md` is the operator".
-- Put the round's ledger lines in that round's commit message body.
-  `git log <base>..HEAD` then recovers the ledger after an
-  interruption.
+- Put the round's ledger lines in that round's commit message body,
+  or in the report when the round has no commit. `git log
+  <base>..HEAD` then recovers the ledger after an interruption.
 
 ## Triage findings
 
@@ -184,8 +184,8 @@ Classify every finding before applying any:
 
 Settle each meaning question from the evidence the claim cites. If the
 evidence doesn't settle it, ask the user, and leave the claim as
-written until they answer. A settled meaning question
-is integrated when the claim changes and dismissed when it stands.
+written until they answer. Class a settled meaning question as
+Integrate when the claim changes and as Dismiss when it stands.
 
 ## Procedure
 
@@ -197,8 +197,7 @@ is integrated when the claim changes and dismissed when it stands.
 4. Run the repo's sensors (formatter, linters, tests), and fix what
    they report.
 5. If the round changed files, commit it as
-   "Apply prose review round N", so one `git revert` undoes it. The
-   fixed-point round's ledger lines go to the report.
+   "Apply prose review round N", so one `git revert` undoes it.
 6. Repeat from step 2 until a round integrates no finding that
    changes files; that round is the fixed point. Fresh subagents
    usually report something, so dismissed and reversed findings don't
