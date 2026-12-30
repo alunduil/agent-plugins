@@ -1,6 +1,6 @@
 ---
 name: review-prose
-description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, user-facing strings, metadata fields, Markdown docs, READMEs, architecture decision records (ADRs), skill and CLAUDE.md text, commit messages, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds and commits each round's fixes. Use when asked to review a PR's docs, comments, user-facing strings, or prose, or after refactoring a branch.
+description: Review and rewrite every piece of prose a branch introduces or changes — code comments, docstrings, user-facing strings, metadata fields, Markdown docs, READMEs, architecture decision records (ADRs), skill and CLAUDE.md text, the PR title and body or the commit messages the repo's merge keeps, and names — for concision, register, and whether it belongs in the tree. Runs fresh subagents in rounds and commits each round's fixes. Use when asked to review a PR's docs, comments, user-facing strings, or prose, or after refactoring a branch.
 ---
 
 # Review prose
@@ -32,13 +32,21 @@ branch, or the default branch when the branch has no PR.
   workflow.
 - Changed Markdown docs, READMEs, ADRs, skill text, and `CLAUDE.md`
   text.
-- Commit messages: `git log --format='%H%n%B' <base>..HEAD`, leaving
-  out this skill's own "Apply prose review round N" commits.
+- The text the repo's merge keeps in `git log`. Read the merge
+  settings:
+
+  ```bash
+  gh api repos/:owner/:repo --jq '{allow_squash_merge, allow_merge_commit, allow_rebase_merge, squash_merge_commit_title, squash_merge_commit_message}'
+  ```
+
+  - Squash merge allowed with `squash_merge_commit_message` set to
+    `PR_BODY`: the open PR's title and body.
+  - Merge commits or rebase allowed, or squash merge with
+    `COMMIT_MESSAGES`: the commit messages,
+    `git log --format='%H%n%B' <base>..HEAD`, leaving out this skill's
+    own "Apply prose review round N" commits.
 - Names the diff introduces: functions, variables, files, skills,
   workflow and job names.
-
-The PR title and description are out of scope; the `create-pr` skill
-in the `github` plugin writes them.
 
 ## Checklist
 
@@ -195,8 +203,9 @@ Integrate when the claim changes and as Dismiss when it stands.
 1. Enumerate the surfaces. If the branch is for a repo the user doesn't
    own, ask them for their voice guide.
 2. Run a round.
-3. Triage its findings. Apply the integrated ones. Record integrated
-   commit-message findings for the report instead.
+3. Triage its findings. Apply the integrated ones, except findings on
+   the PR title and body or on commit messages: record those for the
+   report.
 4. Run the repo's sensors (formatter, linters, tests), and fix what
    they report.
 5. If the round changed files, commit it as
@@ -218,8 +227,11 @@ End with:
 - The findings from each subagent, grouped by subagent, with each
   finding's classification and, for a dismissed finding, its reason.
 - The ledger.
-- Integrated commit-message findings, as text for the squash-merge
-  message. Leave the branch's commits unamended.
+- Integrated findings on the PR title and body, for the `create-pr`
+  skill to apply when it regenerates the description.
+- Integrated findings on commit messages. Leave the commits unamended:
+  rewriting a pushed commit takes a force-push, which the user decides
+  on.
 - Any meaning question still open, with its evidence.
 - Why the loop stopped: the fixed point, or the oscillation that ended
   it.
