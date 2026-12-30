@@ -84,8 +84,8 @@ For each objective, report:
   earlier, or correcting the status, per
   [plan-milestone's *Blockers*](../plan-milestone/SKILL.md#blockers).
 
-Flag a committed objective that can no longer reach 1.0 in the first
-check-in that finds it, and name the key results short of target.
+When a check-in first finds that a committed objective can no longer
+reach 1.0, flag it and name the key results short of target.
 Give the user the options: move other work to deliver it, or accept
 the miss and its postmortem.
 
@@ -106,13 +106,13 @@ date.
 
 - A key result whose measure hasn't moved from its baseline scores
   0.0.
-- The objective's score is the mean of all its key results to one
-  decimal, appended to the description with the due date: `Scored
+- The objective's score is the mean of its key results' scores, to
+  one decimal, appended to the description with the due date: `Scored
   0.8 on 2026-11-30.` Draft it only once every key result has a
   score.
-- For a committed objective below 1.0, add its postmortem's answer
-  to the obstacles question (*Reflect on the result*) as one line:
-  `Scored 0.8 on 2026-11-30: <reason>.`
+- For a committed objective below 1.0, end the `Scored` line with the
+  postmortem's answer to the obstacles question, once *Reflect on the
+  result* has it: `Scored 0.8 on 2026-11-30: <reason>.`
 - The latest `Scored` or `Rescored` line is the title month's score,
   and plan-milestone's velocity check reads it, so keep each once
   written. A carried milestone's later grade adds a line below the
@@ -134,8 +134,8 @@ type:
 Run these with the user after proposing the objective's score and
 before *Write the scores*:
 
-1. **Committed below 1.0:** hold a postmortem. It improves planning
-   and assigns no blame. Draft an answer to each of the grading
+1. **Committed below 1.0:** hold a postmortem. Write it to improve
+   planning, and assign no blame. Draft an answer to each of the grading
    lesson's four questions from evidence, then confirm it with the
    user:
    - Did we accomplish the objective?
@@ -149,7 +149,8 @@ before *Write the scores*:
    File an issue for each change the answers name, with the
    `create-issue` skill.
 2. **Aspirational:** offer a self-assessment: the user's judgement of
-   the score, such as a 0.6 against unexpected obstacles. Record it
+   the score, such as "a 0.6 is a strong result given unexpected
+   obstacles". Record it
    on its own line after the latest `Scored` or `Rescored` line,
    `Self-assessment: <note>.`, so the measured score stays as measured.
 3. **Committed at 1.0:** no reflection.

@@ -6,8 +6,8 @@ description: Create and scope GitHub milestones as monthly OKRs written to Googl
 # Plan milestone
 
 A milestone is one objective. Its issues are the work; its key
-results say whether the objective was achieved. Write and score them to
-[Google's OKR
+results say whether the objective was achieved. Write and score the
+objective and its key results to [Google's OKR
 playbook](https://www.whatmatters.com/resources/google-okr-playbook).
 [SOURCES.md](SOURCES.md) gives each rule's source or the reason it
 departs; read it before changing a rule.
@@ -70,10 +70,10 @@ milestone and a supporting milestone in each other repository.
 - **Supporting:** same title and due date. Its description links the
   canonical milestone, and its key results state what its repository
   contributes, per *Writing key results*; together they cover only
-  that repository's part. When a contribution
-  only unblocks a canonical key result, such as a decision another
-  repository builds on, measure the count it changes, such as rules
-  decided. A supporting milestone's description:
+  that repository's part. When a contribution only unblocks a
+  canonical key result, such as a decision another repository builds
+  on, measure the count this repository changes, such as the number
+  of rules decided. A supporting milestone's description:
 
   ```markdown
   Supports: <canonical milestone URL>
@@ -125,9 +125,9 @@ Key results are measurable outcomes that prove the objective.
 - Name the effect a user sees. A release, merge, or launch counts
   only as evidence of that effect.
 - A grader scores each key result 0.0–1.0 at month end without
-  asking the author. Partial credit is the share of the distance covered from baseline
-  to target, held to 0.0–1.0, unless the milestone states another
-  rule.
+  asking the author. Partial credit is the share of the distance
+  covered from baseline to target, held to 0.0–1.0, unless the
+  milestone states another rule.
 - Together they are sufficient: 1.0 on all of them means the
   objective was achieved. Add or rework key results, or narrow the
   objective, until that holds; a non-goal the objective still claims
@@ -223,8 +223,8 @@ Other groupings use other tools:
 ## Faults
 
 When a fault that blocks ranked work has been reported in two issues,
-fix it ahead of the next ranked issue, in the capacity that committed objectives
-leave free. Its issues take no milestone. A fault that needs more than
+fix it ahead of the next ranked issue, in the capacity that committed
+objectives leave free. Its issues take no milestone. A fault that needs more than
 that capacity, or returns after a fix, gets an objective stated as the
 service level its users see, ranked like any other.
 
@@ -259,8 +259,8 @@ At the start of each month:
    confirm it before writing it.
 
 Apply step 3's tests when an objective's month is planned. For an
-objective whose month is already under way, point out where it falls short, and
-propose a rewrite only when it carries into the next month.
+objective whose month is already under way, point out where it falls
+short, and propose a rewrite only when it carries into the next month.
 
 ## Month end
 
