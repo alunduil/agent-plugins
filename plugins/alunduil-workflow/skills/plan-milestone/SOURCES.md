@@ -24,7 +24,7 @@ a team to one person working across many repositories with agents.
 | --- | --- |
 | Objectives run on a monthly cycle | Cadence: "Some pick a six-week cadence, or even a monthly one"; "Choose the cycle length that best aligns with your organization's natural rhythm". Objectives from 2026-10 to 2026-12 mostly took two to five weeks. |
 | Key results are written only when an objective's month is planned | Cadence: "set your OKRs only for the next cycle". |
-| The month prefix ranks candidates beyond the current month | Departure: one person works serially and needs an order for later objectives. A candidate's key results are written or rechecked only when its month is planned, so candidates aren't OKRs set ahead. |
+| The month prefix ranks candidates, objectives whose month hasn't been planned | Departure: one person works serially and needs an order for later objectives. A candidate's key results are written or rechecked only when its month is planned, so candidates aren't OKRs set ahead. |
 | Work goes to the highest-ranked objective with an open, unblocked issue | Departure: the sources say nothing about order within a cycle. |
 | Weekly check-in that writes nothing; grades on the due date's day or after | Weekly: checking in is "action to get it back on track", and grading's purpose is "to provide the impetus to craft new OKRs for the next OKR cycle". Tracking: "Tracking should be an integral part of every week". |
 | Check-in reports each measure and a red/yellow/green confidence | Tracking: altitude ("Where are we?") and attitude ("How do we feel about achieving our Key Result?"). |
