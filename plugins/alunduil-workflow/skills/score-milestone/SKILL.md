@@ -65,8 +65,9 @@ propose no score for that key result.
 
 ## Check in weekly
 
-Before the due date's day, run a check-in instead of a grade. It
-writes nothing to the milestone. For each objective, report:
+Before the day of the milestone's due date (`due_on`), run a
+check-in instead of a grade. It writes nothing to the milestone.
+For each objective, report:
 
 - Each key result's measure now, against its baseline and target.
 - A confidence: green on track, yellow at risk, red off track, with
@@ -87,8 +88,8 @@ postmortem.
 
 ## Propose scores
 
-Grade on the due date's day or after; the due date is the milestone's
-`due_on`. This section and *Grade the objective* run then.
+Grade on the due date's day or after. This section and *Grade the
+objective* run then.
 
 - Score each key result from its evidence. Use the partial-credit
   rule the milestone states; otherwise score the share of the
