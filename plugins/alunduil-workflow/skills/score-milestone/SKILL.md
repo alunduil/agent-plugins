@@ -18,9 +18,8 @@ As measured by:
 ```
 
 Treat a milestone with no `Type:` line as committed. A key result
-written before kinds were dropped ends `— deliverable` or
-`— observation`; keep the kind and append the score after it:
-`— deliverable, 1.0`.
+ending `— deliverable` or `— observation` keeps that suffix; append
+the score after it: `— deliverable, 1.0`.
 
 Issues are the work that moves a key result. Score every key result
 from its own check, whatever state its issues are in.
