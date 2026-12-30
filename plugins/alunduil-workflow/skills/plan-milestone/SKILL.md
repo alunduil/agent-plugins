@@ -35,8 +35,8 @@ key results are written or rechecked when its month is planned.
   from 1Password on every host`. The month prefix ranks and filters;
   the objective shows in issue sidebars.
 - **Due date:** last day of the title month. To move an objective to
-  another month, change the month prefix and the due date on its
-  canonical and every supporting milestone.
+  another month, change the month prefix and the due date on every
+  milestone of the objective (see *Objectives across repositories*).
 - **Description:**
 
   ```markdown
@@ -142,7 +142,7 @@ Key results are measurable outcomes that prove the objective.
 Set the type when the objective's month is planned, and keep it
 until month end. A candidate's type is provisional.
 
-- **Committed:** the title month will deliver it; other work moves
+- **Committed:** delivered within the title month; other work moves
   to make room. Expected score 1.0. A lower score needs a postmortem
   and a one-line reason.
 - **Aspirational:** the end state worth reaching, even without a
@@ -258,7 +258,7 @@ At the start of each month:
 5. Show the month's plan to the user per *Presenting milestones*, and
    confirm it before writing it.
 
-Apply these tests when an objective's month is planned. For an
+Apply step 3's tests when an objective's month is planned. For an
 objective whose month is already under way, point out where it falls short, and
 propose a rewrite only when it carries into the next month.
 

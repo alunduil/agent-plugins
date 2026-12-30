@@ -63,8 +63,8 @@ leave that key result unscored, and ask the user to settle it.
 
 ## Check in weekly
 
-Before the day of the milestone's due date (`due_on`), run a
-check-in instead of a grade. It writes nothing to the milestone.
+Before the milestone's due date (`due_on`), run a check-in. It
+writes nothing to the milestone.
 For each objective, report:
 
 - Each key result's measure now, against its baseline and target.
@@ -76,9 +76,9 @@ For each objective, report:
 - Each open issue the Inbox project hides:
   - one whose board status is Closed while the issue is open;
   - one blocked by an issue outside its objective's milestones and
-    every earlier-ranked milestone, which the Blocked column misses
-    because it ignores milestones, unless the canonical milestone's
-    `Exceptions:` records that blocker.
+    every earlier-ranked milestone, unless the canonical milestone's
+    `Exceptions:` records that blocker. The Blocked column misses
+    these because it ignores milestones.
 
   Propose moving the blocker in, ranking the blocker's objective
   earlier, or correcting the status, per
@@ -109,10 +109,9 @@ date.
 - The objective's score is the mean of all its key results to one
   decimal, appended to the description with the due date: `Scored
   0.8 on 2026-11-30.` Draft it only once every key result has a
-  score. Ask the user to settle any key result whose check couldn't
-  be run.
-- For a committed objective below 1.0, add in one line the obstacles
-  answer from its postmortem in *Reflect on the result*:
+  score.
+- For a committed objective below 1.0, add its postmortem's answer
+  to the obstacles question (*Reflect on the result*) as one line:
   `Scored 0.8 on 2026-11-30: <reason>.`
 - The latest `Scored` or `Rescored` line is the title month's score,
   and plan-milestone's velocity check reads it, so keep each once
@@ -132,8 +131,8 @@ type:
 
 ## Reflect on the result
 
-After proposing the objective's score, and before *Write the
-scores*, with the user:
+Run these with the user after proposing the objective's score and
+before *Write the scores*:
 
 1. **Committed below 1.0:** hold a postmortem. It improves planning
    and assigns no blame. Draft an answer to each of the grading

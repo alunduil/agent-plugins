@@ -64,7 +64,7 @@ a team to one person working across many repositories with agents.
 | Dated only when the target has a date of its own | Playbook: "Use real dates." Departure in leaving other key results undated: a measure with a baseline shows its progress each day. |
 | Supporting milestones state their repository's contribution | Playbook: "OKRs committing to each group's contribution should appear explicitly in each such group's OKRs." |
 | A fresh subagent reviews each draft, up to three rounds, stopping when blocking failures rise | Departure: the sources don't review drafts. On 2026-12-28 a reviewer given the playbook found five failed tests a session had missed. The 2027-01 plan's rounds went from 6 to 9 blocking failures. |
-| The standard applies to objectives planned into a month | Changes: "The bar for changing OKRs should be high." |
+| The writing tests apply when an objective's month is planned | Changes: "The bar for changing OKRs should be high." |
 
 ## Committed or aspirational
 
