@@ -51,8 +51,8 @@ Belongs in the tree:
   says.
 - Move change narration ("previously", "now uses", "fixed X", "this
   PR") to the commit message.
-- A comment that explains a decision states the reason a stranger
-  needs to leave the code as it is, in one sentence. Merge a reason
+- A comment that explains a decision states in one sentence why a
+  stranger should leave the code as it is. Merge a reason
   that spans several sentences into one. Move the evidence behind that
   reason to the commit message: measurements, sample windows, margins,
   a setting's cost, and how the setting's value was found. A changed
@@ -65,9 +65,9 @@ Belongs in the tree:
   today", with the criterion behind it. An inventory goes stale
   silently.
 - Keep every sentence that discloses a speculation or a limit of a
-  claim the text keeps ("wider than the call sites that exist today").
-  Cutting one makes the rest read as grounded. A limit of the evidence
-  moves with the evidence to the commit message.
+  claim that stays in the text ("wider than the call sites that exist
+  today"). Cutting one makes the rest read as grounded. Move a limit of
+  a comment's evidence to the commit message with that evidence.
 
 Sentences:
 
@@ -123,9 +123,10 @@ nothing.
    rule that a reader without the code or the conversation can follow
    every passage. Prose that needs the code to make sense either
    restates the code or is missing context. For a code comment, it
-   proposes stating a missing reason in the comment, in one sentence.
-   It proposes moving other missing context, and any evidence the
-   comment carries, to the commit message.
+   proposes stating in the comment, in one sentence, a missing reason
+   to leave the code as it is. It proposes adding other missing context
+   to the commit message and moving any evidence the comment carries
+   there.
 3. **Audience.** Give it the surfaces and the user's voice guide if
    they supplied one. It names the reader of each surface: future
    maintainer, PR reviewer, person who runs the program, Claude
