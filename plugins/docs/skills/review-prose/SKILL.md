@@ -207,7 +207,7 @@ Integrate when the claim changes and as Dismiss when it stands.
    own, ask them for their voice guide.
 2. Run a round.
 3. Triage its findings. Apply the integrated ones, except findings on
-   the merge text: record those for the report.
+   the merge text: record each of those once for the report.
 4. Run the repo's sensors (formatter, linters, tests), and fix what
    they report.
 5. If the round changed files, commit it as
