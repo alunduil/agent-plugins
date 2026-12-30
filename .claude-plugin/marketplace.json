@@ -35,6 +35,10 @@
     {
       "name": "alunduil-workflow",
       "source": "./plugins/alunduil-workflow"
+    },
+    {
+      "name": "refactoring",
+      "source": "./plugins/refactoring"
     }
   ]
 }

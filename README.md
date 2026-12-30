@@ -16,6 +16,7 @@ want:
 /plugin install threat-modeling@alunduil
 /plugin install renovate@alunduil
 /plugin install prek@alunduil
+/plugin install refactoring@alunduil
 ```
 
 ## Plugins
@@ -23,7 +24,8 @@ want:
 - `github`: `create-issue` files an issue after checking for
   duplicates, `link-issues` relates issues and PRs with the right kind
   of link, and `work-issue` checks an issue is still current before
-  starting it. `create-pr` opens a draft PR with a short
+  starting it and finishes its PR with `refactor` and `review-prose`
+  where those are installed. `create-pr` opens a draft PR with a short
   Summary/Gotchas/Verification body, and `review-pr` reviews a diff for
   what the repo's linters can't check.
 - `alunduil-workflow`: alunduil's own conventions, such as running
@@ -33,7 +35,9 @@ want:
   results weekly and, at month end, grades each key result against
   the check it names. The `require-draft-pr` hook keeps Claude's PRs
   drafts until alunduil marks them ready: it blocks a GitHub MCP call
-  that opens a PR as ready or marks one ready.
+  that opens a PR as ready or marks one ready. The
+  `require-allowed-owner` hook blocks a GitHub MCP write to a
+  repository outside alunduil's account and organizations.
 - `docs`: `write-readme`, `write-contributing`, `write-adr`,
   `write-changelog`, and `write-docs` audit and write each kind of
   project document; `write-technical-prose` sets the register they
@@ -51,6 +55,10 @@ want:
   checking for dependencies that can never update yet look current.
 - `prek`: the `lint-on-edit` hook runs the repo's prek hooks on each
   file Claude edits and returns any failure to Claude.
+- `refactoring`: `refactor` applies Fowler's refactoring catalogue to
+  the code and prose a branch changes, or files you name. It makes one
+  commit per refactoring, repeating until a pass finds nothing to
+  change. Run it before `review-prose`.
 
 ## Naming
 
@@ -84,6 +92,17 @@ pins. These commands run the checks CI runs:
 ```text
 prek run --all-files
 bats --recursive plugins/*/tests
+```
+
+`.claude/settings.json` enables every plugin in this repo from the
+published `alunduil` marketplace. Claude Code does not load a plugin
+that only project settings enable until you install it. Add the
+marketplace, then install each plugin that your user settings do not
+enable:
+
+```text
+claude plugin marketplace add alunduil/agent-plugins
+claude plugin install <plugin>@alunduil --scope project
 ```
 
 Each plugin has two manifests with the same metadata:

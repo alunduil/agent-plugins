@@ -1,6 +1,6 @@
 ---
 name: work-issue
-description: Pick up an existing GitHub issue in the checked-out repo — implement from scratch or take over an in-flight PR. Use when asked to work, take, implement, fix, or close issue #N. Confirms relevance before coding (comments, recent commits, linked PRs and branches), surfaces a go/no-go on staleness, then commits incrementally.
+description: Pick up an existing GitHub issue in the checked-out repo — implement from scratch or take over an in-flight PR. Use when asked to work, take, implement, fix, or close issue #N. Confirms relevance before coding (comments, recent commits, linked PRs and branches), surfaces a go/no-go on staleness, commits incrementally, then finishes the PR with the refactor and review-prose skills.
 ---
 
 # Work issue
@@ -126,6 +126,18 @@ Reuse existing context before creating a branch:
 - Nothing linked: `gh issue develop --checkout <N>` creates and links a
   branch.
 
+## Finish the PR
+
+Once the work is on the PR, run each skill below to its fixed point
+before reporting the work done:
+
+1. Run the `refactor` skill, where installed.
+2. Run the `review-prose` skill, where installed. It runs second
+   because refactoring changes the prose `review-prose` reads.
+3. Push the skills' commits to the PR branch, then regenerate the PR
+   description through `create-pr` so the description states the merge
+   state, not the skills' review rounds.
+
 ## Procedure
 
 1. Inspect the issue, its comments, and linked branches and PRs.
@@ -136,3 +148,4 @@ Reuse existing context before creating a branch:
 6. State intent, pick the working branch, and proceed. Commit
    incrementally for multi-step work. Open a draft PR with `Closes #<N>`;
    on a takeover, push to the existing PR's branch instead.
+7. Finish the PR with the `refactor` and `review-prose` skills.

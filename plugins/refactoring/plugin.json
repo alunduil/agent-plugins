@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "refactoring",
+  "version": "0.1.0",
+  "description": "Refactor a branch's changed code and prose, or named files, with Fowler's catalogue, repeating until a pass finds nothing to change.",
+  "author": {
+    "name": "Alex Brandt",
+    "url": "https://github.com/alunduil"
+  },
+  "homepage": "https://github.com/alunduil/agent-plugins",
+  "repository": "https://github.com/alunduil/agent-plugins",
+  "keywords": ["refactoring", "fowler", "code-quality"]
+}
