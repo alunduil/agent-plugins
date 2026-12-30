@@ -73,9 +73,10 @@ Sentences:
     verb's object ("the check found the file contained errors").
   - no list reads as a continuation of the sentence before it.
 - Every "it", "that", and "such" has one possible antecedent.
-- Reword a line that starts with `#`. Git deletes it from a commit
-  message written in an editor, and `#` followed by a space renders as
-  a Markdown heading.
+- In a commit message, or a prose line not meant as a heading, reword
+  a line that starts with `#`. Git deletes it from a commit message
+  written in an editor, and `#` followed by a space renders as a
+  Markdown heading.
 - State the content itself. Cut metanarration: "the sections below",
   "as X explains", "we then looked at".
 - Spell out an acronym at first use unless every technical reader
@@ -155,9 +156,9 @@ both pass, it can switch between them each round: widening a claim's
 scope, then narrowing it, then widening it again. The ledger stops
 that.
 
-- After triage, add one line for each finding classed Reverse and each
-  finding dismissed as a preference, such as "the subject of the opening
-  sentence in `docs/install.md` is the operator".
+- After triage, add one ledger line, such as "the subject of the
+  opening sentence in `docs/install.md` is the operator", for each
+  finding classed Reverse and each finding dismissed as a preference.
 - Put the round's ledger lines in that round's commit message body,
   or in the report when the round has no commit.
   `git log <base>..HEAD` then recovers the ledger after an
