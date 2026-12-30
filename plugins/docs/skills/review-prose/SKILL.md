@@ -52,10 +52,10 @@ Belongs in the tree:
 - Move change narration ("previously", "now uses", "fixed X", "this
   PR") to the commit message.
 - A comment that explains a decision states in one sentence why a
-  stranger should leave the code as it is. Merge a reason
-  that spans several sentences into one. Move the evidence behind that
-  reason to the commit message: measurements, sample windows, margins,
-  a setting's cost, and how the setting's value was found. A changed
+  stranger should leave the code as it is. Merge a reason that spans
+  several sentences into one. Move the evidence behind the reason to
+  the commit message: measurements, sample windows, margins, a
+  setting's cost, and how the setting's value was found. A changed
   value whose reason is obvious or lives in the commit message needs
   no comment.
 - Put a decision's comment in the code that makes the decision. Cut a
@@ -122,11 +122,11 @@ nothing.
    emits it. It reports each passage it can't follow, citing the
    rule that a reader without the code or the conversation can follow
    every passage. Prose that needs the code to make sense either
-   restates the code or is missing context. For a code comment, it
-   proposes stating in the comment, in one sentence, a missing reason
-   to leave the code as it is. It proposes adding other missing context
-   to the commit message and moving any evidence the comment carries
-   there.
+   restates the code or is missing context. For a code comment that
+   explains a decision, it proposes stating a missing reason in the
+   comment, in one sentence. For every code comment, it proposes adding
+   other missing context to the commit message and moving the comment's
+   evidence there.
 3. **Audience.** Give it the surfaces and the user's voice guide if
    they supplied one. It names the reader of each surface: future
    maintainer, PR reviewer, person who runs the program, Claude
