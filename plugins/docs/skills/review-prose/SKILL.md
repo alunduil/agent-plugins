@@ -10,7 +10,8 @@ redundancy with the code, and whether a sentence is history rather
 than documentation. An author rereading their own text sees what they
 meant to write, so fresh subagents review the text. The agent running
 this skill, the author, triages the subagents' findings and applies
-the ones it integrates.
+the ones it integrates, except findings on the merge text, which it
+reports.
 
 Run this skill after refactoring, since refactoring adds prose:
 extracted functions get docstrings. Run it again after any later edit.
@@ -36,13 +37,14 @@ branch, or the default branch when the branch has no PR.
   the merge settings:
 
   ```bash
-  gh api repos/:owner/:repo --jq '{allow_squash_merge, allow_merge_commit, allow_rebase_merge, squash_merge_commit_title, squash_merge_commit_message}'
+  gh api repos/:owner/:repo --jq '{allow_squash_merge, allow_merge_commit, allow_rebase_merge, squash_merge_commit_title, squash_merge_commit_message, merge_commit_message}'
   ```
 
   Review the text each allowed merge method keeps:
 
   - Squash merge allowed with `squash_merge_commit_message` set to
-    `PR_BODY`: the open PR's title and body.
+    `PR_BODY`, or merge commits allowed with `merge_commit_message`
+    set to `PR_BODY`: the open PR's title and body.
   - Merge commits or rebase allowed, or squash merge with
     `squash_merge_commit_message` set to `COMMIT_MESSAGES`: the commit
     messages, `git log --format='%H%n%B' <base>..HEAD`, leaving out
