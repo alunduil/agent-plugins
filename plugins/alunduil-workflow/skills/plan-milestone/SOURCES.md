@@ -31,9 +31,9 @@ a team to one person working across many repositories with agents.
 | Check-in flags issues the Inbox project hides | Weekly: check-ins ask "Are there any blockers that could stop you from achieving your objectives?" The objective "2026-11: Every coding agent reads the same repo guide" missed 1.0 because open issues had the Closed status on the Inbox project board, or were blocked by later-ranked work. |
 | A candidate whose key results reach their targets during the month being closed is moved to that month and graded | Departure: keeps each month's history true to when the work happened. |
 | Planned objectives, carried or candidate, are moved to the month being planned | Departure: the title month is the month the work is planned for, so check-ins and grades follow its due date. |
-| A new objective takes the month of the later of the two objectives it ranks between | Departure: the month is its rank, and the later month leaves the planned month's capacity as sized. |
+| A new objective takes the month of the later of the two objectives it ranks between, or, ranked below every other, the month after the latest month any open objective holds | Departure: the month is its rank, and the later month leaves the planned month's capacity as sized; the month after keeps the new objective last. |
 | A committed objective that will not reach 1.0 at the current pace is flagged in each check-in that finds it | Playbook: "The expected score for a committed OKR is 1.0". Tracking: a monthly check-in "can't serve as an effective early warning signal". |
-| A milestone with open issues, or with an aspirational key result below 1.0 that no later milestone restates, stays open and is carried forward | Playbook: aspirational OKRs "should remain on a team's OKR list until they are completed". Departure for committed objectives: in 2026-11, closing a committed objective's milestone while it had open issues hid that unfinished work. |
+| A milestone stays open and is carried forward while it has open issues, or a key result below 1.0 that no later milestone restates: any aspirational one, and each committed one the user chose to restate | Playbook: aspirational OKRs "should remain on a team's OKR list until they are completed". Departure for committed objectives: in 2026-11, closing a committed objective's milestone while it had open issues hid that unfinished work. |
 | Scope is the Inbox repositories; velocity counts across them | Departure: one person's capacity spans every repository. |
 
 ## Objectives
@@ -75,7 +75,7 @@ a team to one person working across many repositories with agents.
 | Committed expects 1.0 and reads green or red | Playbook: "The expected score for a committed OKR is 1.0". Grading: "they're either green or red". |
 | Aspirational expects about 0.7, with high variance, read on the colour bands | Playbook; Grading's 0.7–1.0 green, 0.4–0.6 yellow, 0.0–0.3 red. |
 | Aspirational meets or exceeds what users would ask for | Playbook, trap 3. |
-| Committed needs an issue per key result and no blocker that can't be worked in the title month | Departure: one person can commit only work already filed and unblocked. |
+| Committed needs an issue per key result and no blocker that can't be worked in the title month | Departure: one person can commit only work already filed, with every blocker workable within the month. |
 | An unknown path starts with a spike, outside committed objectives | Playbook: aspirational when the path is unclear (trap 1). Departure in the spike issue: the 2027-01 objective "Nothing I encrypt today can be decrypted by a future quantum computer" was committed on an unchecked path. |
 | A title with no type letter is committed | Departure: default for older milestones. |
 | Older key results keep their `— deliverable` or `— observation` suffix | Departure: running milestones need no rewrite. |

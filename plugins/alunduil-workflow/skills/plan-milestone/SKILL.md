@@ -165,10 +165,11 @@ Marking a commitment aspirational lets it slip; marking an aspiration
 committed displaces work that is committed. A committed objective also
 needs, in its milestones, at least one issue driving each key result,
 and no issue with an open blocker that can't be worked in the title
-month, such as one outside the Inbox repositories. Until it meets both,
-file the missing issues or make it aspirational. Apply this test at
-planning: a blocker found later leaves the type as set until month end,
-and the next planning applies the test again.
+month: one outside the Inbox repositories or one recorded in the
+canonical milestone's `Exceptions:`. Until it meets both, file the
+missing issues or make it aspirational. Apply this test at planning: a
+blocker found later leaves the type as set until month end, and the next
+planning applies the test again.
 
 A key result whose path is unknown starts with a spike: an issue that
 finds the path and ends by filing the work or recording why there is
@@ -286,7 +287,7 @@ Run on the month's last day or after.
    its canonical and supporting milestones. Close those milestones
    only when there are none and a later milestone restates each
    aspirational key result below 1.0 and each committed one the user
-   chose to restate.
+   chose to restate when grading with `score-milestone`.
    Otherwise leave them open with their issues in place, and carry
    the objective into the plan for the month after the one being
    closed.
@@ -391,8 +392,8 @@ milestone *number*, not the title.
 
 1. A new objective is a candidate unless the user asks for it this
    month. Ask the user which objectives it ranks between; it takes
-   the later neighbour's month and due date. Ranked below every
-   objective, it takes the month after the latest month any open
+   the lower-ranked neighbour's month and due date. Ranked below every
+   other objective, it takes the month after the latest month any open
    objective holds.
    Draft its title, objective, and provisional type, revise until
    they pass *Writing the objective*, and confirm with the user
