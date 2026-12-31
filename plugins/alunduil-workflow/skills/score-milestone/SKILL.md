@@ -17,7 +17,8 @@ As measured by:
 - [x] <measure> falls from <baseline> to <target>. — 1.0
 ```
 
-Treat a milestone with no `Type:` line as committed. A key result
+A supporting milestone takes its canonical milestone's type. Treat a
+canonical milestone with no `Type:` line as committed. A key result
 ending `— deliverable` or `— observation` keeps that suffix; append
 the score after it: `— deliverable, 1.0`.
 
@@ -137,31 +138,32 @@ type:
 Run these with the user after proposing the objective's score and
 before *Write the scores*:
 
-1. **Committed below 1.0:** hold a postmortem. Write it to improve
-   planning, and assign no blame. From evidence, draft an answer to
-   each of the four questions in
-   [Ending the OKR Cycle](https://www.whatmatters.com/okrs-explained/grading-okrs),
-   then confirm the answers with the user:
-   - Did we accomplish the objective?
-   - If not, what obstacles did we face? Trace each to its cause:
-     the issue, board status, blocker, or decision that held the
-     work.
-   - If we could rewrite a key result we achieved in full, what
-     would we change?
-   - What have we learned that might change our approach next month?
+- **Committed below 1.0:** hold a postmortem. Write it to improve
+  planning, and assign no blame. From evidence, draft an answer to
+  each of the four questions in
+  [Ending the OKR Cycle](https://www.whatmatters.com/okrs-explained/grading-okrs),
+  then confirm the answers with the user:
+  - Did we accomplish the objective?
+  - If not, what obstacles did we face? Trace each to its cause:
+    the issue, board status, blocker, or decision that held the
+    work.
+  - If we could rewrite a key result we achieved in full, what
+    would we change?
+  - What have we learned that might change our approach next month?
 
-   File an issue for each change the answers name, with the
-   `create-issue` skill.
-2. **Aspirational:** offer a self-assessment: the user's judgement of
-   the score, such as "a 0.6 is a strong result given unexpected
-   obstacles". Record it on its own line after the latest `Scored` or
-   `Rescored` line, `Self-assessment: <note>.`, so the measured score
-   stays as measured.
-3. **Committed at 1.0:** no reflection.
-4. Keep every aspirational key result below 1.0 in a milestone until
-   it reaches 1.0. Settle with the user whether its milestone stays open
-   or a later milestone restates it. Ask the user about a committed
-   objective's key results below 1.0.
+  File an issue for each change the answers name, with the
+  `create-issue` skill.
+- **Aspirational:** offer a self-assessment: the user's judgement of
+  the score, such as "a 0.6 is a strong result given unexpected
+  obstacles". Record it on its own line after the latest `Scored` or
+  `Rescored` line, `Self-assessment: <note>.`, so the measured score
+  stays as measured.
+- **Committed at 1.0:** no reflection.
+
+Keep every aspirational key result below 1.0 in a milestone until it
+reaches 1.0. Settle with the user whether its milestone stays open or
+a later milestone restates it. Ask the user about a committed
+objective's key results below 1.0.
 
 ## Write the scores
 

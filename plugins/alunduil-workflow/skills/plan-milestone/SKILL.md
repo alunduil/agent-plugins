@@ -146,9 +146,10 @@ until month end. A candidate's type is provisional.
 - **Aspirational:** the end state worth reaching, even without a
   clear path yet. Expected average around 0.7, with high variance.
   Test: does it meet or exceed what its users would ask for?
-  Key results short of 1.0 stay in a milestone, open or restated in
-  a later one, until they reach 1.0. Dropping one for lack of progress
-  hides a priority or capacity problem.
+  Key results short of 1.0 stay in their milestone, which stays
+  open, or are restated in a later milestone, until they reach 1.0.
+  Dropping one for lack of progress hides a priority or capacity
+  problem.
 
 Choose the type by intent: committed when other work will move to
 deliver 1.0, aspirational when the path or the capacity is unknown.
@@ -164,7 +165,8 @@ finds the path and ends by filing the work or recording why there is
 none. Put that key result in an aspirational objective, or wait for
 the spike's answer before committing to it.
 
-Treat a milestone with no `Type:` line as committed.
+A supporting milestone takes its canonical milestone's type. Treat a
+canonical milestone with no `Type:` line as committed.
 
 ## Blockers
 
@@ -190,16 +192,17 @@ Capacity counts distinct objectives across every Inbox repository,
 since every repository shares one person's time. A supporting
 milestone counts toward its canonical one.
 
-- The month's capacity is the last three months' throughput: the
-  mean number of objectives in `inbox_objectives closed` per title
-  month, or over the months available if fewer.
+- The month's capacity is the throughput of the three months before
+  the one being planned: the mean number of objectives in
+  `inbox_objectives closed` per title month, or over the months
+  available if fewer.
 - Committed objectives use most of the month's capacity. Plan
   committed and aspirational objectives that together exceed the
   month's capacity somewhat; if they fit, the aspirational ones are
   commitments in practice.
-- Plan as many committed objectives as last month, or one more when
-  every committed objective titled with last month, open or closed,
-  scored 1.0.
+- Plan as many committed objectives as the month before the one
+  being planned, or one more when every committed objective titled
+  with that month, open or closed, scored 1.0.
 - Aspirational objectives that keep scoring 1.0 are aimed too low;
   set the next one's targets higher.
 
@@ -274,12 +277,13 @@ Run on the month's last day or after.
    only when there are none and a later milestone restates each
    aspirational key result below 1.0.
    Otherwise leave them open with their issues in place, and carry
-   the objective into next month's plan.
+   the objective into the plan for the month after the one being
+   closed.
 3. Show the user the review per *Presenting milestones*, with
    whether each objective's milestones close. Wait for a yes before
    closing.
 4. Close the supporting milestones, then the canonical one.
-5. Plan the next month.
+5. Plan the month after the one being closed.
 
 ## Operations
 
@@ -346,7 +350,7 @@ milestone_drift() {
 
 inbox_objectives open    # this month's objectives and the candidates
 inbox_objectives closed  # velocity check: throughput
-inbox_objectives all     # velocity check: last month's committed scores
+inbox_objectives all     # velocity check: the previous month's committed scores
 milestone_drift          # supporting milestones whose title or due date differs
 
 gh api repos/:owner/:repo/milestones \

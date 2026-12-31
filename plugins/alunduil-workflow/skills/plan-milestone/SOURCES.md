@@ -33,7 +33,7 @@ a team to one person working across many repositories with agents.
 | Planned objectives, carried or candidate, are moved to the month being planned | Departure: the title month is the month the work is planned for, so check-ins and grades follow its due date. |
 | A candidate's month is set by asking the user what it ranks between | Departure: the month is its rank. |
 | A committed objective that will not reach 1.0 at the current pace is flagged in each check-in that finds it | Playbook: "The expected score for a committed OKR is 1.0". Tracking: a monthly check-in "can't serve as an effective early warning signal". |
-| A milestone with open issues stays open and is carried forward | Playbook: aspirational OKRs "should remain on a team's OKR list until they are completed". Departure for committed objectives: closing one hid unfinished work in 2026-11. |
+| A milestone with open issues, or with an aspirational key result below 1.0 that no later milestone restates, stays open and is carried forward | Playbook: aspirational OKRs "should remain on a team's OKR list until they are completed". Departure for committed objectives: closing one hid unfinished work in 2026-11. |
 | Scope is the Inbox repositories; velocity counts across them | Departure: one person's capacity spans every repository. |
 
 ## Objectives
@@ -77,7 +77,7 @@ a team to one person working across many repositories with agents.
 | Aspirational meets or exceeds what users would ask for | Playbook, trap 3. |
 | Committed needs an issue per key result and no outside blocker | Departure: one person can commit only work already filed and unblocked. |
 | An unknown path starts with a spike, outside committed objectives | Playbook: aspirational when the path is unclear (trap 1). Departure in the spike issue: the 2027-01 objective "Nothing I encrypt today can be decrypted by a future quantum computer" was committed on an unchecked path. |
-| No `Type:` line means committed | Departure: default for older milestones. |
+| A supporting milestone takes its canonical milestone's type; a canonical milestone with no `Type:` line is committed | Departure: one objective has one type; the default covers older milestones. |
 | Older key results keep their `— deliverable` or `— observation` suffix | Departure: running milestones need no rewrite. |
 
 ## Capacity and faults
@@ -86,7 +86,7 @@ a team to one person working across many repositories with agents.
 | --- | --- |
 | Committed uses most capacity; together somewhat more | Playbook, trap 4. |
 | Capacity is the last three months' throughput, or the months available | Changes: "Use what you've learned about your real capacity". Departure in the three-month window. |
-| As many committed objectives as last month, or one more when every committed objective titled with last month scored 1.0 | Departure: a local limit on committing more. |
+| As many committed objectives as the month before the one being planned, or one more when every committed objective titled with that month scored 1.0 | Departure: a local limit on committing more. |
 | Aspirational objectives always at 1.0 are aimed too low | Playbook's 0.7 expectation; Grading: "if you’re consistently scoring 100% on all your Aspirational OKRs – that’s sandbagging." |
 | A fault reported twice that blocks ranked work uses the free capacity | Playbook, trap 4 leaves capacity outside committed objectives. Departure in the two-report threshold: the `~/.cache` cleaner fault waited unranked through three reports. |
 
