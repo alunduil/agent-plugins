@@ -18,9 +18,6 @@ As measured by:
 - [x] <measure> falls from <baseline> to <target>. — 1.0
 ```
 
-A supporting milestone takes its canonical milestone's type. Treat a
-canonical milestone with no `Type:` line as committed.
-
 A key result ending `— deliverable` or `— observation` keeps that suffix; append
 the score after it: `— deliverable, 1.0`.
 
@@ -47,7 +44,9 @@ A description starting `Supports: <URL>` marks a supporting milestone,
 and the URL names its canonical milestone. The canonical milestone's
 key results grade the objective. Its supporting milestones share its
 title and hold key results for their own repository's contribution;
-score those too, but leave them out of the objective's score.
+score those too, but leave them out of the objective's score. A
+supporting milestone takes its canonical milestone's type. Treat a
+canonical milestone with no `Type:` line as committed.
 
 ## Gather evidence
 
@@ -73,8 +72,8 @@ check-in. It writes nothing to the milestone. For each objective,
 report:
 
 - Each key result's measure now, against its baseline and target.
-- A confidence: green on track, yellow at risk, red off track, with
-  what blocks it.
+- Each key result's confidence: green on track, yellow at risk, red
+  off track. For yellow or red, name what blocks it.
 - What changed in the last seven days: the milestone's issues closed
   and pull requests merged.
 - Each open issue the [Inbox project](https://github.com/users/alunduil/projects/3)
@@ -112,7 +111,8 @@ date.
   scores 0.75.
 - Tick a key result that scores 1.0, and untick any other. Rescore
   ticked key results too, because a passing check can start failing.
-- Replace an existing score. Leave each key result's text unchanged.
+- Replace the score at the end of each key result with the new score.
+  Leave each key result's text unchanged.
 
 ## Grade the objective
 

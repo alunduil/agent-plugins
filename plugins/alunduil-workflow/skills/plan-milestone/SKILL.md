@@ -67,7 +67,8 @@ An objective with work in several repositories has one canonical
 milestone and a supporting milestone in each other repository.
 
 - **Canonical:** in the repository holding most of the work. It
-  carries the full description and grades the objective.
+  carries the full description, and its key results grade the
+  objective.
 - **Supporting:** same title and due date. Its description links the
   canonical milestone, and its key results state what its repository
   contributes, per *Writing key results*; together they cover only that
@@ -187,8 +188,8 @@ milestones, so a blocker outside them hides the ranked work.
 - **Blocker ranked later under another objective:** move the blocker
   into this objective's milestones, or rank the blocker's objective
   earlier.
-- **Blocker outside the Inbox repositories:** record it in
-  `Exceptions:`.
+- **Blocker outside the Inbox repositories:** record it in the
+  canonical milestone's `Exceptions:`.
 
 ## Velocity
 
