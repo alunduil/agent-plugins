@@ -85,10 +85,9 @@ report:
     these because it ignores milestones.
 
   For a Closed status, propose setting the board status to match the
-  open issue. For a blocked issue, propose moving the blocker into the
-  objective's milestones, ranking the blocker's objective earlier, or
-  recording the blocker in the canonical milestone's `Exceptions:`,
-  per [plan-milestone's *Blockers*](../plan-milestone/SKILL.md#blockers).
+  open issue. For a blocked issue, propose the fix that
+  [plan-milestone's *Blockers*](../plan-milestone/SKILL.md#blockers)
+  gives for that blocker's case.
 
 Then name the issues to work first this week: the open, unblocked
 issues of the highest-ranked objective that has any. An earlier title
@@ -111,7 +110,7 @@ date.
   scores 0.75.
 - Tick a key result that scores 1.0, and untick any other. Rescore
   ticked key results too, because a passing check can start failing.
-- Replace the score at the end of each key result with the new score.
+- End each key result with its new score, replacing any earlier one.
   Leave each key result's text unchanged.
 
 ## Grade the objective

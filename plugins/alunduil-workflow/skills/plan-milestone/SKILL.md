@@ -161,10 +161,9 @@ Choose the type by intent: committed when other work will move to
 deliver 1.0, aspirational when the path or the capacity is unknown.
 Marking a commitment aspirational lets it slip; marking an aspiration
 committed displaces work that is committed. A committed objective also
-needs every key result to have at least one issue in its milestones
-driving it, and no issue in its milestones with an open blocker outside
-the Inbox repositories. Until it meets both, file the missing issues or
-make it aspirational.
+needs, in its milestones, at least one issue driving each key result,
+and no issue with an open blocker outside the Inbox repositories. Until
+it meets both, file the missing issues or make it aspirational.
 
 A key result whose path is unknown starts with a spike: an issue that
 finds the path and ends by filing the work or recording why there is
