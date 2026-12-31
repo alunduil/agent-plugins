@@ -154,8 +154,8 @@ end. A candidate's title carries its provisional type.
 - **Aspirational:** the end state worth reaching, even without a
   clear path yet. Expected average around 0.7, with high variance.
   Test: does it meet or exceed what its users would ask for?
-  Until a key result reaches 1.0, keep it in its milestone and leave
-  that milestone open, or restate it in a later milestone.
+  Until a key result reaches 1.0, keep it in its milestone, leave
+  that milestone open, and carry the objective into the next month.
   Dropping one for lack of progress hides a priority or capacity
   problem.
 
@@ -287,9 +287,9 @@ Run on the month's last day or after.
    `score-milestone` skill.
 2. For each objective titled with that month, list the open issues in
    its canonical and supporting milestones. Close those milestones
-   only when there are none and a later milestone restates each
-   aspirational key result below 1.0 and each committed one the user
-   chose to restate when grading with `score-milestone`.
+   only when there are none and no key result below 1.0 is kept: no
+   aspirational one, and no committed one the user chose to keep
+   when grading with `score-milestone`.
    Otherwise leave them open with their issues in place, and carry
    the objective into the plan for the month after the one being
    closed.
