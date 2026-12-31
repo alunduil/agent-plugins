@@ -57,7 +57,7 @@ a team to one person working across many repositories with agents.
 | Graded without asking the author | Playbook: "objectively assign a grade". Grading: "verify the score, with no debate". |
 | Measure, baseline, and target, with a `Baselines:` line | Departure: the sources never require a baseline. The playbook's "Improve daily sign-ups by 25 percent by May 1" implies one. Under a format without baselines, an early draft of the 2027-02 candidate "The work that matters most to me gets done first" passed review with the key result "the architecture decision record (ADR) is written". |
 | One plain sentence per key result; commands, populations, windows, and exclusions on a `Grading:` line | Playbook: "Make sure the metrics are unambiguous". Departure in the plain sentence and separate line: the 2027-01 plan's review rounds moved commands and regexes into key results, and blocking failures rose from 6 to 9. |
-| Baselines read from the repository that manages the measured system, then confirmed live | Departure: the sources say nothing on evidence. A 2027-01 draft's baseline left out TrueNAS's Tailscale serve file: the running app didn't show it, and Terraform manages it. |
+| Baselines read from the configuration that manages the measured system, then confirmed live | Departure: the sources say nothing on evidence. A 2027-01 draft's baseline left out TrueNAS's Tailscale serve file: the running app didn't show it, and Terraform manages it. |
 | Partial credit is the share of the distance from baseline to target, held to 0.0–1.0 | Grading: "For every Key Result, we mark how far we got." |
 | Together sufficient | Playbook, trap 6. Departure in narrowing the objective: the 2027-01 title "Nothing I encrypt today can be decrypted by a future quantum computer" claimed channels its non-goals excluded. |
 | Two to four per objective | Departure: the sources give no number. |
@@ -87,7 +87,7 @@ a team to one person working across many repositories with agents.
 | Committed objectives use most of the capacity; committed and aspirational together exceed it somewhat | Playbook, trap 4. |
 | Capacity is the throughput of the three months before the one being planned, or of the months available | Changes: "Use what you've learned about your real capacity". Departure in the three-month window. |
 | As many committed objectives as were titled with the month before the one being planned, or one more when every committed objective titled with that month scored 1.0 | Departure: a local limit on committing more. |
-| Aspirational objectives always at 1.0 are aimed too low | Playbook's 0.7 expectation; Grading: "if you’re consistently scoring 100% on all your Aspirational OKRs – that’s sandbagging." |
+| Aspirational objectives that keep scoring 1.0 are aimed too low | Playbook's 0.7 expectation; Grading: "if you’re consistently scoring 100% on all your Aspirational OKRs – that’s sandbagging." |
 | A fault that blocks ranked work and has been reported in two issues uses the free capacity | Playbook, trap 4 leaves capacity outside committed objectives. Departure in the two-report threshold: the `~/.cache` cleaner fault waited unranked through three reports. |
 | A fault too large for the free capacity, or that returns after a fix, gets a service-level objective | Playbook, litmus tests: committed example "ensuring that a service meets its SLA". |
 

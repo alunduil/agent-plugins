@@ -29,8 +29,8 @@ higher. Work goes to the highest-ranked objective with an open,
 unblocked issue. An objective whose month hasn't been planned yet is
 a candidate: its milestone holds the objective and its issues, and its
 key results are written or rechecked when its month is planned. A
-candidate keeps the key results it had when its objective moved to a
-later month.
+candidate keeps the key results it had when it moved to a later
+month.
 
 ## Shape
 
@@ -103,7 +103,7 @@ The objective states the outcome at month end.
 - Aggressive yet realistic.
 - Names a benefit to someone outside the work: the user at a host, a
   reader, a contributor. Test: could every key result score 1.0 with
-  nobody better off? If so, reword it around the benefit.
+  nobody better off? If so, reword the objective around the benefit.
 - Starts from what that person needs. An objective reachable without
   changing current work is business as usual; reword it.
 - Maintenance that takes a significant share of the month gets an
