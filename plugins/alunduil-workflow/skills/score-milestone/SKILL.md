@@ -6,7 +6,8 @@ description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against 
 # Score milestone
 
 A milestone titled `YYYY-MM: <objective>` holds one objective. Its
-description lists the key results that measure it:
+description lists the key results that measure it, each ticked at
+1.0 and ending with its latest score:
 
 ```markdown
 Type: committed | aspirational
@@ -52,8 +53,8 @@ For each key result, run or read the check that its sentence and the
 milestone's `Grading:` line name:
 
 - **Command:** run it. Cite the command and the relevant output.
-- **Observable state:** query it live: a repository setting, a
-  workflow run, a deployed page, a released version. Cite the query
+- **Observable state:** query it live, such as a repository setting,
+  a workflow run, a deployed page, or a released version. Cite the query
   and the response.
 - **Count:** enumerate every item counted, across repositories when
   the key result spans them. Cite the list and the fraction.
@@ -117,8 +118,8 @@ date.
   one decimal, appended to the description with the due date: `Scored
   0.8 on 2026-11-30.` Draft it only once every key result has a
   score.
-- For a committed objective below 1.0, end the `Scored` line with the
-  postmortem's answer to the obstacles question, once *Reflect on the
+- For a committed objective below 1.0, end the latest `Scored` or
+  `Rescored` line with the postmortem's answer to the obstacles question, once *Reflect on the
   result* has it: `Scored 0.8 on 2026-11-30: <reason>.`
 - The latest `Scored` or `Rescored` line is the title month's score,
   and plan-milestone's velocity check reads it, so keep each once
