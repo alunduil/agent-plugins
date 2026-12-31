@@ -40,7 +40,7 @@ a team to one person working across many repositories with agents.
 
 | Rule | Basis |
 | --- | --- |
-| Title is `YYYY-MMT: <objective>`, with `T` the type letter | Playbook: "If your Objective doesn't fit on one line, it probably isn't crisp enough." Departure in the letter: the Inbox project sorts by milestone title, so `C` before `U` puts committed objectives first within a month. |
+| Title is `YYYY-MMT: <objective>`, with `T` the type letter | Playbook: "If your Objective doesn't fit on one line, it probably isn't crisp enough." Departure in the letter: the Inbox project sorts by milestone title, so `C` before `U` puts committed objectives first within a month; `U` stands for uncommitted, since `A` would sort before `C`. |
 | A rational observer can tell whether it was achieved | Playbook: "should be obvious to a rational observer whether an Objective has been achieved". |
 | Aggressive yet realistic | Playbook. |
 | Names a benefit to someone outside the work | Playbook, trap 5. |

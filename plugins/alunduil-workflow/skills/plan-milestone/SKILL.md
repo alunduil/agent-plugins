@@ -1,6 +1,6 @@
 ---
 name: plan-milestone
-description: Create and scope GitHub milestones as monthly OKRs written to Google's OKR playbook, assign issues to them, and close them — one committed or aspirational objective per milestone, ranked by month. Use when adding a milestone, planning a month's objectives, ranking an objective or moving it to another month, writing or reviewing the wording of an objective and its key results, deciding whether work or a blocker belongs in one, showing open milestones or a month's plan, or at month end to close the month's milestones and plan the next.
+description: Create and scope GitHub milestones as monthly OKRs written to Google's OKR playbook, assign issues to them, and close them — one committed or aspirational objective per milestone, ranked by month. Use when adding a milestone, planning a month's objectives, ranking an objective, moving it to another month, or choosing whether it is committed or aspirational, writing or reviewing the wording of an objective and its key results, deciding whether work or a blocker belongs in one, showing open milestones or a month's plan, or at month end to close the month's milestones and plan the next.
 ---
 
 # Plan milestone
@@ -162,14 +162,16 @@ end. A candidate's title carries its provisional type.
 Choose the type by intent: committed when other work will move to
 deliver 1.0, aspirational when the path or the capacity is unknown.
 Marking a commitment aspirational lets it slip; marking an aspiration
-committed displaces work that is committed. A committed objective also
-needs, in its milestones, at least one issue driving each key result,
-and no issue with an open blocker that can't be worked in the title
-month: one outside the Inbox repositories or one recorded in the
-canonical milestone's `Exceptions:`. Until it meets both, file the
-missing issues or make it aspirational. Apply this test at planning: a
-blocker found later leaves the type as set until month end, and the next
-planning applies the test again.
+committed displaces work that is committed.
+
+A committed objective needs, in its milestones, at least one issue
+driving each key result, and no issue with an open blocker that can't be
+worked in the title month. Such a blocker is either outside the Inbox
+repositories or recorded in the canonical milestone's `Exceptions:` per
+*Blockers*. Until it meets both, file the missing issues or make it
+aspirational. Apply this test at planning: a blocker found later leaves
+the type as set until month end, and the next planning applies the test
+again.
 
 A key result whose path is unknown starts with a spike: an issue that
 finds the path and ends by filing the work or recording why there is
