@@ -71,10 +71,10 @@ milestone and a supporting milestone in each other repository.
 - **Supporting:** same title and due date. Its description links the
   canonical milestone, and its key results state what its repository
   contributes, per *Writing key results*; together they cover only
-  that repository's part. When a contribution only unblocks a
-  canonical key result, such as a decision another repository builds
-  on, measure the count this repository changes, such as the number
-  of rules decided. A supporting milestone's description:
+  that repository's part. Some contributions only unblock a canonical
+  key result, such as a decision another repository builds on. For
+  these, measure what this repository delivers as a count, such as
+  the number of rules decided. A supporting milestone's description:
 
   ```markdown
   Supports: <canonical milestone URL>
@@ -87,7 +87,8 @@ milestone and a supporting milestone in each other repository.
   ```
 
 Edit the canonical milestone first, then run `milestone_drift` and
-check each supporting one still contributes to it.
+check that each supporting milestone still contributes to the
+canonical one.
 
 ## Writing the objective
 

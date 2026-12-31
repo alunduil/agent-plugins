@@ -73,7 +73,7 @@ a team to one person working across many repositories with agents.
 | Type set when the month is planned and kept to month end | Changes: "The bar for changing OKRs should be high." A candidate's type is provisional because its key results and issues, which decide it, come at planning. |
 | Choose the type by intent | Playbook, trap 1. |
 | Committed expects 1.0 and reads green or red | Playbook: "The expected score for a committed OKR is 1.0". Grading: "they're either green or red". |
-| Aspirational expects about 0.7, with high variance, on the colour scale | Playbook; Grading's 0.7–1.0 green, 0.4–0.6 yellow, 0.0–0.3 red. |
+| Aspirational expects about 0.7, with high variance, read on the colour bands | Playbook; Grading's 0.7–1.0 green, 0.4–0.6 yellow, 0.0–0.3 red. |
 | Aspirational meets or exceeds what users would ask for | Playbook, trap 3. |
 | Committed needs an issue per key result and no outside blocker | Departure: one person can commit only work already filed and unblocked. |
 | An unknown path starts with a spike, outside committed objectives | Playbook: aspirational when the path is unclear (trap 1). Departure in the spike issue: the 2027-01 objective "Nothing I encrypt today can be decrypted by a future quantum computer" was committed on an unchecked path. |
@@ -86,7 +86,7 @@ a team to one person working across many repositories with agents.
 | --- | --- |
 | Committed uses most capacity; together somewhat more | Playbook, trap 4. |
 | Capacity is the throughput of the three months before the one being planned, or of the months available | Changes: "Use what you've learned about your real capacity". Departure in the three-month window. |
-| As many committed objectives as the month before the one being planned, or one more when every committed objective titled with that month scored 1.0 | Departure: a local limit on committing more. |
+| As many committed objectives as were titled with the month before the one being planned, or one more when every committed objective titled with that month scored 1.0 | Departure: a local limit on committing more. |
 | Aspirational objectives always at 1.0 are aimed too low | Playbook's 0.7 expectation; Grading: "if you’re consistently scoring 100% on all your Aspirational OKRs – that’s sandbagging." |
 | A fault reported twice that blocks ranked work uses the free capacity | Playbook, trap 4 leaves capacity outside committed objectives. Departure in the two-report threshold: the `~/.cache` cleaner fault waited unranked through three reports. |
 | A fault too large for the free capacity, or that returns after a fix, gets a service-level objective | Playbook, litmus tests: committed example "ensuring that a service meets its SLA". |

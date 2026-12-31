@@ -19,8 +19,9 @@ As measured by:
 ```
 
 A supporting milestone takes its canonical milestone's type. Treat a
-canonical milestone with no `Type:` line as committed. A key result
-ending `— deliverable` or `— observation` keeps that suffix; append
+canonical milestone with no `Type:` line as committed.
+
+A key result ending `— deliverable` or `— observation` keeps that suffix; append
 the score after it: `— deliverable, 1.0`.
 
 Issues are the work that moves a key result. Score every key result
@@ -80,8 +81,8 @@ check-in. It writes nothing to the milestone. For each objective, report:
 - Each open issue the [Inbox project](https://github.com/users/alunduil/projects/3)
   board hides:
   - one whose board status is Closed while the issue is open;
-  - one blocked by an issue outside its objective's milestones and
-    every earlier-ranked milestone, unless the canonical milestone's
+  - one blocked by an issue in neither its objective's milestones nor
+    an earlier-ranked milestone, unless the canonical milestone's
     `Exceptions:` records that blocker. The Blocked column misses
     these because it ignores milestones.
 
@@ -114,19 +115,19 @@ date.
 
 - A key result whose measure hasn't moved from its baseline scores
   0.0.
-- The objective's score is the mean of its key results' scores, to
-  one decimal, appended to the description with the due date: `Scored
-  0.8 on 2026-11-30.` Draft it only once every key result has a
-  score.
+- The objective's score is the mean of its key results' scores, to one
+  decimal, appended to the description as a line dated with the
+  milestone's due date: `Scored 0.8 on 2026-11-30.` Draft it only once
+  every key result has a score.
 - For a committed objective below 1.0, end the latest `Scored` or
   `Rescored` line with the postmortem's answer to the obstacles
   question, once *Reflect on the result* has it:
   `Scored 0.8 on 2026-11-30: <reason>.`
-- The latest `Scored` or `Rescored` line is the title month's score,
-  and plan-milestone's velocity check reads it, so keep each once
-  written. A carried milestone's later grade adds a line below the
-  earlier ones with the new due date: `Rescored 0.9 on 2026-12-31.`
-  Each later month adds another.
+- The latest `Scored` or `Rescored` line is the title month's score, and
+  plan-milestone's velocity check reads it, so leave every `Scored` and
+  `Rescored` line unchanged once written. A carried milestone's later
+  grade adds a line below the earlier ones with the new due date:
+  `Rescored 0.9 on 2026-12-31.` Each later month adds another.
 
 Later months are planned from these scores, so record each as
 measured. Show the user how to read the objective's score for its
