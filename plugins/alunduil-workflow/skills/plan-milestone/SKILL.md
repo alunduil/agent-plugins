@@ -201,8 +201,9 @@ milestone counts toward its canonical one.
 - The month's capacity is the throughput of the three months before
   the one being planned, or of the months available if fewer: the
   mean number of objectives in `inbox_objectives closed` per title
-  month.
-- Committed objectives use most of the month's capacity. Plan
+  month, counting a month with none as 0.
+- Committed objectives use most of the month's capacity, within the
+  limit on committed objectives below. Plan
   committed and aspirational objectives that together exceed the
   month's capacity somewhat; if they fit, the aspirational ones are
   commitments in practice.
