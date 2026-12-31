@@ -24,29 +24,29 @@ Objectives run on a monthly cycle:
 - **Month end:** grade them and reflect, then plan the month after,
   per *Month end*.
 
-The month prefix ranks objectives by priority: an earlier month ranks
-higher. Within a month, committed objectives rank above aspirational
-ones, then by title. Work goes to the highest-ranked objective with an open,
-unblocked issue. An objective whose month hasn't been planned yet is
-a candidate: its milestone holds the objective and its issues, and its
-key results are written or rechecked when its month is planned. A
-candidate keeps the key results it had when it moved to a later
-month.
+The title's prefix ranks objectives by priority: an earlier month ranks
+higher, and within a month committed objectives (`C`) rank above
+aspirational ones (`U`), then by title. Work goes to the highest-ranked
+objective with an open, unblocked issue. An objective whose month hasn't
+been planned yet is a candidate: its milestone holds the objective and
+its issues, and its key results are written or rechecked when its month
+is planned. A candidate keeps the key results it had when it moved to a
+later month.
 
 ## Shape
 
-- **Title:** `YYYY-MM: <objective>` — e.g. `2026-11: Secrets resolve
-  from 1Password on every host`. The month prefix ranks and filters;
-  the objective shows in issue sidebars.
+- **Title:** `YYYY-MMT: <objective>`, where `T` is the type: `C` for
+  committed, `U` for aspirational — e.g. `2026-11C: Secrets resolve
+  from 1Password on every host`. The prefix ranks and filters, and the
+  Inbox project's sort by milestone follows it; the objective shows in
+  issue sidebars. A title with no type letter is committed.
 - **Due date:** last day of the title month. To move an objective to
-  another month, change the month prefix and the due date on every
+  another month, change the prefix's month and the due date on every
   milestone of the objective (see *Objectives across repositories*).
 - **Description:**
 
   ```markdown
   <One or two present-tense sentences expanding the title's objective.>
-
-  Type: committed | aspirational
 
   As measured by:
 
@@ -144,8 +144,9 @@ Key results are measurable outcomes that prove the objective.
 
 ## Committed or aspirational
 
-Set the type when the objective's month is planned, and keep it
-until month end. A candidate's type is provisional.
+Set the type, as the title's letter on every milestone of the
+objective, when the objective's month is planned, and keep it until
+month end. A candidate's type is provisional.
 
 - **Committed:** delivered within the title month; other work moves
   to make room. Expected score 1.0. A lower score needs a postmortem
@@ -172,9 +173,6 @@ A key result whose path is unknown starts with a spike: an issue that
 finds the path and ends by filing the work or recording why there is
 none. Put that key result in an aspirational objective, or wait for
 the spike's answer before committing to it.
-
-A supporting milestone takes its canonical milestone's type. Treat a
-canonical milestone with no `Type:` line as committed.
 
 ## Blockers
 
@@ -318,9 +316,8 @@ inbox_milestones() {
       .[] | (.description // "") as $d
       | [.title, .html_url,
          ($d | field("^Supports: (?<v>https://github\\.com/[^/\\s]+/[^/\\s]+/milestone/[0-9]+)"; "-")),
-         ($d | field("Type: (?<v>[A-Za-z]+)";
-                     if test("^Supports:") then "-" else "committed" end)
-             | ascii_downcase),
+         ((.title | capture("^[0-9]{4}-[0-9]{2}(?<v>[CU]):").v) // "C"
+          | if . == "U" then "aspirational" else "committed" end),
          ([$d | scan("(?:^|\\n)(?:Scored|Rescored) ([0-9]+(?:\\.[0-9]+)?)")]
           | last // ["-"] | .[0])]
       | @tsv'
@@ -367,7 +364,7 @@ inbox_objectives all     # velocity check: committed scores of the month before 
 milestone_drift          # supporting milestones whose title or due date differs
 
 gh api repos/:owner/:repo/milestones \
-  -f title='2026-11: <objective>' \
+  -f title='2026-11C: <objective>' \
   -f due_on='2026-11-30T23:59:59Z' \
   -f description="$(cat description.md)"
 
@@ -376,8 +373,8 @@ diff -u <(milestone_get <milestone URL> | jq -r '.description') \
   last-written.md
 milestone_patch <milestone URL> -f description="$(cat description.md)"
 
-# Move to another month
-milestone_patch <milestone URL> -f title='2026-12: <objective>' \
+# Move to another month, or set the type letter at planning
+milestone_patch <milestone URL> -f title='2026-12C: <objective>' \
   -f due_on='2026-12-31T23:59:59Z'
 
 milestone_patch <milestone URL> -f state=closed

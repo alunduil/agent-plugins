@@ -40,7 +40,7 @@ a team to one person working across many repositories with agents.
 
 | Rule | Basis |
 | --- | --- |
-| Title is `YYYY-MM: <objective>` | Playbook: "If your Objective doesn't fit on one line, it probably isn't crisp enough." |
+| Title is `YYYY-MMT: <objective>`, with `T` the type letter | Playbook: "If your Objective doesn't fit on one line, it probably isn't crisp enough." Departure in the letter: the Inbox project sorts by milestone title, so `C` before `U` puts committed objectives first within a month. |
 | A rational observer can tell whether it was achieved | Playbook: "should be obvious to a rational observer whether an Objective has been achieved". |
 | Aggressive yet realistic | Playbook. |
 | Names a benefit to someone outside the work | Playbook, trap 5. |
@@ -77,7 +77,7 @@ a team to one person working across many repositories with agents.
 | Aspirational meets or exceeds what users would ask for | Playbook, trap 3. |
 | Committed needs an issue per key result and no outside blocker | Departure: one person can commit only work already filed and unblocked. |
 | An unknown path starts with a spike, outside committed objectives | Playbook: aspirational when the path is unclear (trap 1). Departure in the spike issue: the 2027-01 objective "Nothing I encrypt today can be decrypted by a future quantum computer" was committed on an unchecked path. |
-| A supporting milestone takes its canonical milestone's type; a canonical milestone with no `Type:` line is committed | Departure: one objective has one type; the default covers older milestones. |
+| A title with no type letter is committed | Departure: default for older milestones. |
 | Older key results keep their `— deliverable` or `— observation` suffix | Departure: running milestones need no rewrite. |
 
 ## Capacity and faults

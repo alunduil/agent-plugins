@@ -5,13 +5,13 @@ description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against 
 
 # Score milestone
 
-A milestone titled `YYYY-MM: <objective>` holds one objective. Its
+A milestone titled `YYYY-MMT: <objective>` holds one objective; `T`
+is its type, `C` for committed or `U` for aspirational, and a title
+with no letter is committed. Its
 description lists the key results that measure it, each ending with
 its latest score and ticked when that score is 1.0:
 
 ```markdown
-Type: committed | aspirational
-
 As measured by:
 
 - [ ] <measure> rises from <baseline> to <target>. — 0.4
@@ -44,9 +44,7 @@ A description starting `Supports: <URL>` marks a supporting milestone,
 and the URL names its canonical milestone. The canonical milestone's
 key results grade the objective. Its supporting milestones share its
 title and hold key results for their own repository's contribution;
-score those too, but leave them out of the objective's score. A
-supporting milestone takes its canonical milestone's type. Treat a
-canonical milestone with no `Type:` line as committed.
+score those too, but leave them out of the objective's score.
 
 ## Gather evidence
 
