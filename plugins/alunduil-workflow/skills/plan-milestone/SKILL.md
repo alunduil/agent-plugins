@@ -145,8 +145,8 @@ until month end. A candidate's type is provisional.
 - **Aspirational:** the end state worth reaching, even without a
   clear path yet. Expected average around 0.7, with high variance.
   Test: does it meet or exceed what its users would ask for?
-  Keep each key result short of 1.0 in its milestone, left open, or
-  restate it in a later milestone, until it reaches 1.0.
+  Until a key result reaches 1.0, keep it in its milestone and leave
+  that milestone open, or restate it in a later milestone.
   Dropping one for lack of progress hides a priority or capacity
   problem.
 
@@ -260,8 +260,8 @@ For the month being planned:
    confirm it before writing it.
 
 When asked to review an objective whose month is already under way,
-point out where it fails step 3's tests, and propose a rewrite only when it carries
-into the next month.
+point out where the objective fails step 3's tests, and propose a
+rewrite only when the objective carries into the next month.
 
 ## Month end
 

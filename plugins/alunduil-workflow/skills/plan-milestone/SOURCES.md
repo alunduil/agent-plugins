@@ -33,7 +33,7 @@ a team to one person working across many repositories with agents.
 | Planned objectives, carried or candidate, are moved to the month being planned | Departure: the title month is the month the work is planned for, so check-ins and grades follow its due date. |
 | A candidate's month is set by asking the user what it ranks between | Departure: the month is its rank. |
 | A committed objective that will not reach 1.0 at the current pace is flagged in each check-in that finds it | Playbook: "The expected score for a committed OKR is 1.0". Tracking: a monthly check-in "can't serve as an effective early warning signal". |
-| A milestone with open issues, or with an aspirational key result below 1.0 that no later milestone restates, stays open and is carried forward | Playbook: aspirational OKRs "should remain on a team's OKR list until they are completed". Departure for committed objectives: closing one hid unfinished work in 2026-11. |
+| A milestone with open issues, or with an aspirational key result below 1.0 that no later milestone restates, stays open and is carried forward | Playbook: aspirational OKRs "should remain on a team's OKR list until they are completed". Departure for committed objectives: in 2026-11, closing a committed objective's milestone while it had open issues hid that unfinished work. |
 | Scope is the Inbox repositories; velocity counts across them | Departure: one person's capacity spans every repository. |
 
 ## Objectives
@@ -57,7 +57,7 @@ a team to one person working across many repositories with agents.
 | Graded without asking the author | Playbook: "objectively assign a grade". Grading: "verify the score, with no debate". |
 | Measure, baseline, and target, with a `Baselines:` line | Departure: the sources never require a baseline. The playbook's "Improve daily sign-ups by 25 percent by May 1" implies one. Under a format without baselines, the 2027-02 draft of "The work that matters most to me gets done first" passed review with the key result "the architecture decision record (ADR) is written". |
 | One plain sentence per key result; commands, populations, windows, and exclusions on a `Grading:` line | Playbook: "Make sure the metrics are unambiguous". Departure in the plain sentence and separate line: the 2027-01 plan's review rounds moved commands and regexes into key results, and blocking failures rose from 6 to 9. |
-| Baselines read from the repository that manages the thing, then confirmed live | Departure: the sources say nothing on evidence. A 2027-01 draft's baseline left out TrueNAS's Tailscale serve file: the running app didn't show it, and Terraform manages it. |
+| Baselines read from the repository that manages the measured system, then confirmed live | Departure: the sources say nothing on evidence. A 2027-01 draft's baseline left out TrueNAS's Tailscale serve file: the running app didn't show it, and Terraform manages it. |
 | Partial credit is the share of the distance from baseline to target, held to 0.0–1.0 | Grading: "For every Key Result, we mark how far we got." |
 | Together sufficient | Playbook, trap 6. Departure in narrowing the objective: the 2027-01 title "Nothing I encrypt today can be decrypted by a future quantum computer" claimed channels its non-goals excluded. |
 | Two to four per objective | Departure: the sources give no number. |
