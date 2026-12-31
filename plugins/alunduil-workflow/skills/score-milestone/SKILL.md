@@ -6,8 +6,8 @@ description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against 
 # Score milestone
 
 A milestone titled `YYYY-MM: <objective>` holds one objective. Its
-description lists the key results that measure it, each ticked at
-1.0 and ending with its latest score:
+description lists the key results that measure it, each ending with
+its latest score and ticked when that score is 1.0:
 
 ```markdown
 Type: committed | aspirational
@@ -36,7 +36,8 @@ departs.
 Find milestones with the functions in
 [plan-milestone's *Operations*](../plan-milestone/SKILL.md#operations):
 
-- **A URL or title the user gives:** search `inbox_milestones all`.
+- **A URL or title the user gives:** search `inbox_milestones all`;
+  a title matches the canonical milestone and its supporting ones.
 - **A weekly check-in or month-end grade with no milestone named:**
   take every milestone in `inbox_milestones open` titled with the
   month being checked in on or graded: the canonical milestones and

@@ -13,7 +13,7 @@ playbook](https://www.whatmatters.com/resources/google-okr-playbook).
 departs; read it before changing a rule.
 
 Milestones cover the Inbox repositories: every non-archived
-repository, with issues enabled, that `alunduil`, `dungeon-studio`, or
+repository with issues enabled that `alunduil`, `dungeon-studio`, or
 `qua-world` owns. The
 [Inbox project](https://github.com/users/alunduil/projects/3) tracks
 their issues.
