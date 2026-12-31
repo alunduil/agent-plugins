@@ -163,7 +163,9 @@ Marking a commitment aspirational lets it slip; marking an aspiration
 committed displaces work that is committed. A committed objective also
 needs, in its milestones, at least one issue driving each key result,
 and no issue with an open blocker outside the Inbox repositories. Until
-it meets both, file the missing issues or make it aspirational.
+it meets both, file the missing issues or make it aspirational. Apply
+this test at planning: a blocker found later leaves the type as set
+until month end, and the next planning applies the test again.
 
 A key result whose path is unknown starts with a spike: an issue that
 finds the path and ends by filing the work or recording why there is
@@ -182,9 +184,11 @@ milestones, so a blocker outside them hides the ranked work.
 - **Filing a blocked-by edge** on an issue in a milestone: assign a
   blocker with no milestone to the objective's milestone in the
   blocker's repository.
-- **Blocker in a repository with no milestone for the objective:**
-  create a supporting milestone there and, when the objective's month
-  is planned, add the key result the blocker moves; or record the
+- **Blocker in an Inbox repository with no milestone for the
+  objective:** when the blocker can be worked in the objective's title
+  month, create a supporting milestone there and, when the objective's
+  month is planned, add a key result counting what that repository
+  delivers, per *Objectives across repositories*. Otherwise record the
   blocker in the canonical milestone's `Exceptions:`.
 - **Blocker ranked later under another objective:** move the blocker
   into this objective's milestones, or rank the blocker's objective
