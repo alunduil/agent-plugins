@@ -25,8 +25,8 @@ Issues are the work that moves a key result. Score every key result
 from its own check, whatever state its issues are in.
 
 Read [plan-milestone's SOURCES.md](../plan-milestone/SOURCES.md)
-before changing a rule; it gives each rule's source or the reason it
-departs.
+before changing a rule; it gives each rule's source, or the reason it
+departs from Google's OKR guidance.
 
 ## Find the milestones
 

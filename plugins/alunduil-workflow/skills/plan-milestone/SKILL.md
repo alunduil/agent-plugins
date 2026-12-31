@@ -9,8 +9,8 @@ A milestone is one objective. Its issues are the work; its key
 results say whether the objective was achieved. Write and score the
 objective and its key results to [Google's OKR
 playbook](https://www.whatmatters.com/resources/google-okr-playbook).
-[SOURCES.md](SOURCES.md) gives each rule's source or the reason it
-departs; read it before changing a rule.
+[SOURCES.md](SOURCES.md) gives each rule's source, or the reason it
+departs from the sources; read it before changing a rule.
 
 Milestones cover the Inbox repositories: every non-archived
 repository with issues enabled that `alunduil`, `dungeon-studio`, or
@@ -202,14 +202,13 @@ milestone counts toward its canonical one.
   the one being planned, or of the months available if fewer: the
   mean number of objectives in `inbox_objectives closed` per title
   month, counting a month with none as 0.
-- Committed objectives use most of the month's capacity, within the
-  limit on committed objectives below. Plan
-  committed and aspirational objectives that together exceed the
-  month's capacity somewhat; if they fit, the aspirational ones are
-  commitments in practice.
 - Plan as many committed objectives as were titled with the month
   before the one being planned, or one more when every one of them,
   open or closed, scored 1.0.
+- Committed objectives use most of the month's capacity, within that
+  limit. Plan committed and aspirational objectives that together
+  exceed the month's capacity somewhat; if they fit, the aspirational
+  ones are commitments in practice.
 - Aspirational objectives that keep scoring 1.0 are aimed too low;
   set the next one's targets higher.
 
