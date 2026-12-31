@@ -18,8 +18,8 @@ As measured by:
 ```
 
 A key result ending `— deliverable` or `— observation` keeps that suffix; append
-the score after it: `— deliverable, 1.0`. A key result marked `dropped`
-after its score is left unscored.
+the score after it: `— deliverable, 1.0`. A key result ending
+`, dropped` keeps its score; check-ins and later grades skip it.
 
 Issues are the work that moves a key result. Score every key result
 from its own check, whatever state its issues are in.
@@ -109,7 +109,8 @@ date.
   scores 0.75.
 - Tick a key result that scores 1.0, and untick any other. Rescore
   ticked key results too, because a passing check can start failing.
-- End each key result with its new score, replacing any earlier one.
+- End each key result with its new score, replacing any earlier one;
+  a key result ending `, dropped` keeps its score and mark.
   Leave each key result's text unchanged.
 
 ## Grade the objective
@@ -171,9 +172,9 @@ milestone until it reaches 1.0, so the milestone stays open and the
 objective carries into the next month. For a committed objective, ask
 the user whether to keep or drop each key result below 1.0. A kept one
 also holds the milestone open and carries the objective into the next
-month. Mark a dropped one by appending `dropped` after its score: `—
-0.4, dropped`. Its line and score stay, it no longer holds the milestone
-open, and check-ins skip it.
+month. Mark a dropped one by appending `, dropped` to its score, as in
+`— 0.4, dropped`. Its line and score stay, check-ins skip it, and it no
+longer holds the milestone open.
 
 ## Write the scores
 

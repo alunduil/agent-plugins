@@ -258,9 +258,9 @@ For the month being planned:
 2. Take the objectives carried from the month before the one being
    planned, then the highest-ranked candidates, until the plan meets
    *Velocity*. Move each taken objective to the month being planned.
-3. Set each objective's type, remove each key result marked
-   `dropped`, and write its key results or recheck existing ones,
-   until they pass every test in *Writing the objective*, *Writing
+3. Remove each key result marked `dropped`. Set each objective's
+   type, and write its key results or recheck existing ones, until
+   they pass every test in *Writing the objective*, *Writing
    key results*, and *Committed or aspirational*.
 4. Give each draft to a fresh subagent with the playbook's text and
    this skill's tests, and none of your reasoning. Ask it to list
@@ -285,8 +285,10 @@ Run on the month's last day or after.
    closed when all its key results reached their targets during that
    month. Then grade every objective titled with that month with the
    `score-milestone` skill.
-2. For each objective titled with that month, list the open issues in
-   its canonical and supporting milestones. Close those milestones
+2. For each objective titled with that month, take out of its
+   canonical and supporting milestones each open issue that moves only
+   key results marked `dropped`, per *Assigning issues*. List the open
+   issues left in those milestones. Close those milestones
    only when there are none, every key result of an aspirational
    objective is at 1.0, and, for a committed objective, every key
    result below 1.0 is marked `dropped`.
