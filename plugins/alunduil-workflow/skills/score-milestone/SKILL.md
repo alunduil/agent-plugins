@@ -69,16 +69,14 @@ leave that key result unscored, and ask the user to settle it.
 ## Check in weekly
 
 Each week before the milestone's due date (`due_on`), run a
-check-in. It writes nothing to the milestone. For each objective, report:
+check-in. It writes nothing to the milestone. For each objective,
+report:
 
 - Each key result's measure now, against its baseline and target.
 - A confidence: green on track, yellow at risk, red off track, with
   what blocks it.
 - What changed in the last seven days: the milestone's issues closed
   and pull requests merged.
-- The issues to work first this week: the open, unblocked issues of
-  the highest-ranked objective that has any. An earlier title month
-  ranks higher, per [plan-milestone](../plan-milestone/SKILL.md).
 - Each open issue the [Inbox project](https://github.com/users/alunduil/projects/3)
   board hides:
   - one whose board status is Closed while the issue is open;
@@ -92,6 +90,10 @@ check-in. It writes nothing to the milestone. For each objective, report:
   objective's milestones, ranking the blocker's objective earlier, or
   recording the blocker in the canonical milestone's `Exceptions:`,
   per [plan-milestone's *Blockers*](../plan-milestone/SKILL.md#blockers).
+
+Then name the issues to work first this week: the open, unblocked
+issues of the highest-ranked objective that has any. An earlier title
+month ranks higher, per [plan-milestone](../plan-milestone/SKILL.md).
 
 When a check-in finds that a committed objective will not reach 1.0
 at the current pace, flag it and name the key results short of target.
