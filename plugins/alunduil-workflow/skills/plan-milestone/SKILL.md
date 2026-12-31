@@ -14,7 +14,9 @@ departs; read it before changing a rule.
 
 Milestones cover the Inbox repositories: every non-archived
 repository, with issues enabled, that `alunduil`, `dungeon-studio`, or
-`qua-world` owns. Their issues are tracked on the [Inbox project](https://github.com/users/alunduil/projects/3).
+`qua-world` owns. The
+[Inbox project](https://github.com/users/alunduil/projects/3) tracks
+their issues.
 
 Objectives run on a monthly cycle:
 

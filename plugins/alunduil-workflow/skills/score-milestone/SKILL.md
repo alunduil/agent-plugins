@@ -66,8 +66,8 @@ leave that key result unscored, and ask the user to settle it.
 
 ## Check in weekly
 
-Before the milestone's due date (`due_on`), run a check-in. It
-writes nothing to the milestone. For each objective, report:
+Each week before the milestone's due date (`due_on`), run a
+check-in. It writes nothing to the milestone. For each objective, report:
 
 - Each key result's measure now, against its baseline and target.
 - A confidence: green on track, yellow at risk, red off track, with

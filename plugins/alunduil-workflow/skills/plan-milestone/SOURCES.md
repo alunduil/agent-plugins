@@ -26,7 +26,7 @@ a team to one person working across many repositories with agents.
 | Key results are written only when an objective's month is planned | Cadence: "set your OKRs only for the next cycle". |
 | The month prefix ranks candidates (objectives whose month hasn't been planned) | Departure: one person works serially and needs an order for later objectives. A candidate's key results are written or rechecked only when its month is planned, so candidates aren't OKRs set ahead. |
 | Work goes to the highest-ranked objective with an open, unblocked issue | Departure: the sources say nothing about order within a cycle. |
-| Weekly check-in that writes nothing; grades on or after the due date | Weekly: checking in is "action to get it back on track", and grading's purpose is "to provide the impetus to craft new OKRs for the next OKR cycle". Tracking: "Tracking should be an integral part of every week". |
+| Weekly check-in that writes nothing; grades on or after the due date | Weekly: checking in is "action to get it back on track", and grading's purpose is "to provide the impetus to craft new OKRs for the next OKR cycle". Tracking: "Tracking should be an integral part of every week". Grading's title, "Ending the OKR Cycle", places grading at the cycle's end. |
 | Check-in reports each measure and a red/yellow/green confidence | Tracking: altitude ("Where are we?") and attitude ("How do we feel about achieving our Key Result?"). |
 | Check-in flags issues the Inbox project hides | Weekly: check-ins ask "Are there any blockers that could stop you from achieving your objectives?" The objective "2026-11: Every coding agent reads the same repo guide" missed 1.0 because issues were shown Closed or blocked by later-ranked work. |
 | A candidate whose key results reach their targets during the month being closed is moved to that month and graded | Departure: keeps each month's history true to when the work happened. |
@@ -63,7 +63,7 @@ a team to one person working across many repositories with agents.
 | Two to four per objective | Departure: the sources give no number. |
 | Dated only when the target has a date of its own | Playbook: "Use real dates." Departure in leaving other key results undated: a measure with a baseline shows its progress each day. |
 | Supporting milestones state their repository's contribution | Playbook: "OKRs committing to each group's contribution should appear explicitly in each such group's OKRs." |
-| A fresh subagent reviews each draft, up to three rounds, stopping when blocking failures rise | Departure: the sources don't review drafts. On 2026-12-28 a reviewer given the playbook found five failed tests a session had missed. The 2027-01 plan's rounds went from 6 to 9 blocking failures. |
+| A fresh subagent reviews each draft, up to three rounds, stopping when blocking failures rise | Departure: the sources don't review drafts. On 2026-12-28 a reviewer given the playbook found five failed tests that the drafting session had missed. The 2027-01 plan's rounds went from 6 to 9 blocking failures. |
 | The writing tests apply when an objective's month is planned | Changes: "The bar for changing OKRs should be high." |
 
 ## Committed or aspirational
