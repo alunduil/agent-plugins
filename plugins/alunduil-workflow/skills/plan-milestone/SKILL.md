@@ -70,11 +70,12 @@ milestone and a supporting milestone in each other repository.
   carries the full description and grades the objective.
 - **Supporting:** same title and due date. Its description links the
   canonical milestone, and its key results state what its repository
-  contributes, per *Writing key results*; together they cover only
-  that repository's part. Some contributions only unblock a canonical
-  key result, such as a decision another repository builds on. For
-  these, measure what this repository delivers as a count, such as
-  the number of rules decided. A supporting milestone's description:
+  contributes, per *Writing key results*; together they cover only that
+  repository's part. Some contributions only unblock a canonical key
+  result, such as a decision another repository builds on. For these,
+  measure what the supporting milestone's repository delivers as a
+  count, such as the number of rules decided. A supporting milestone's
+  description:
 
   ```markdown
   Supports: <canonical milestone URL>
@@ -184,7 +185,8 @@ milestones, so a blocker outside them hides the ranked work.
   is planned, add the key result the blocker moves; or record it in
   the canonical milestone's `Exceptions:`.
 - **Blocker ranked later under another objective:** move the blocker
-  into this objective's milestones, or rank its objective earlier.
+  into this objective's milestones, or rank the blocker's objective
+  earlier.
 - **Blocker outside the Inbox repositories:** record it in
   `Exceptions:`.
 

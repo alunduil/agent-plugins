@@ -70,7 +70,7 @@ a team to one person working across many repositories with agents.
 
 | Rule | Basis |
 | --- | --- |
-| Type set when the month is planned and kept to month end | Changes: "The bar for changing OKRs should be high." A candidate's type is provisional because its key results, and the issues driving each, which decide it, come at planning. |
+| Type set when the month is planned and kept to month end | Changes: "The bar for changing OKRs should be high." A candidate's type is provisional: its key results and the issues driving each decide the type, and both come at planning. |
 | Choose the type by intent | Playbook, trap 1. |
 | Committed expects 1.0 and reads green or red | Playbook: "The expected score for a committed OKR is 1.0". Grading: "they're either green or red". |
 | Aspirational expects about 0.7, with high variance, read on the colour bands | Playbook; Grading's 0.7–1.0 green, 0.4–0.6 yellow, 0.0–0.3 red. |
