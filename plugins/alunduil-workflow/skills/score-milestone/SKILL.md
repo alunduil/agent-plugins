@@ -1,6 +1,6 @@
 ---
 name: score-milestone
-description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Runs a weekly check-in, and grades the objective on or after the due date. Use when asked to score or grade a milestone, review its progress, check in on it, or record a month-end result.
+description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Runs a weekly check-in, and grades the objective on or after the due date. Use when asked to score or grade a milestone or a month's OKRs, review its progress, check in on it, run the weekly check-in, or record a month-end result.
 ---
 
 # Score milestone
@@ -25,8 +25,9 @@ the score after it: `— deliverable, 1.0`.
 Issues are the work that moves a key result. Score every key result
 from its own check, whatever state its issues are in.
 
-[plan-milestone's SOURCES.md](../plan-milestone/SOURCES.md) gives
-each rule's source or the reason it departs.
+Read [plan-milestone's SOURCES.md](../plan-milestone/SOURCES.md)
+before changing a rule; it gives each rule's source or the reason it
+departs.
 
 ## Find the milestones
 

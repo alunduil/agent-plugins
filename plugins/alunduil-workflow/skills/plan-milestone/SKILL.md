@@ -18,10 +18,9 @@ repository, with issues enabled, that `alunduil`, `dungeon-studio`, or
 
 Objectives run on a monthly cycle:
 
-- **Month start:** plan the month's objectives per *Planning a
-  month*.
 - **Each week:** check in on them with the `score-milestone` skill.
-- **Month end:** grade them and reflect, per *Month end*.
+- **Month end:** grade them and reflect, then plan the month after,
+  per *Month end*.
 
 The month prefix ranks objectives by priority: an earlier month ranks
 higher. Work goes to the highest-ranked objective with an open,
@@ -113,7 +112,7 @@ Key results are measurable outcomes that prove the objective.
   <target>`. Keep it to that one sentence, readable at a glance; put
   commands, populations, windows, and exclusions on the `Grading:`
   line.
-- Read each baseline from the repository that manages the thing,
+- Read each baseline from the repository that manages the measured system,
   such as its Terraform, chezmoi source, or CI configuration, then
   confirm it on the live system.
 - A key result that uses a verb like consult, help, analyse, or
@@ -201,7 +200,7 @@ milestone counts toward its canonical one.
   month's capacity somewhat; if they fit, the aspirational ones are
   commitments in practice.
 - Plan as many committed objectives as the month before the one
-  being planned, or one more when every committed objective titled
+  being planned held, or one more when every committed objective titled
   with that month, open or closed, scored 1.0.
 - Aspirational objectives that keep scoring 1.0 are aimed too low;
   set the next one's targets higher.
@@ -238,7 +237,7 @@ doesn't read clearly in that list is a finding: propose a new title.
 
 ## Planning a month
 
-At the start of each month:
+For the month being planned:
 
 1. Run the velocity check in *Operations*, and size the month per
    *Velocity*.
@@ -350,7 +349,7 @@ milestone_drift() {
 
 inbox_objectives open    # this month's objectives and the candidates
 inbox_objectives closed  # velocity check: throughput
-inbox_objectives all     # velocity check: the previous month's committed scores
+inbox_objectives all     # velocity check: committed scores of the month before the one being planned
 milestone_drift          # supporting milestones whose title or due date differs
 
 gh api repos/:owner/:repo/milestones \
