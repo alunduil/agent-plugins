@@ -26,7 +26,7 @@ a team to one person working across many repositories with agents.
 | Key results are written only when an objective's month is planned | Cadence: "set your OKRs only for the next cycle". |
 | The month prefix ranks candidates (objectives whose month hasn't been planned) | Departure: one person works serially and needs an order for later objectives. A candidate's key results are written or rechecked only when its month is planned, so candidates aren't OKRs set ahead. |
 | Work goes to the highest-ranked objective with an open, unblocked issue | Departure: the sources say nothing about order within a cycle. |
-| Weekly check-in that writes nothing; grades on or after the due date | Weekly: checking in is "action to get it back on track", and grading's purpose is "to provide the impetus to craft new OKRs for the next OKR cycle". Tracking: "Tracking should be an integral part of every week". Grading's title, "Ending the OKR Cycle", places grading at the cycle's end. |
+| Weekly check-in that writes nothing; grades on or after the due date | Weekly: a check-in prompts "action to get it back on track" when an objective slips, and grading's purpose is "to provide the impetus to craft new OKRs for the next OKR cycle". Tracking: "Tracking should be an integral part of every week". Grading's title, "Ending the OKR Cycle", places grading at the cycle's end. |
 | Check-in reports each measure and a red/yellow/green confidence | Tracking: altitude ("Where are we?") and attitude ("How do we feel about achieving our Key Result?"). |
 | Check-in flags issues the Inbox project hides | Weekly: check-ins ask "Are there any blockers that could stop you from achieving your objectives?" The objective "2026-11: Every coding agent reads the same repo guide" missed 1.0 because issues were shown Closed or blocked by later-ranked work. |
 | A candidate whose key results reach their targets during the month being closed is moved to that month and graded | Departure: keeps each month's history true to when the work happened. |
@@ -55,7 +55,7 @@ a team to one person working across many repositories with agents.
 | Outcomes, not activities | Playbook: "must describe outcomes, not activities"; the consult, help, analyze, participate test. |
 | A release, merge, or launch is only evidence | Playbook, trap 5's "Launch X"; a release or merge is the same kind of output. |
 | Graded without asking the author | Playbook: "objectively assign a grade". Grading: "verify the score, with no debate". |
-| Measure, baseline, and target, with a `Baselines:` line | Departure: the sources never require a baseline. The playbook's "Improve daily sign-ups by 25 percent by May 1" implies one. Under a format without baselines, the 2027-02 draft of "The work that matters most to me gets done first" passed review with the key result "the architecture decision record (ADR) is written". |
+| Measure, baseline, and target, with a `Baselines:` line | Departure: the sources never require a baseline. The playbook's "Improve daily sign-ups by 25 percent by May 1" implies one. Under a format without baselines, an early draft of the 2027-02 candidate "The work that matters most to me gets done first" passed review with the key result "the architecture decision record (ADR) is written". |
 | One plain sentence per key result; commands, populations, windows, and exclusions on a `Grading:` line | Playbook: "Make sure the metrics are unambiguous". Departure in the plain sentence and separate line: the 2027-01 plan's review rounds moved commands and regexes into key results, and blocking failures rose from 6 to 9. |
 | Baselines read from the repository that manages the measured system, then confirmed live | Departure: the sources say nothing on evidence. A 2027-01 draft's baseline left out TrueNAS's Tailscale serve file: the running app didn't show it, and Terraform manages it. |
 | Partial credit is the share of the distance from baseline to target, held to 0.0–1.0 | Grading: "For every Key Result, we mark how far we got." |
@@ -70,7 +70,7 @@ a team to one person working across many repositories with agents.
 
 | Rule | Basis |
 | --- | --- |
-| Type set when the month is planned and kept to month end | Changes: "The bar for changing OKRs should be high." A candidate's type is provisional because its key results and issues, which decide it, come at planning. |
+| Type set when the month is planned and kept to month end | Changes: "The bar for changing OKRs should be high." A candidate's type is provisional because its key results, and the issues driving each, which decide it, come at planning. |
 | Choose the type by intent | Playbook, trap 1. |
 | Committed expects 1.0 and reads green or red | Playbook: "The expected score for a committed OKR is 1.0". Grading: "they're either green or red". |
 | Aspirational expects about 0.7, with high variance, read on the colour bands | Playbook; Grading's 0.7–1.0 green, 0.4–0.6 yellow, 0.0–0.3 red. |

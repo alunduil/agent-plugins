@@ -94,8 +94,8 @@ canonical one.
 
 The objective states the outcome at month end.
 
-- Fits in the title, and a rational observer can tell whether it
-  was achieved.
+- Fits in the title, and a rational observer can tell whether the
+  objective was achieved.
 - Aggressive yet realistic.
 - Names a benefit to someone outside the work: the user at a host, a
   reader, a contributor. Test: could every key result score 1.0 with
