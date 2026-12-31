@@ -1,6 +1,6 @@
 ---
 name: plan-milestone
-description: Create and scope GitHub milestones as monthly OKRs written to Google's OKR playbook, assign issues to them, and close them — one committed or aspirational objective per milestone, ranked by month. Use when adding a milestone, planning a month's objectives, ranking an objective, moving it to another month, or choosing whether it is committed or aspirational, writing or reviewing the wording of an objective and its key results, deciding whether work or a blocker belongs in one, showing open milestones or a month's plan, or at month end to close the month's milestones and plan the next.
+description: Create and scope GitHub milestones as monthly OKRs written to Google's OKR playbook, assign issues to them, and close them — one committed or aspirational objective per milestone, ranked by month. Use when adding a milestone, planning a month's objectives, ranking an objective, moving it to another month, choosing whether it is committed or aspirational, writing or reviewing the wording of an objective and its key results, deciding whether work or a blocker belongs in one, showing open milestones or a month's plan, or at month end to close the month's milestones and plan the next.
 ---
 
 # Plan milestone
@@ -258,10 +258,10 @@ For the month being planned:
 2. Take the objectives carried from the month before the one being
    planned, then the highest-ranked candidates, until the plan meets
    *Velocity*. Move each taken objective to the month being planned.
-3. Set each objective's type, and write its key results or recheck
-   existing ones, until they pass every test in *Writing the
-   objective*, *Writing key results*, and *Committed or
-   aspirational*.
+3. Set each objective's type, remove each key result marked
+   `dropped`, and write its key results or recheck existing ones,
+   until they pass every test in *Writing the objective*, *Writing
+   key results*, and *Committed or aspirational*.
 4. Give each draft to a fresh subagent with the playbook's text and
    this skill's tests, and none of your reasoning. Ask it to list
    every failed test, citing the test or playbook passage. A failure
@@ -288,8 +288,8 @@ Run on the month's last day or after.
 2. For each objective titled with that month, list the open issues in
    its canonical and supporting milestones. Close those milestones
    only when there are none, every key result of an aspirational
-   objective is at 1.0, and the user kept no key result below 1.0 of
-   a committed objective when grading with `score-milestone`.
+   objective is at 1.0, and, for a committed objective, every key
+   result below 1.0 is marked `dropped`.
    Otherwise leave them open with their issues in place, and carry
    the objective into the plan for the month after the one being
    closed.

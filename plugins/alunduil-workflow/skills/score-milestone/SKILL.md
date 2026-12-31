@@ -18,7 +18,8 @@ As measured by:
 ```
 
 A key result ending `— deliverable` or `— observation` keeps that suffix; append
-the score after it: `— deliverable, 1.0`.
+the score after it: `— deliverable, 1.0`. A key result marked `dropped`
+after its score is left unscored.
 
 Issues are the work that moves a key result. Score every key result
 from its own check, whatever state its issues are in.
@@ -165,13 +166,14 @@ before *Write the scores*:
   stays as measured.
 - **Committed at 1.0:** no reflection.
 
-Keep every key result below 1.0 of an aspirational objective in its
-milestone until it reaches 1.0, so the milestone stays open and its
-objective carries into the next month. For each key result below 1.0 of
-a committed objective, ask the user whether to keep or drop it. A kept
-one carries the objective the same way. A dropped one keeps its line and
-score, stops holding the milestone open, and leaves the description when
-planning rechecks a carried objective's key results.
+For an aspirational objective, keep each key result below 1.0 in its
+milestone until it reaches 1.0, so the milestone stays open and the
+objective carries into the next month. For a committed objective, ask
+the user whether to keep or drop each key result below 1.0. A kept one
+also holds the milestone open and carries the objective into the next
+month. Mark a dropped one by appending `dropped` after its score: `—
+0.4, dropped`. Its line and score stay, it no longer holds the milestone
+open, and check-ins skip it.
 
 ## Write the scores
 
