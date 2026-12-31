@@ -25,7 +25,8 @@ Objectives run on a monthly cycle:
   per *Month end*.
 
 The month prefix ranks objectives by priority: an earlier month ranks
-higher. Work goes to the highest-ranked objective with an open,
+higher. Within a month, committed objectives rank above aspirational
+ones, then by title. Work goes to the highest-ranked objective with an open,
 unblocked issue. An objective whose month hasn't been planned yet is
 a candidate: its milestone holds the objective and its issues, and its
 key results are written or rechecked when its month is planned. A
@@ -317,7 +318,9 @@ inbox_milestones() {
       .[] | (.description // "") as $d
       | [.title, .html_url,
          ($d | field("^Supports: (?<v>https://github\\.com/[^/\\s]+/[^/\\s]+/milestone/[0-9]+)"; "-")),
-         ($d | field("Type: (?<v>[A-Za-z]+)"; "committed") | ascii_downcase),
+         ($d | field("Type: (?<v>[A-Za-z]+)";
+                     if test("^Supports:") then "-" else "committed" end)
+             | ascii_downcase),
          ([$d | scan("(?:^|\\n)(?:Scored|Rescored) ([0-9]+(?:\\.[0-9]+)?)")]
           | last // ["-"] | .[0])]
       | @tsv'
@@ -388,8 +391,8 @@ milestone *number*, not the title.
 ## Procedure
 
 1. A new objective is a candidate unless the user asks for it this
-   month. Ask the user which objectives it ranks between; its month
-   and due date follow from that.
+   month. Ask the user which objectives it ranks between; it takes
+   the later neighbour's month and due date.
    Draft its title, objective, and provisional type, revise until
    they pass *Writing the objective*, and confirm with the user
    before creating it. Its key results wait for its month's plan.

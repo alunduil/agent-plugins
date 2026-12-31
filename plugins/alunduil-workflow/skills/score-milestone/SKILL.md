@@ -91,7 +91,8 @@ report:
 
 Then name the issues to work first this week: the open, unblocked
 issues of the highest-ranked objective that has any. An earlier title
-month ranks higher, per [plan-milestone](../plan-milestone/SKILL.md).
+month ranks higher, and within a month committed objectives rank above
+aspirational ones, per [plan-milestone](../plan-milestone/SKILL.md).
 
 When a check-in finds that a committed objective will not reach 1.0
 at the current pace, flag it and name the key results short of target.
@@ -169,8 +170,9 @@ before *Write the scores*:
 
 Keep every aspirational key result below 1.0 in a milestone until it
 reaches 1.0. Settle with the user whether its milestone stays open or
-a later milestone restates it. Ask the user about a committed
-objective's key results below 1.0.
+a later milestone restates it. For each committed key
+result below 1.0, ask the user whether a later milestone restates it
+or it is dropped.
 
 ## Write the scores
 
