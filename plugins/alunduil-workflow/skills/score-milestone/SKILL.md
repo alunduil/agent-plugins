@@ -1,6 +1,6 @@
 ---
 name: score-milestone
-description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Runs a weekly check-in, and grades the objective on or after the due date. Use when asked to score or grade a milestone or a month's OKRs, review its progress, check in on it, run the weekly check-in, or record a month-end result.
+description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Use when asked to score or grade a milestone or a month's OKRs, review their progress, check in on them, run the weekly check-in, or record a month-end result.
 ---
 
 # Score milestone
@@ -74,9 +74,10 @@ writes nothing to the milestone. For each objective, report:
 - What changed in the last seven days: the milestone's issues closed
   and pull requests merged.
 - The issues to work first this week: the open, unblocked issues of
-  the highest-ranked objective that has any, per
-  [plan-milestone's ranking](../plan-milestone/SKILL.md).
-- Each open issue the Inbox project hides:
+  the highest-ranked objective that has any, where an earlier title
+  month ranks higher, per [plan-milestone](../plan-milestone/SKILL.md).
+- Each open issue the [Inbox project](https://github.com/users/alunduil/projects/3)
+  board hides:
   - one whose board status is Closed while the issue is open;
   - one blocked by an issue outside its objective's milestones and
     every earlier-ranked milestone, unless the canonical milestone's

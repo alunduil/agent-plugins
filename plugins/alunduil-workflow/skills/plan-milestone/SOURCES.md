@@ -85,7 +85,7 @@ a team to one person working across many repositories with agents.
 | Rule | Basis |
 | --- | --- |
 | Committed uses most capacity; together somewhat more | Playbook, trap 4. |
-| Capacity is the last three months' throughput, or the months available | Changes: "Use what you've learned about your real capacity". Departure in the three-month window. |
+| Capacity is the throughput of the three months before the one being planned, or of the months available | Changes: "Use what you've learned about your real capacity". Departure in the three-month window. |
 | As many committed objectives as the month before the one being planned, or one more when every committed objective titled with that month scored 1.0 | Departure: a local limit on committing more. |
 | Aspirational objectives always at 1.0 are aimed too low | Playbook's 0.7 expectation; Grading: "if you’re consistently scoring 100% on all your Aspirational OKRs – that’s sandbagging." |
 | A fault reported twice that blocks ranked work uses the free capacity | Playbook, trap 4 leaves capacity outside committed objectives. Departure in the two-report threshold: the `~/.cache` cleaner fault waited unranked through three reports. |

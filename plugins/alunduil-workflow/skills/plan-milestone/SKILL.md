@@ -145,8 +145,8 @@ until month end. A candidate's type is provisional.
 - **Aspirational:** the end state worth reaching, even without a
   clear path yet. Expected average around 0.7, with high variance.
   Test: does it meet or exceed what its users would ask for?
-  Key results short of 1.0 stay in their milestone, which stays
-  open, or are restated in a later milestone, until they reach 1.0.
+  Keep each key result short of 1.0 in its milestone, left open, or
+  restate it in a later milestone, until it reaches 1.0.
   Dropping one for lack of progress hides a priority or capacity
   problem.
 
@@ -199,9 +199,9 @@ milestone counts toward its canonical one.
   committed and aspirational objectives that together exceed the
   month's capacity somewhat; if they fit, the aspirational ones are
   commitments in practice.
-- Plan as many committed objectives as the month before the one
-  being planned held, or one more when every committed objective titled
-  with that month, open or closed, scored 1.0.
+- Plan as many committed objectives as were titled with the month
+  before the one being planned, or one more when every one of them,
+  open or closed, scored 1.0.
 - Aspirational objectives that keep scoring 1.0 are aimed too low;
   set the next one's targets higher.
 
@@ -259,8 +259,8 @@ For the month being planned:
 5. Show the month's plan to the user per *Presenting milestones*, and
    confirm it before writing it.
 
-For an objective whose month is already under way, point out where
-it fails step 3's tests, and propose a rewrite only when it carries
+When asked to review an objective whose month is already under way,
+point out where it fails step 3's tests, and propose a rewrite only when it carries
 into the next month.
 
 ## Month end
