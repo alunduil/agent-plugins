@@ -75,7 +75,7 @@ a team to one person working across many repositories with agents.
 | Committed expects 1.0 and reads green or red | Playbook: "The expected score for a committed OKR is 1.0". Grading: "they're either green or red". |
 | Aspirational expects about 0.7, with high variance, read on the colour bands | Playbook; Grading's 0.7–1.0 green, 0.4–0.6 yellow, 0.0–0.3 red. |
 | Aspirational meets or exceeds what users would ask for | Playbook, trap 3. |
-| Committed needs an issue per key result and no outside blocker | Departure: one person can commit only work already filed and unblocked. |
+| Committed needs an issue per key result and no blocker that can't be worked in the title month | Departure: one person can commit only work already filed and unblocked. |
 | An unknown path starts with a spike, outside committed objectives | Playbook: aspirational when the path is unclear (trap 1). Departure in the spike issue: the 2027-01 objective "Nothing I encrypt today can be decrypted by a future quantum computer" was committed on an unchecked path. |
 | A title with no type letter is committed | Departure: default for older milestones. |
 | Older key results keep their `— deliverable` or `— observation` suffix | Departure: running milestones need no rewrite. |

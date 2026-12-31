@@ -164,10 +164,11 @@ deliver 1.0, aspirational when the path or the capacity is unknown.
 Marking a commitment aspirational lets it slip; marking an aspiration
 committed displaces work that is committed. A committed objective also
 needs, in its milestones, at least one issue driving each key result,
-and no issue with an open blocker outside the Inbox repositories. Until
-it meets both, file the missing issues or make it aspirational. Apply
-this test at planning: a blocker found later leaves the type as set
-until month end, and the next planning applies the test again.
+and no issue with an open blocker that can't be worked in the title
+month, such as one outside the Inbox repositories. Until it meets both,
+file the missing issues or make it aspirational. Apply this test at
+planning: a blocker found later leaves the type as set until month end,
+and the next planning applies the test again.
 
 A key result whose path is unknown starts with a spike: an issue that
 finds the path and ends by filing the work or recording why there is
@@ -390,7 +391,9 @@ milestone *number*, not the title.
 
 1. A new objective is a candidate unless the user asks for it this
    month. Ask the user which objectives it ranks between; it takes
-   the later neighbour's month and due date.
+   the later neighbour's month and due date. Ranked below every
+   objective, it takes the month after the latest month any open
+   objective holds.
    Draft its title, objective, and provisional type, revise until
    they pass *Writing the objective*, and confirm with the user
    before creating it. Its key results wait for its month's plan.
