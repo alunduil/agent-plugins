@@ -144,9 +144,9 @@ Key results are measurable outcomes that prove the objective.
 
 ## Committed or aspirational
 
-Set the type, as the title's letter on every milestone of the
-objective, when the objective's month is planned, and keep it until
-month end. A candidate's type is provisional.
+When the objective's month is planned, set its type as the title
+letter of every milestone of the objective, and keep it until month
+end. A candidate's title carries its provisional type.
 
 - **Committed:** delivered within the title month; other work moves
   to make room. Expected score 1.0. A lower score needs a postmortem
@@ -185,8 +185,8 @@ milestones, so a blocker outside them hides the ranked work.
   blocker's repository.
 - **Blocker in an Inbox repository with no milestone for the
   objective:** when the blocker can be worked in the objective's title
-  month, create a supporting milestone there and, when the objective's
-  month is planned, add a key result counting what that repository
+  month, create a supporting milestone in the blocker's repository and, when
+  the objective's month is next planned, add a key result counting what that repository
   delivers, per *Objectives across repositories*. Otherwise record the
   blocker in the canonical milestone's `Exceptions:`.
 - **Blocker ranked later under another objective:** move the blocker
@@ -284,7 +284,8 @@ Run on the month's last day or after.
 2. For each objective titled with that month, list the open issues in
    its canonical and supporting milestones. Close those milestones
    only when there are none and a later milestone restates each
-   aspirational key result below 1.0.
+   aspirational key result below 1.0 and each committed one the user
+   chose to restate.
    Otherwise leave them open with their issues in place, and carry
    the objective into the plan for the month after the one being
    closed.

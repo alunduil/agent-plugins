@@ -1,15 +1,14 @@
 ---
 name: score-milestone
-description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Use when asked to score or grade a milestone or a month's OKRs, review OKR progress, run the weekly check-in, or record a month-end result.
+description: Score a monthly OKR GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Use when asked to score or grade a milestone or a month's OKRs, review OKR progress, run the weekly check-in, or record a month-end result.
 ---
 
 # Score milestone
 
-A milestone titled `YYYY-MMT: <objective>` holds one objective; `T`
-is its type, `C` for committed or `U` for aspirational, and a title
-with no letter is committed. Its
-description lists the key results that measure it, each ending with
-its latest score and ticked when that score is 1.0:
+A milestone titled `YYYY-MMT: <objective>` holds one objective. `T` is
+its type: `C` for committed, `U` for aspirational. A title with no
+letter is committed. Its description lists the key results that measure
+it, each ending with its latest score and ticked when that score is 1.0:
 
 ```markdown
 As measured by:
@@ -90,7 +89,7 @@ report:
 Then name the issues to work first this week: the open, unblocked
 issues of the highest-ranked objective that has any. An earlier title
 month ranks higher, and within a month committed objectives rank above
-aspirational ones, per [plan-milestone](../plan-milestone/SKILL.md).
+aspirational ones, then by title, per [plan-milestone](../plan-milestone/SKILL.md).
 
 When a check-in finds that a committed objective will not reach 1.0
 at the current pace, flag it and name the key results short of target.
@@ -167,10 +166,9 @@ before *Write the scores*:
 - **Committed at 1.0:** no reflection.
 
 Keep every aspirational key result below 1.0 in a milestone until it
-reaches 1.0. Settle with the user whether its milestone stays open or
-a later milestone restates it. For each committed key
-result below 1.0, ask the user whether a later milestone restates it
-or it is dropped.
+reaches 1.0. Settle with the user whether its milestone stays open or a
+later milestone restates it. For each committed key result below 1.0,
+ask the user whether a later milestone restates it or the user drops it.
 
 ## Write the scores
 
