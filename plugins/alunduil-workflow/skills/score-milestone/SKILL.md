@@ -165,11 +165,13 @@ before *Write the scores*:
   stays as measured.
 - **Committed at 1.0:** no reflection.
 
-Keep every aspirational key result below 1.0 in its milestone until it
-reaches 1.0, so the milestone stays open and its objective carries into
-the next month. For each committed key result below 1.0, ask the user
-whether to keep it, which carries the objective the same way, or drop
-it.
+Keep every key result below 1.0 of an aspirational objective in its
+milestone until it reaches 1.0, so the milestone stays open and its
+objective carries into the next month. For each key result below 1.0 of
+a committed objective, ask the user whether to keep or drop it. A kept
+one carries the objective the same way. A dropped one keeps its line and
+score, stops holding the milestone open, and leaves the description when
+planning rechecks a carried objective's key results.
 
 ## Write the scores
 

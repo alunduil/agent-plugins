@@ -287,9 +287,9 @@ Run on the month's last day or after.
    `score-milestone` skill.
 2. For each objective titled with that month, list the open issues in
    its canonical and supporting milestones. Close those milestones
-   only when there are none and no key result below 1.0 is kept: no
-   aspirational one, and no committed one the user chose to keep
-   when grading with `score-milestone`.
+   only when there are none, every key result of an aspirational
+   objective is at 1.0, and the user kept no key result below 1.0 of
+   a committed objective when grading with `score-milestone`.
    Otherwise leave them open with their issues in place, and carry
    the objective into the plan for the month after the one being
    closed.
