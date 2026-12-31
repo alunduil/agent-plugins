@@ -119,8 +119,9 @@ date.
   0.8 on 2026-11-30.` Draft it only once every key result has a
   score.
 - For a committed objective below 1.0, end the latest `Scored` or
-  `Rescored` line with the postmortem's answer to the obstacles question, once *Reflect on the
-  result* has it: `Scored 0.8 on 2026-11-30: <reason>.`
+  `Rescored` line with the postmortem's answer to the obstacles
+  question, once *Reflect on the result* has it:
+  `Scored 0.8 on 2026-11-30: <reason>.`
 - The latest `Scored` or `Rescored` line is the title month's score,
   and plan-milestone's velocity check reads it, so keep each once
   written. A carried milestone's later grade adds a line below the
