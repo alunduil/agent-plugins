@@ -52,7 +52,7 @@ a team to one person working across many repositories with agents.
 
 | Rule | Basis |
 | --- | --- |
-| Outcomes, not activities | Playbook: "must describe outcomes, not activities"; the consult, help, analyze, participate test. |
+| Key results state outcomes; an activity is restated as the count or rate it changes | Playbook: "must describe outcomes, not activities"; the consult, help, analyze, participate test. |
 | A release, merge, or launch is only evidence | Playbook, trap 5's "Launch X"; a release or merge is the same kind of output. |
 | Graded without asking the author | Playbook: "objectively assign a grade". Grading: "verify the score, with no debate". |
 | Measure, baseline, and target, with a `Baselines:` line | Departure: the sources never require a baseline. The playbook's "Improve daily sign-ups by 25 percent by May 1" implies one. Under a format without baselines, an early draft of the 2027-02 candidate "The work that matters most to me gets done first" passed review with the key result "the architecture decision record (ADR) is written". |

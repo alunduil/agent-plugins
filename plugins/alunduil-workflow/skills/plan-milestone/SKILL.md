@@ -28,7 +28,9 @@ The month prefix ranks objectives by priority: an earlier month ranks
 higher. Work goes to the highest-ranked objective with an open,
 unblocked issue. An objective whose month hasn't been planned yet is
 a candidate: its milestone holds the objective and its issues, and its
-key results are written or rechecked when its month is planned.
+key results are written or rechecked when its month is planned. A
+candidate keeps the key results it had when its objective moved to a
+later month.
 
 ## Shape
 
@@ -117,8 +119,8 @@ Key results are measurable outcomes that prove the objective.
   <target>`. Keep it to that one sentence, readable at a glance; put
   commands, populations, windows, and exclusions on the `Grading:`
   line.
-- Read each baseline from the repository that manages the measured system,
-  such as its Terraform, chezmoi source, or CI configuration, then
+- Read each baseline from the configuration that manages the measured
+  system, such as its Terraform, chezmoi source, or CI workflow, then
   confirm it on the live system.
 - A key result that uses a verb like consult, help, analyse, or
   participate, or names a finished document, a closed issue, or
@@ -158,10 +160,10 @@ until month end. A candidate's type is provisional.
 Choose the type by intent: committed when other work will move to
 deliver 1.0, aspirational when the path or the capacity is unknown.
 Marking a commitment aspirational lets it slip; marking an aspiration
-committed displaces work that is committed. A committed objective
-also needs every key result to have at least one assigned issue
-driving it, and no assigned issue with an open blocker outside the
-Inbox repositories. Until it meets both, file the missing issues or
+committed displaces work that is committed. A committed objective also
+needs every key result to have at least one issue in its milestones
+driving it, and no issue in its milestones with an open blocker outside
+the Inbox repositories. Until it meets both, file the missing issues or
 make it aspirational.
 
 A key result whose path is unknown starts with a spike: an issue that
@@ -183,8 +185,8 @@ milestones, so a blocker outside them hides the ranked work.
   blocker's repository.
 - **Blocker in a repository with no milestone for the objective:**
   create a supporting milestone there and, when the objective's month
-  is planned, add the key result the blocker moves; or record it in
-  the canonical milestone's `Exceptions:`.
+  is planned, add the key result the blocker moves; or record the
+  blocker in the canonical milestone's `Exceptions:`.
 - **Blocker ranked later under another objective:** move the blocker
   into this objective's milestones, or rank the blocker's objective
   earlier.
@@ -216,7 +218,7 @@ milestone counts toward its canonical one.
 An issue belongs in a milestone when closing it moves at least one
 key result, or unblocks an issue that does. A candidate with no key
 results yet takes the issues its objective needs. Leave an issue
-unassigned otherwise.
+without a milestone otherwise.
 
 Other groupings use other tools:
 
