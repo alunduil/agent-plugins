@@ -48,8 +48,8 @@ Read the merge settings before composing:
 gh api repos/:owner/:repo --jq '{allow_squash_merge, allow_merge_commit, allow_rebase_merge, squash_merge_commit_title, squash_merge_commit_message, merge_commit_title, merge_commit_message}'
 ```
 
-When proposing the PR, name the allowed methods and the text each one
-keeps. Then follow every case that matches the settings:
+Follow every case below that matches the settings. When proposing the
+PR, name the allowed methods and the text each one keeps.
 
 - **Squash, any message setting:** the squash commit's subject is the
   PR title. With `squash_merge_commit_title: COMMIT_OR_PR_TITLE`, a
@@ -70,9 +70,9 @@ keeps. Then follow every case that matches the settings:
   - Each review fix is a new commit whose message states its why.
   - Resolve a conflict by merging the base into the branch.
 - **Merge commits:** every branch commit lands on the base branch.
-  - With `merge_commit_title: PR_TITLE`, or `merge_commit_message:
-    PR_BODY` or `PR_TITLE`, the merge commit also keeps that PR text:
-    write the PR title and body as for a `PR_BODY` squash.
+  - When `merge_commit_title` is `PR_TITLE`, or `merge_commit_message`
+    is `PR_BODY` or `PR_TITLE`, the merge commit also keeps that PR
+    text. Write the PR title and body as for a `PR_BODY` squash.
   - Give each commit a message that stands alone.
   - Combine, reorder, and reword the commits into their final form
     before the first push.
@@ -86,14 +86,15 @@ keeps. Then follow every case that matches the settings:
     before the first push.
   - After the first push, each review fix is a new commit whose
     message states its why.
-  - A conflict, or a pushed commit that fails the repo's checks, needs
-    a rebase and a force-push to fix, so stop and ask the user.
+  - Stop and ask the user on a conflict or on a pushed commit that
+    fails the repo's checks: fixing either needs a rebase and a
+    force-push.
 - **More than one method allowed:** follow the method the repository
   states, such as in its contributing guide or PR template. Otherwise
   write text that stays correct under every allowed method: give each
   commit a message that stands alone, and write the PR title and body
-  as for a `PR_BODY` squash. When rebase is allowed, stop and ask on a
-  conflict.
+  as for a `PR_BODY` squash. When rebase is among the allowed methods,
+  also follow the Rebase case.
 
 ## Detect repo template
 
@@ -305,8 +306,8 @@ it already uses `PULL_REQUEST_TEMPLATE.md` for other GitHub files.
 4. Compose the three blocks; surface non-obvious choices.
 5. Open as a draft with `Closes #<N>`; capture the URL.
 6. Assign the PR.
-7. Watch until green; fix failures; resolve conflicts as the Merge
-   method section directs; then watch again.
+7. Watch until green; fix failures and resolve conflicts, stopping
+   where the Merge method section says to; then watch again.
 8. Iterating later → check the live title and body for edits, then
    regenerate the whole body and retitle if needed. Watch again after
    the push.
