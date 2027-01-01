@@ -48,8 +48,10 @@ Read the merge settings before composing:
 gh api repos/:owner/:repo --jq '{allow_squash_merge, allow_merge_commit, allow_rebase_merge, squash_merge_commit_title, squash_merge_commit_message, merge_commit_title, merge_commit_message}'
 ```
 
-Follow every case below that matches the settings. When proposing the
-PR, name the allowed methods and the text each one keeps.
+Follow every case below whose method the repo allows and, for a
+squash, whose message setting matches. When the repo allows more than
+one method, the last case decides which cases apply. When proposing
+the PR, name the allowed methods and the text each one keeps.
 
 - **Squash, any message setting:** the squash commit's subject is the
   PR title. With `squash_merge_commit_title: COMMIT_OR_PR_TITLE`, a
@@ -57,7 +59,7 @@ PR, name the allowed methods and the text each one keeps.
   and the commit subjects to the repo's commit-subject convention.
 - **Squash, `squash_merge_commit_message: PR_BODY`:** the PR body
   becomes the commit body, and GitHub drops the branch's commit
-  messages.
+  messages except their `Co-authored-by:` trailers.
   - The body states why, holds no separate commit-message or
     squash-message section, and ends with any attribution line the
     session's instructions require. GitHub appends the commits'
@@ -65,8 +67,8 @@ PR, name the allowed methods and the text each one keeps.
   - Each review fix is a new commit.
   - Resolve a conflict by merging the base into the branch.
 - **Squash, `squash_merge_commit_message: COMMIT_MESSAGES`:** the
-  branch's commit messages become the squash body, so they carry the
-  why and any attribution trailers.
+  branch's commit messages become the squash body. Write them to carry
+  the why and any attribution trailers.
   - Each review fix is a new commit whose message states its why.
   - Resolve a conflict by merging the base into the branch.
 - **Merge commits:** every branch commit lands on the base branch.
@@ -94,7 +96,8 @@ PR, name the allowed methods and the text each one keeps.
   write text that stays correct under every allowed method: give each
   commit a message that stands alone, and write the PR title and body
   as for a `PR_BODY` squash. When rebase is among the allowed methods,
-  also follow the Rebase case.
+  also follow the Rebase case: its stop-and-ask on a conflict replaces
+  merging the base.
 
 ## Detect repo template
 
@@ -166,9 +169,8 @@ Push the branch, then open with the PR-create tool
 
 - `title` — imperative subject that names the outcome and parses on
   first read.
-- `body` — the blocks above, then `Closes #<N>`, then, when the merge
-  keeps the body, any attribution line the session's instructions
-  require.
+- `body` — the blocks above, then `Closes #<N>`, then any attribution
+  line the session's instructions require.
 - `head`, `base` — this branch and the repo's default branch; neither
   is inferred.
 - `draft: true` — the `require-draft-pr` hook blocks the MCP call
