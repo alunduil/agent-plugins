@@ -1,13 +1,14 @@
 ---
 name: create-pr
-description: Open a GitHub PR with a tight body — why this change, what'll surprise the reviewer, how we know it's correct — or add a pull_request_template to a repo. Use when asked to open, create, or draft a pull request, compose or regenerate a PR description, or scaffold a repo's PR template. Composes the Summary/Gotchas/Verification structure, detects an existing template first, and watches the PR until its checks pass and it merges cleanly.
+description: Open a GitHub PR with a tight body — why this change, what'll surprise the reviewer, how we know it's correct — or add a pull_request_template to a repo. Use when asked to open, create, or draft a pull request, compose or regenerate a PR description, or scaffold a repo's PR template. Follows the repo's merge method, composes the Summary/Gotchas/Verification structure, detects an existing template, and watches the PR until its checks pass and it merges cleanly.
 ---
 
 # Create PR
 
-Compose before opening. The body is the squash-merge commit
-context — write it for the reviewer first, the future reader of
-`git log` second.
+Compose before opening. The repo's merge settings decide which text
+`git log` keeps: the PR title and body, the branch's commit messages,
+or both. Write that text for the reviewer first and the future
+reader of `git log` second.
 
 ## GitHub API budget
 
@@ -38,6 +39,65 @@ gh api repos/:owner/:repo/pulls/<N> --jq '{title, body}'
 - Existing PR for the branch → iterate on it.
 - Find the issue this resolves (branch name, commit trailers, the
   task). A PR that closes one carries `Closes #<N>` in the body.
+
+## Merge method
+
+Read the merge settings before composing:
+
+```bash
+gh api repos/:owner/:repo --jq '{allow_squash_merge, allow_merge_commit, allow_rebase_merge, squash_merge_commit_title, squash_merge_commit_message, merge_commit_title, merge_commit_message}'
+```
+
+Follow every case below whose method the repo allows. For a squash,
+follow only the cases whose message setting matches. When the repo
+allows more than one method, the **More than one method allowed**
+case decides which cases apply and wins where those cases differ.
+When proposing the PR, name the allowed methods and the text each one
+keeps.
+
+- **Squash, any message setting:** the squash commit's subject is the
+  PR title, a space, and the PR number as `(#<N>)`. With
+  `squash_merge_commit_title: COMMIT_OR_PR_TITLE`, a one-commit PR uses
+  its commit's subject in place of the PR title. Write the PR title and the commit
+  subjects to the repo's commit-subject convention.
+- **Squash, `squash_merge_commit_message: PR_BODY`:** the PR body
+  becomes the squash commit's body, and GitHub drops the branch's
+  commit messages except their `Co-authored-by:` trailers.
+  - The body states why and holds no separate commit-message or
+    squash-message section.
+  - Each review fix is a new commit.
+  - Resolve a conflict by merging the base into the branch.
+- **Squash, `squash_merge_commit_message: COMMIT_MESSAGES`:** the
+  branch's commit messages become the squash commit's body. Write them
+  to carry the why and any attribution trailers.
+  - Each review fix is a new commit whose message states its why.
+  - Resolve a conflict by merging the base into the branch.
+- **Merge commits or rebase:** every branch commit lands on the base
+  branch.
+  - Give each commit a message that stands alone.
+  - Combine, reorder, and reword the commits into their final form
+    before the first push.
+  - After the first push, each review fix is a new commit whose
+    message states its why.
+- **Merge commits:**
+  - When `merge_commit_title` or `merge_commit_message` is
+    `PR_TITLE`, the merge commit keeps the PR title: write it to the
+    repo's commit-subject convention.
+  - When `merge_commit_message` is `PR_BODY`, the merge commit keeps
+    the PR body: write it as for a `PR_BODY` squash.
+  - Resolve a conflict by merging the base into the branch.
+- **Rebase:**
+  - Make each commit pass the repo's checks.
+  - Stop and ask the user on a conflict or on a pushed commit that
+    fails the repo's checks: fixing either needs a rebase and a
+    force-push.
+- **More than one method allowed:** when the repo states a method,
+  such as in its contributing guide or PR template, follow only that
+  method's cases. Otherwise, where the allowed methods' cases differ:
+  - Write the PR title and body as for a `PR_BODY` squash.
+  - When rebase is allowed, stop and ask on a conflict in place of
+    merging the base, and on a pushed commit that fails the repo's
+    checks in place of pushing a fix.
 
 ## Detect repo template
 
@@ -135,7 +195,8 @@ Push the branch, then open with the PR-create tool
 
 - `title` — imperative subject that names the outcome and parses on
   first read.
-- `body` — the blocks above, ending with `Closes #<N>`.
+- `body` — the blocks above, then `Closes #<N>`, then any attribution
+  line the session's instructions require.
 - `head`, `base` — this branch and the repo's default branch; neither
   is inferred.
 - `draft: true` — the `require-draft-pr` hook blocks the MCP call
@@ -204,8 +265,10 @@ Act on the result the loop prints:
   head means workflows didn't fire: find out why before calling it
   green. A repo whose checks all run outside GitHub Actions never
   settles; read its checks directly. Fix any red check as below.
-- **`conflict`** → `git fetch origin` and `git merge origin/<base>`
-  into the branch, resolve, run the repo's sensors, push, watch again.
+- **`conflict`** → follow the Merge method section's conflict rule.
+  To merge the base, run `git fetch origin` and `git merge
+  origin/<base>` on the branch, fix the conflicting files, run the
+  repo's sensors, push, and watch again.
 - **`closed`** → end the watch.
 - **`timed out`** → stop and ask.
 
@@ -228,8 +291,9 @@ Fix a red check:
 - Stop and ask when the same check fails three times or the fix needs
   a decision.
 
-Every fix lands as a new commit on a normal push. The watch ends at
-green, reported in one line; the user marks the PR ready and merges it.
+Every fix lands as a new commit on a normal push, except where the
+Merge method section says to stop and ask. The watch ends at green,
+reported in one line; the user marks the PR ready and merges it.
 
 ## Scaffold a repo template
 
@@ -269,11 +333,13 @@ it already uses `PULL_REQUEST_TEMPLATE.md` for other GitHub files.
 ## Procedure
 
 1. Pre-flight: existing PR? what's in `main..HEAD`? which issue closes?
-2. Detect a repo template; fill it, else use the standard structure.
-3. Compose the three blocks; surface non-obvious choices.
-4. Open as a draft with `Closes #<N>`; capture the URL.
-5. Assign the PR.
-6. Watch until green; fix failures and conflicts, then watch again.
-7. Iterating later → check the live title and body for edits, then
+2. Read the merge settings; note which text the merge keeps.
+3. Detect a repo template; fill it, else use the standard structure.
+4. Compose the three blocks; surface non-obvious choices.
+5. Open as a draft with `Closes #<N>`; capture the URL.
+6. Assign the PR.
+7. Watch until green; fix failures and resolve conflicts, stopping
+   where the Merge method section says to; then watch again.
+8. Iterating later → check the live title and body for edits, then
    regenerate the whole body and retitle if needed. Watch again after
    the push.
