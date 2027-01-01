@@ -129,8 +129,8 @@ date.
   question, once *Reflect on the result* has it:
   `Scored 0.8 on 2026-11-30: <reason>.`
 - Each `Scored` or `Rescored` line is the score for the month of its
-  date, and plan-milestone's velocity check reads the latest one, so
-  leave every `Scored` and `Rescored` line unchanged once written. A
+  date, so leave every `Scored` and `Rescored` line unchanged once
+  written. plan-milestone's velocity check reads the latest one. A
   carried milestone's later grade adds a line below the earlier ones
   with the new due date: `Rescored 0.9 on 2026-12-31.` Each later month
   adds another.
@@ -171,9 +171,9 @@ before *Write the scores*:
   stays as measured.
 - **Committed at 1.0:** no reflection.
 
-For an aspirational objective, keep each key result below 1.0 in the
-canonical milestone until it reaches 1.0, so the objective's milestones
-stay open and the objective carries into the next month. For a committed
+For an aspirational objective, keep each of the canonical milestone's
+key results until it reaches 1.0, so the objective's milestones stay
+open and the objective carries into the next month. For a committed
 objective, ask the user whether to keep or drop each of the canonical
 milestone's key results below 1.0. A kept one also holds the objective's
 milestones open and carries the objective into the next month. Mark a
