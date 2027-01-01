@@ -1,0 +1,4 @@
+config:
+  # An eval prompt or grader body goes to the model verbatim, so it starts
+  # with its text instead of a heading.
+  MD041: false
