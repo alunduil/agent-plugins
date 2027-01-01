@@ -93,8 +93,7 @@ keeps.
     force-push.
 - **More than one method allowed:** when the repo states a method,
   such as in its contributing guide or PR template, follow only that
-  method's cases. Otherwise follow every allowed method's case, with
-  these rules where the cases differ:
+  method's cases. Otherwise, where the allowed methods' cases differ:
   - Write the PR title and body as for a `PR_BODY` squash.
   - When rebase is allowed, stop and ask on a conflict in place of
     merging the base.
