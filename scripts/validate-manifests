@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Usage: validate-manifests MANIFEST...
+#
+# Runs `claude plugin validate` on each manifest and fails on any error
+# or warning except "No version specified". Each plugin leaves out
+# `version` so Claude Code versions it by the commit SHA, and
+# `claude plugin validate --strict` fails that with no setting to allow
+# it.
+set -euo pipefail
+
+status=0
+for manifest; do
+  if ! report=$(claude plugin validate --json "$manifest"); then
+    claude plugin validate "$manifest" >&2 || true
+    status=1
+    continue
+  fi
+  warnings=$(jq -r '
+    [.manifest, .contents[]?] | .[].warnings[]?
+    | select(.message | startswith("No version specified") | not)
+    | "\(.path): \(.message)"' <<<"$report")
+  if [[ -n $warnings ]]; then
+    printf '%s:\n%s\n' "$manifest" "$warnings" >&2
+    status=1
+  fi
+done
+
+exit "$status"

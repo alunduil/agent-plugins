@@ -93,7 +93,7 @@ flat namespace, so names follow these rules:
 
 ```text
 prek run --all-files
-bats --recursive plugins/*/tests
+bats --recursive plugins/*/tests scripts
 scripts/check-version-bumps
 ```
 

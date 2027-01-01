@@ -1,6 +1,5 @@
 {
   "name": "prek",
-  "version": "0.2.0",
   "description": "Run a repo's prek hooks on each file Claude edits, so lint failures surface at once.",
   "author": {
     "name": "Alex Brandt",

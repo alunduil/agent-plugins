@@ -1,6 +1,5 @@
 {
   "name": "alunduil-workflow",
-  "version": "0.2.0",
   "description": "alunduil's own workflow conventions: GitHub milestones run as monthly objectives and key results (OKRs), Claude's PRs stay drafts until alunduil marks them ready, and Claude's GitHub MCP writes stay in alunduil's own repositories.",
   "author": {
     "name": "Alex Brandt",

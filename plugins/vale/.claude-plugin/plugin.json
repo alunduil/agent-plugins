@@ -1,6 +1,5 @@
 {
   "name": "vale",
-  "version": "0.2.0",
   "description": "Configure Vale prose linting and clear a repo's Vale findings.",
   "author": {
     "name": "Alex Brandt",

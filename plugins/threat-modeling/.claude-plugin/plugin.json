@@ -1,6 +1,5 @@
 {
   "name": "threat-modeling",
-  "version": "0.2.0",
   "description": "Draw data flow diagrams and model their threats with STRIDE.",
   "author": {
     "name": "Alex Brandt",

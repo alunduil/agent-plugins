@@ -1,6 +1,5 @@
 {
   "name": "refactoring",
-  "version": "0.2.0",
   "description": "Refactor a branch's changed code and prose, or named files, with Fowler's catalogue, repeating until a pass finds nothing to change.",
   "author": {
     "name": "Alex Brandt",
