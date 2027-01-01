@@ -84,7 +84,8 @@ of "today". The issue is read later, from another context.
 
 Logs, trial results, long quotes, and other evidence a reader needs
 only to check a claim go in a `<details>` block under the sentence
-that cites the evidence. The rule holds inside a template's fields
+that cites the evidence, indented when that sentence is in a bullet.
+The rule holds inside a template's fields
 too. The `<summary>` names what the block holds.
 
 ```markdown
