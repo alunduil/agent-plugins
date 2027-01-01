@@ -1,0 +1,15 @@
+Stop alloy dropping TrueNAS's syslog connection
+
+Loki and alloy's container log show two ways the truenas_syslog
+listener drops syslog-ng's TCP connection:
+
+- Every night at about 00:00:07 TrueNAS sends a message of 8.7-13 KB.
+  alloy rejects anything over the 8192-byte default
+  max_message_length, loses that message, and closes the connection.
+- The 120s default idle_timeout closed the connection about 33 times
+  a day after quiet spells. A write that races the close fails with
+  a broken pipe.
+
+Raise max_message_length to 65536 and idle_timeout to 1h. Both ends
+run on the NAS, so holding a dead connection for an hour costs
+nothing.

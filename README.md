@@ -94,6 +94,18 @@ prek run --all-files
 bats --recursive plugins/*/tests
 ```
 
+A plugin's `evals/` directory holds `claude plugin eval` cases that run
+a skill on fixture files and grade the result. CI doesn't run them,
+because each run spends Claude usage. Run a plugin's cases with:
+
+```text
+claude plugin eval plugins/<plugin> --scaffold --ablation none --judge-model sonnet --allow-tools Bash Edit Write Agent
+```
+
+`--scaffold` runs each case's `scaffold.sh`, which builds the case's
+fixture repository. The default judge model, haiku, fails the passing
+fixtures of the `review-prose` graders that read a file.
+
 `.claude/settings.json` enables every plugin in this repo from the
 published `alunduil` marketplace. Claude Code does not load a plugin
 that only project settings enable until you install it. Add the
