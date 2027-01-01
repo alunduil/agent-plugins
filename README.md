@@ -94,6 +94,7 @@ pins. These commands run the checks CI runs:
 ```text
 prek run --all-files
 bats --recursive plugins/*/tests
+scripts/check-version-bumps
 ```
 
 `.claude/settings.json` enables every plugin in this repo from the
@@ -110,3 +111,8 @@ claude plugin install <plugin>@alunduil --scope project
 Each plugin has two manifests with the same metadata:
 `.claude-plugin/plugin.json` for Claude Code and `plugin.json` for
 [Agent Plugins](https://agent-plugins.org). Edit both.
+
+Only `.claude-plugin/plugin.json` sets `version`. Claude Code
+reinstalls a plugin only when that string changes, so a PR that
+changes any file under `plugins/<plugin>/` raises that plugin's
+version. `scripts/check-version-bumps` fails the PR when it doesn't.
