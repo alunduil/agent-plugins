@@ -27,8 +27,8 @@ want:
   starting it and finishes its PR with `refactor` and `review-prose`
   where those are installed. `create-pr` opens a draft PR with a short
   Summary/Gotchas/Verification body and follows the repo's merge
-  method for the PR text, commits, and conflicts. `review-pr` reviews
-  a diff for what the repo's linters can't check.
+  method for the PR title and body, commit messages, and conflicts.
+  `review-pr` reviews a diff for what the repo's linters can't check.
 - `alunduil-workflow`: alunduil's own conventions, such as running
   GitHub milestones as monthly objectives and key results (OKRs).
   `plan-milestone` plans each month's objectives, assigns their issues,
