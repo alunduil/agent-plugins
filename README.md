@@ -30,12 +30,14 @@ want:
   what the repo's linters can't check.
 - `alunduil-workflow`: alunduil's own conventions, such as running
   GitHub milestones as monthly objectives and key results (OKRs).
-  `plan-milestone` writes, assigns, and closes them; `score-milestone`
-  scores each key result against the check it names. The
-  `require-draft-pr` hook keeps Claude's PRs drafts until alunduil marks
-  them ready: it blocks a GitHub MCP call that opens a PR as ready or
-  marks one ready. The `require-allowed-owner` hook blocks a GitHub MCP
-  write to a repository outside alunduil's account and organizations.
+  `plan-milestone` plans each month's objectives, assigns their issues,
+  and closes their milestones; `score-milestone` checks in on their key
+  results weekly and, at month end, grades each key result against the
+  check it names. The `require-draft-pr` hook keeps Claude's PRs drafts
+  until alunduil marks them ready: it blocks a GitHub MCP call that
+  opens a PR as ready or marks one ready. The `require-allowed-owner`
+  hook blocks a GitHub MCP write to a repository outside alunduil's
+  account and organizations.
 - `docs`: `write-readme`, `write-contributing`, `write-adr`,
   `write-changelog`, and `write-docs` audit and write each kind of
   project document; `write-technical-prose` sets the register they

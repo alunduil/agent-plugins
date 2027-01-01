@@ -1,134 +1,192 @@
 ---
 name: score-milestone
-description: Score a `YYYY-MM` GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Runs weekly to track progress, and after the due date to score the objective. Use when asked to score, grade, or review a milestone, check progress on its key results, or record a month-end result.
+description: Score a monthly OKR GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Use when asked to score or grade a milestone or a month's OKRs, review OKR progress, run the weekly check-in, pick the issues to work on next, or record a month-end result.
 ---
 
 # Score milestone
 
-A milestone titled `YYYY-MM: <objective>` holds one objective. Its
-description lists the key results that measure it:
+A milestone titled `YYYY-MMT: <objective>` holds one objective. `T` is
+its type: `C` for committed, `U` for aspirational. A title with no
+letter is committed. The milestone's description lists the key results
+that measure the objective, each ending with its latest score and ticked
+when that score is 1.0:
 
 ```markdown
-Type: committed | aspirational
-
 As measured by:
 
-- [ ] <key result> — <kind>
-- [x] <key result> — <kind>, 1.0
+- [ ] <measure> rises from <baseline> to <target>. — 0.4
+- [x] <measure> falls from <baseline> to <target>. — 1.0
 ```
 
-Treat a milestone with no `Type:` line as committed.
+A key result ending `— deliverable` or `— observation` keeps that suffix; append
+the score after it: `— deliverable, 1.0`. A key result the user
+drops at grading is marked `dropped`, as in `— 0.4, dropped`, per
+*Reflect on the result*. It keeps its score, and check-ins and later
+grades skip it.
 
-Each key result is an output or an observable state, scored 0.0–1.0.
-Issues are the work that moves a key result. Score every key result
-from its own check, whatever state its issues are in.
+Issues are the work that moves a key result. Score every key result,
+except those marked `dropped`, from its own check, whatever state its
+issues are in.
+
+Read [plan-milestone's SOURCES.md](../plan-milestone/SOURCES.md)
+before changing a rule; it gives each rule's source, or the reason it
+departs from Google's OKR guidance.
 
 ## Find the milestones
 
-The user gives a milestone URL or title. Search for a title across
-the repositories owned by `alunduil`, `dungeon-studio`, and
-`qua-world`.
+Find milestones with the functions in
+[plan-milestone's *Operations*](../plan-milestone/SKILL.md#operations):
 
-- List an owner's repositories: `gh api --paginate
-  "users/<owner>/repos?per_page=100&type=owner"`. Skip archived
-  repositories and those with issues disabled.
-- List a repository's milestones: `gh api --paginate
-  "repos/<owner>/<repo>/milestones?state=all&per_page=100"`.
+- **A URL or title the user gives:** search `inbox_milestones all`;
+  a title matches the canonical milestone and its supporting ones.
+- **A weekly check-in or month-end grade with no milestone named:**
+  take every milestone in `inbox_milestones open` titled with the
+  month being checked in on or graded: the canonical milestones and
+  their supporting ones.
 
 A description starting `Supports: <URL>` marks a supporting milestone,
-and the URL names its canonical milestone. Score the canonical
-milestone. Its supporting milestones share its title and name it in
-their `Supports:` line.
+and the URL names its canonical milestone. The canonical milestone's
+key results grade the objective. Its supporting milestones share its
+title and hold key results for their own repository's contribution;
+score those too, but leave them out of the objective's score.
 
 ## Gather evidence
 
-For each key result, run or read the check it names:
+For each key result, run or read the check that its sentence and the
+milestone's `Grading:` line name:
 
 - **Command:** run it. Cite the command and the relevant output.
-- **Observable state:** query it live: a repository setting, a
-  workflow run, a deployed page, a released version. Cite the query
+- **Observable state:** query it live, such as a repository setting,
+  a workflow run, a deployed page, or a released version. Cite the query
   and the response.
 - **Count:** enumerate every item counted, across repositories when
   the key result spans them. Cite the list and the fraction.
 
-Issues and pull requests in the milestone show where to look, but
-never count as evidence. When an issue has closed and its key
-result's check still fails, the check decides the score.
+Issues and pull requests in the milestone show where to look.
 
-When a check can't be run (no access, ambiguous wording, an event
-still pending), say so and propose no score for that key result.
+When a check can't be run (no access, ambiguous wording), say so,
+leave that key result unscored, and ask the user to settle it.
 
-Before the due date, flag a committed objective that can no longer
-credibly reach 1.0, with the key results holding it back. The user
-decides then whether other work moves to deliver it.
+## Check in weekly
+
+Each week before the milestone's due date (`due_on`), run a
+check-in. It writes nothing to the milestone. For each objective,
+report:
+
+- Each key result's measure now, against its baseline and target.
+- Each key result's confidence: green on track, yellow at risk, red
+  off track. For yellow or red, name what blocks it.
+- What changed in the last seven days: the milestone's issues closed
+  and pull requests merged.
+- Each open issue the [Inbox project](https://github.com/users/alunduil/projects/3)
+  board hides:
+  - one whose board status is Closed while the issue is open;
+  - one blocked by an issue in neither its objective's milestones nor
+    an earlier-ranked milestone, unless the canonical milestone's
+    `Exceptions:` records that blocker. The Blocked column misses
+    these because it ignores milestones.
+
+  For a Closed status, propose setting the board status to match the
+  open issue. For a blocked issue, propose the fix that
+  [plan-milestone's *Blockers*](../plan-milestone/SKILL.md#blockers)
+  gives for that blocker's case.
+
+Then name the issues to work first this week: the open, unblocked
+issues of the highest-ranked objective that has any. An earlier title
+month ranks higher, and within a month committed objectives rank above
+aspirational ones, then by title, per [plan-milestone](../plan-milestone/SKILL.md).
+
+When a check-in finds that a committed objective will not reach 1.0
+at the current pace, flag it and name the key results short of target.
+Give the user the options: move other work to deliver it, or accept
+the miss and its postmortem.
 
 ## Propose scores
 
+Run *Propose scores* and *Grade the objective* on or after the due
+date.
+
 - Score each key result from its evidence. Use the partial-credit
-  rule the key result states; otherwise score the fraction of its
-  target reached: 9 of 12 repositories scores 0.75.
+  rule the milestone states; otherwise score the share of the
+  distance covered from baseline to target, held to 0.0–1.0. For
+  example, a key result from 0 to 12 repositories that reaches 9
+  scores 0.75.
 - Tick a key result that scores 1.0, and untick any other. Rescore
   ticked key results too, because a passing check can start failing.
-- Replace an existing score. Leave each key result's text and kind
-  unchanged.
+- End each key result with its new score, replacing any earlier one;
+  a key result marked `dropped` keeps its score and mark.
+  Leave each key result's text unchanged.
 
-## After the due date
+## Grade the objective
 
-The due date is the milestone's `due_on`. Once it has passed:
-
-- A key result whose event didn't happen in its window scores as
-  measured, usually 0.0.
-- The objective's score is the mean of all its key results to one
-  decimal, appended to the description: `Scored 0.8.`
-  Write it only once every key result has a score. Ask the user to
-  settle any key result whose check couldn't be run.
-- A committed objective below 1.0 adds its postmortem's one-line
-  reason: `Scored 0.8: <reason>.`
-- Replace an existing `Scored` line.
+- A key result whose measure hasn't moved from its baseline scores
+  0.0.
+- The objective's score is the mean of its key results' scores, to one
+  decimal, appended to the description as a line dated with the
+  milestone's due date: `Scored 0.8 on 2026-11-30.` Draft it only once
+  every key result has a score.
+- For a committed objective below 1.0, end the latest `Scored` or
+  `Rescored` line with the postmortem's answer to the obstacles
+  question, once *Reflect on the result* has it:
+  `Scored 0.8 on 2026-11-30: <reason>.`
+- Each `Scored` or `Rescored` line is the score for the month of its
+  date, so leave every `Scored` and `Rescored` line unchanged once
+  written. plan-milestone's velocity check reads the latest one. A
+  carried milestone's later grade adds a line below the earlier ones
+  with the new due date: `Rescored 0.9 on 2026-12-31.` Each later month
+  adds another.
 
 Later months are planned from these scores, so record each as
-measured, without rounding up. Show the user how to read the
-objective's score for its type:
+measured. Show the user how to read the objective's score for its
+type:
 
-- **Committed:** 1.0 is expected, and anything lower is a miss.
+- **Committed:** 1.0 is expected and reads green; anything lower is a
+  miss and reads red.
 - **Aspirational:** expect an average around 0.7, with high variance.
-  Judge the score against the month's other aspirational objectives.
-
-Either type reads on the same colour scale: 0.7–1.0 is green, 0.4–0.6
-yellow, and 0.0–0.3 red.
+  0.7–1.0 is green, 0.4–0.6 yellow, and 0.0–0.3 red.
 
 ## Reflect on the result
 
-After scoring the objective, with the user:
+Run these with the user after proposing the objective's score and
+before *Write the scores*:
 
-1. For a committed objective below 1.0, hold a postmortem: what kept
-   it from 1.0, and what would make 1.0 reliable next time. It
-   improves planning and assigns no blame. Its answer is the
-   `Scored` line's reason.
-2. Ask the four reflection questions from Doerr's OKR course:
-   - Did we accomplish the objective?
-   - If not, what obstacles did we face?
-   - If we could rewrite a key result we achieved in full, what
-     would we change?
-   - What have we learned that might change our approach next month?
-3. Offer a self-assessment: the user's judgement of the score, such
-   as a 0.6 against unexpected obstacles. Record it on its own line
-   after the `Scored` line, `Self-assessment: <note>.`, so the
-   measured score stays as measured.
-4. Keep every aspirational key result below 1.0 on the list until it
-   reaches 1.0. Settle with the user whether its milestone stays open
-   or a later milestone restates it. Ask the user about a committed
-   objective's key results below 1.0.
+- **Committed below 1.0:** hold a postmortem. Write it to improve
+  planning, and assign no blame. From evidence, draft an answer to
+  each of the four questions in
+  [Ending the OKR Cycle](https://www.whatmatters.com/okrs-explained/grading-okrs),
+  then confirm the answers with the user:
+  - Did we accomplish the objective?
+  - If not, what obstacles did we face? Trace each to its cause:
+    the issue, board status, blocker, or decision that held the
+    work.
+  - If we could rewrite a key result we achieved in full, what
+    would we change?
+  - What have we learned that might change our approach next month?
+
+  File an issue for each change the answers name, with the
+  `create-issue` skill.
+- **Aspirational:** offer a self-assessment: the user's judgement of
+  the score, such as "a 0.6 is a strong result given unexpected
+  obstacles". Record it on its own line after the latest `Scored` or
+  `Rescored` line, `Self-assessment: <note>.`, so the measured score
+  stays as measured.
+- **Committed at 1.0:** no reflection.
+
+For an aspirational objective, keep each of the canonical milestone's
+key results until that key result reaches 1.0, so the objective's
+milestones stay open and the objective carries into the next month. For
+a committed objective, ask the user whether to keep or drop each of the
+canonical milestone's key results below 1.0. A kept one also holds the
+objective's milestones open and carries the objective into the next
+month. Mark a dropped one by appending `, dropped` to its score, as in
+`— 0.4, dropped`; it no longer holds the objective's milestones open.
 
 ## Write the scores
 
-Write nothing until the user confirms the drafts.
-
 1. Draft the canonical milestone's new description, then each
-   supporting milestone's. A supporting milestone copies key results
-   word for word, so match them on their text without the trailing
-   `— <kind>`. Copy each matched key result's tick and score, and the
-   `Scored` and `Self-assessment` lines.
+   supporting milestone's from its own key results. Copy the
+   canonical `Scored`, `Rescored`, and `Self-assessment` lines to
+   each supporting milestone.
 2. Show each draft with its title and URL, and per key result the
    proposed score, the previous score, and the evidence. Wait for a
    yes.
