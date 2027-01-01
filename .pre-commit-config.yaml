@@ -35,11 +35,10 @@ repos:
         pass_filenames: false
         files: ^\.github/
 
-      # `claude` comes from mise.toml, and `claude plugin validate` takes one
-      # path per call.
+      # `claude` comes from mise.toml.
       - id: claude-plugin-validate
         name: claude-plugin-validate
-        entry: bash -c 'for f; do claude plugin validate --strict "$f" || exit; done' --
+        entry: scripts/validate-manifests
         language: system
         files: ^(\.claude-plugin/marketplace|plugins/[^/]+/\.claude-plugin/plugin)\.json$
 

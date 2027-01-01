@@ -1,7 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "renovate",
-  "version": "0.1.0",
   "description": "Configure Renovate so dependency updates don't silently stall.",
   "author": {
     "name": "Alex Brandt",

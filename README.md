@@ -89,12 +89,12 @@ flat namespace, so names follow these rules:
 
 ## Develop
 
-`mise install` installs the `prek` and `claude` versions `mise.toml`
-pins. These commands run the checks CI runs:
+`mise install` installs the `prek`, `bats`, and `claude` versions
+`mise.toml` pins. These commands run the checks CI runs:
 
 ```text
 prek run --all-files
-bats --recursive plugins/*/tests
+bats --recursive plugins/*/tests scripts
 ```
 
 `.claude/settings.json` enables every plugin in this repo from the
@@ -108,6 +108,11 @@ claude plugin marketplace add alunduil/agent-plugins
 claude plugin install <plugin>@alunduil --scope project
 ```
 
-Each plugin has two manifests with the same metadata:
-`.claude-plugin/plugin.json` for Claude Code and `plugin.json` for
-[Agent Plugins](https://agent-plugins.org). Edit both.
+Each plugin has two manifests: `.claude-plugin/plugin.json` for
+Claude Code and a top-level `plugin.json` for
+[Agent Plugins](https://agent-plugins.org). Only the top-level
+`plugin.json` sets `$schema`. Keep every other field identical in both.
+
+Neither manifest sets `version`. Claude Code then versions each plugin
+by a commit SHA, so `claude plugin update` installs every merged
+change with no version to bump.
