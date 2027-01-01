@@ -95,7 +95,6 @@ keeps.
   such as in its contributing guide or PR template, follow only that
   method's cases. Otherwise follow every allowed method's case, with
   these rules where the cases differ:
-  - Give each commit a message that stands alone.
   - Write the PR title and body as for a `PR_BODY` squash.
   - When rebase is allowed, stop and ask on a conflict in place of
     merging the base.
