@@ -53,10 +53,11 @@ Absent → use the structure below.
 
 ## Body structure (no template)
 
-Three short blocks. A reviewer should grasp all three in one read; a
-block whose visible text, outside any collapsed `<details>` block,
-runs past a few lines is carrying detail the diff already shows, or,
-in Verification, detail that belongs in a `<details>` block.
+Three short blocks. A reviewer should grasp all three in one read.
+Count only visible text: text inside a collapsed `<details>` block
+doesn't count. A block past a few lines is carrying detail the diff
+already shows or, in Verification, detail that belongs in a
+`<details>` block.
 
 - **Summary** — *why this change.* Prose, 1-2 sentences leading with
   the user-visible outcome ("X now works"), not the diff ("set Y to
@@ -84,7 +85,7 @@ in Verification, detail that belongs in a `<details>` block.
 
 Trial results, logs, long command output, and other detail a reviewer
 reads only to check a result go in a `<details>` block. Indent the
-block under the bullet that states that check's result: in
+block under the bullet that states the result it supports: in
 Verification, or in the template section that lists checks. The
 `<summary>` names what the block holds. Summary and Gotchas stay fully
 visible.

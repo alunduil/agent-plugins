@@ -82,10 +82,10 @@ of "today". The issue is read later, from another context.
 
 ## Collapsed evidence
 
-Logs, trial results, long quotes, and other evidence a reader reads
+Logs, trial results, long quotes, and other evidence a reader needs
 only to check a claim go in a `<details>` block under the sentence
-that cites it, in a template's fields too. The `<summary>` names what
-the block holds:
+that cites the evidence. The rule holds inside a template's fields
+too. The `<summary>` names what the block holds:
 
 ```markdown
 The hook rejects the call with the error below.
