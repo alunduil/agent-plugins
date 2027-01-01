@@ -54,8 +54,8 @@ Absent → use the structure below.
 ## Body structure (no template)
 
 Three short blocks. A reviewer should grasp all three in one read; a
-block that runs past a few lines is carrying detail the diff already
-shows.
+block whose visible text runs past a few lines is carrying detail the
+diff already shows, or detail that belongs in a `<details>` block.
 
 - **Summary** — *why this change.* Prose, 1-2 sentences leading with
   the user-visible outcome ("X now works"), not the diff ("set Y to
@@ -79,13 +79,14 @@ shows.
   result in one line. Skip trivial steps. Omit the section when CI
   covers everything; unverified items go in Gotchas.
 
-Detail a reviewer may want but won't read in one pass, such as trial
+Detail a reviewer opens only to check a result, such as trial
 results, logs, and long command output, goes in a `<details>` block
 indented under the Verification bullet it supports. The `<summary>`
 names what the block holds. Summary and Gotchas stay fully visible.
 
 ```markdown
-- Ran the trial five times; every round flagged the comment.
+- Ran five rounds of the review-prose trial; every round flagged the
+  stale comment.
 
   <details>
   <summary>Per-round trial results</summary>
@@ -247,8 +248,8 @@ HTML-comment prompts the author fills in and deletes:
 ## Verification
 
 <!-- One bullet per material check beyond CI, past tense, with its
-     result in one line. Put logs and trial output in a <details>
-     block under the bullet.
+     result in one line. Put trial results, logs, and long command
+     output in a <details> block under the bullet.
      Delete this section if CI covers everything. -->
 
 -

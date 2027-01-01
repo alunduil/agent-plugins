@@ -80,7 +80,7 @@ Name every machine, repository, and date: a hostname in place of
 "this host", `owner/repo#N` in place of "here", `2026-11-14` in place
 of "today". The issue is read later, from another context.
 
-Evidence a reader may want but won't read in one pass, such as logs,
+Evidence a reader opens only to check a claim, such as logs,
 trial output, and long quotes, goes in a `<details>` block under the
 sentence that cites it. The `<summary>` names what the block holds:
 
