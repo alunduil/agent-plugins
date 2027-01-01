@@ -50,8 +50,8 @@ gh api repos/:owner/:repo --jq '{allow_squash_merge, allow_merge_commit, allow_r
 
 Follow every case below whose method the repo allows and, for a
 squash, whose message setting matches. When the repo allows more than
-one method, follow the last case as well; where it differs from
-another case, the last case wins. When proposing the PR, name the
+one method, the More than one method allowed case decides which of
+them apply and wins where they differ. When proposing the PR, name the
 allowed methods and the text each one keeps.
 
 - **Squash, any message setting:** the squash commit's subject is the
@@ -91,13 +91,14 @@ allowed methods and the text each one keeps.
   - Stop and ask the user on a conflict or on a pushed commit that
     fails the repo's checks: fixing either needs a rebase and a
     force-push.
-- **More than one method allowed:** follow the method the repository
-  states, such as in its contributing guide or PR template. Otherwise
-  write text that stays correct under every allowed method: give each
-  commit a message that stands alone, and write the PR title and body
-  as for a `PR_BODY` squash. When rebase is among the allowed methods,
-  also follow the Rebase case: its stop-and-ask on a conflict replaces
-  merging the base.
+- **More than one method allowed:** when the repository states a
+  method, such as in its contributing guide or PR template, follow
+  only that method's case. Otherwise follow every allowed method's
+  case, and write text that stays correct under all of them:
+  - Give each commit a message that stands alone.
+  - Write the PR title and body as for a `PR_BODY` squash.
+  - When rebase is allowed, stop and ask on a conflict in place of
+    merging the base.
 
 ## Detect repo template
 
