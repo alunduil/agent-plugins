@@ -97,7 +97,8 @@ keeps.
   method's cases. Otherwise, where the allowed methods' cases differ:
   - Write the PR title and body as for a `PR_BODY` squash.
   - When rebase is allowed, stop and ask on a conflict in place of
-    merging the base.
+    merging the base, and on a pushed commit that fails the repo's
+    checks in place of pushing a fix.
 
 ## Detect repo template
 
