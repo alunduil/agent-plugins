@@ -51,7 +51,7 @@ gh api repos/:owner/:repo --jq '{allow_squash_merge, allow_merge_commit, allow_r
 Follow every case below whose method the repo allows. For a squash,
 follow only the cases whose message setting matches. When the repo
 allows more than one method, the **More than one method allowed** case
-decides which of them apply and wins where they differ. When proposing
+decides which cases apply and wins where those cases differ. When proposing
 the PR, name the allowed methods and the text each one keeps.
 
 - **Squash, any message setting:** the squash commit's subject is the
@@ -61,9 +61,8 @@ the PR, name the allowed methods and the text each one keeps.
 - **Squash, `squash_merge_commit_message: PR_BODY`:** the PR body
   becomes the commit body, and GitHub drops the branch's commit
   messages except their `Co-authored-by:` trailers.
-  - The body states why, holds no separate commit-message or
-    squash-message section, and ends with any attribution line the
-    session's instructions require.
+  - The body states why and holds no separate commit-message or
+    squash-message section.
   - Each review fix is a new commit.
   - Resolve a conflict by merging the base into the branch.
 - **Squash, `squash_merge_commit_message: COMMIT_MESSAGES`:** the
