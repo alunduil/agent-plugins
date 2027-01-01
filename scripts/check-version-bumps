@@ -22,7 +22,7 @@ while read -r plugin; do
   [[ -n $old ]] || continue
   new=$(jq -r '.version // empty' "$manifest")
   highest=$(printf '%s\n%s\n' "$old" "$new" | sort -V | tail -n 1)
-  if [[ -z $new || $new == "$old" || $highest != "$new" ]]; then
+  if [[ $highest == "$old" ]]; then
     echo "$manifest: plugin changed; raise version above $old, the version on $ref (this branch has ${new:-no version})" >&2
     status=1
   fi
