@@ -1,0 +1,4 @@
+config:
+  # An eval prompt or grader body goes to the model verbatim, so a heading
+  # would become part of the model's input.
+  MD041: false
