@@ -80,6 +80,28 @@ Name every machine, repository, and date: a hostname in place of
 "this host", `owner/repo#N` in place of "here", `2026-11-14` in place
 of "today". The issue is read later, from another context.
 
+## Collapsed evidence
+
+Logs, trial results, long quotes, and other evidence a reader needs
+only to check a claim go in a `<details>` block under the sentence
+that cites the evidence, indented when that sentence is in a bullet.
+The rule holds inside a template's fields
+too. The `<summary>` names what the block holds.
+
+```markdown
+The hook rejects the call with the error below.
+
+<details>
+<summary>Hook error output</summary>
+
+...
+
+</details>
+```
+
+GitHub renders Markdown inside the block only when a blank line
+follows `</summary>`.
+
 ## Labels and milestones
 
 - Pick existing labels. If none fits, skip labels or raise the label

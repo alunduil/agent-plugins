@@ -53,9 +53,11 @@ Absent → use the structure below.
 
 ## Body structure (no template)
 
-Three short blocks. A reviewer should grasp all three in one read; a
-block that runs past a few lines is carrying detail the diff already
-shows.
+Three short blocks. A reviewer should grasp all three in one read.
+Any of the three that runs past a few lines is carrying detail the
+diff already shows, or Verification detail that belongs in a
+`<details>` block. Count only visible text: text inside a collapsed
+`<details>` block doesn't count.
 
 - **Summary** — *why this change.* Prose, 1-2 sentences leading with
   the user-visible outcome ("X now works"), not the diff ("set Y to
@@ -75,9 +77,33 @@ shows.
   Good: "Labeling pins `.../autolabeler@<sha>`, a subpath of the same
   action — not a typo."
 - **Verification** — *how we know it's correct.* A bullet per material
-  check beyond CI, past tense ("ran X, confirmed Y"). Skip trivial
-  steps. Omit the section when CI covers everything; unverified items
-  go in Gotchas.
+  check beyond CI, past tense ("ran X, confirmed Y"), stating its
+  result in one line. Skip trivial steps. Omit the section when CI
+  covers everything; unverified items go in Gotchas.
+
+## Collapsed detail
+
+Trial results, logs, long command output, and other detail a reviewer
+reads only to check a result go in a `<details>` block. Put the block
+under the line that states the result it supports, in Verification or
+in any template section, and indent it when that line is a bullet. The
+`<summary>` names what the block holds. Summary and Gotchas stay fully
+visible.
+
+```markdown
+- Ran five rounds of the review-prose trial; every round flagged the
+  stale comment.
+
+  <details>
+  <summary>Per-round trial results</summary>
+
+  ...
+
+  </details>
+```
+
+GitHub renders Markdown inside the block only when a blank line
+follows `</summary>`.
 
 ## House rules
 
@@ -227,7 +253,11 @@ HTML-comment prompts the author fills in and deletes:
 
 ## Verification
 
-<!-- One bullet per material check beyond CI, past tense.
+<!-- One bullet per material check beyond CI, past tense, with its
+     result in one line. Put trial results, logs, and long command
+     output in a <details> block indented under the bullet. Give the
+     block a <summary> naming its contents, and leave a blank line
+     after </summary>.
      Delete this section if CI covers everything. -->
 
 -
