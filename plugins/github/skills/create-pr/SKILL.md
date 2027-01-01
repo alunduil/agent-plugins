@@ -51,41 +51,45 @@ gh api repos/:owner/:repo --jq '{allow_squash_merge, allow_merge_commit, allow_r
 When proposing the PR, name the allowed methods and the text each one
 keeps. Then follow the case that matches the settings:
 
-- **Squash, `PR_TITLE` and `PR_BODY`:** the title and body become the
-  commit message, and the branch's commit messages are dropped.
-  - The title is the final commit subject and follows the repo's
-    commit-subject convention.
-  - The body is the commit body. It states why, holds no separate
-    commit-message or squash-message section, and ends with every
-    trailer that must survive the merge, such as AI attribution.
+- **Squash:** the squash commit's subject is the PR title, or, with
+  `squash_merge_commit_title` set to `COMMIT_OR_PR_TITLE`, a one-commit
+  PR's commit subject. Write both to the repo's commit-subject
+  convention.
+- **Squash, `PR_BODY`:** the body becomes the commit body, and the
+  branch's commit messages are dropped.
+  - The body states why, holds no separate commit-message or
+    squash-message section, and ends with any attribution line the
+    merge must keep. GitHub appends the commits' `Co-authored-by:`
+    trailers to the squash commit itself.
   - Each review fix is a new commit.
   - Resolve a conflict by merging the base into the branch.
 - **Squash, `COMMIT_MESSAGES`:** the branch's commit messages become
   the squash body, so they carry the why and the trailers.
-  - With `squash_merge_commit_title` set to `COMMIT_OR_PR_TITLE`, a
-    PR with one commit takes that commit's subject as the title.
   - Each review fix is a new commit whose message states its why.
   - Resolve a conflict by merging the base into the branch.
 - **Merge commits:** every branch commit lands on the base branch.
   - With `merge_commit_title` set to `PR_TITLE` and
     `merge_commit_message` set to `PR_BODY`, the merge commit also
-    keeps the PR title and body: write them as for the `PR_TITLE` and
-    `PR_BODY` squash.
+    keeps the PR title and body: write them as for a `PR_BODY` squash.
   - Give each commit a message that stands alone.
-  - Squash, reorder, and reword the commits into their final form
+  - Combine, reorder, and reword the commits into their final form
     before the first push.
   - After the push, each review fix is its own commit with its own why.
   - Resolve a conflict by merging the base into the branch.
 - **Rebase:** every commit lands on the base branch.
-  - Each commit stands alone and passes the repo's checks.
+  - Each commit has a message that stands alone and passes the repo's
+    checks.
+  - Combine, reorder, and reword the commits into their final form
+    before the first push.
+  - After the push, each review fix is its own commit with its own why.
   - A conflict needs a rebase and a force-push, so stop and ask the
     user.
 - **More than one method allowed:** follow the method the repository
   states, such as in its contributing guide or PR template. Otherwise
-  write text that stays correct under every allowed method: give each commit a
-  message that stands alone, and write the PR body as for the
-  `PR_TITLE` and `PR_BODY` squash. When rebase is allowed, stop and ask
-  on a conflict.
+  write text that stays correct under every allowed method: give each
+  commit a message that stands alone, and write the PR title and body
+  as for a `PR_BODY` squash. When rebase is allowed, stop and ask on a
+  conflict.
 
 ## Detect repo template
 
@@ -253,10 +257,9 @@ Fix a red check:
 - Stop and ask when the same check fails three times or the fix needs
   a decision.
 
-Every fix lands as a new commit on a normal push. When the merge
-keeps commit messages, the fix's message states its why. The watch
-ends at green, reported in one line; the user marks the PR ready and
-merges it.
+Every fix lands as a new commit on a normal push. The watch ends at
+green, reported in one line; the user marks the PR ready and merges
+it.
 
 ## Scaffold a repo template
 
