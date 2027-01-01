@@ -5,7 +5,7 @@
 set -euo pipefail
 
 variant="${1:?usage: build-repo.sh <short|long>}"
-fixtures="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/fixtures"
+fixtures="$(dirname "${BASH_SOURCE[0]}")/fixtures"
 target=terraform/alunduil/truenas_syslog.alloy.tftpl
 
 git init --quiet --initial-branch=main
