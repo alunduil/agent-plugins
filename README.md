@@ -113,5 +113,5 @@ Claude Code and a top-level `plugin.json` for
 `plugin.json` sets `$schema`. Keep every other field identical in both.
 
 Neither manifest sets `version`. Claude Code then versions each plugin
-by the commit SHA of its directory, so installs pick up every merged
+by a commit SHA, so `claude plugin update` installs every merged
 change with no version to bump.

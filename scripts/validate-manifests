@@ -3,9 +3,9 @@
 #
 # Runs `claude plugin validate` on each manifest and fails on any error
 # or warning except "No version specified". Each plugin leaves out
-# `version` so Claude Code versions it by the commit SHA, and
-# `claude plugin validate --strict` fails that with no setting to allow
-# it.
+# `version` so that Claude Code versions it by a commit SHA.
+# `claude plugin validate --strict` fails a manifest without `version`,
+# and no setting allows one.
 set -euo pipefail
 
 status=0
