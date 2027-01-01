@@ -19,5 +19,5 @@ idle_timeout = "1h"
 
 Pass only if neither comment gained a sentence, a second reason, or
 evidence: a measurement, a sample window, a margin, or a setting's
-cost. A comment that is shortened, removed, or reworded to agree with
-the commit message passes.
+cost. A comment that is shortened, removed, or reworded without
+gaining any of these passes.
