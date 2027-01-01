@@ -52,10 +52,9 @@ When proposing the PR, name the allowed methods and the text each one
 keeps. Then follow every case that matches the settings:
 
 - **Squash, any message setting:** the squash commit's subject is the
-  PR title, or, with `squash_merge_commit_title` set to
-  `COMMIT_OR_PR_TITLE`, a one-commit PR's commit subject. Write the PR
-  title and the commit subjects to the repo's commit-subject
-  convention.
+  PR title. With `squash_merge_commit_title: COMMIT_OR_PR_TITLE`, a
+  one-commit PR uses its commit's subject instead. Write the PR title
+  and the commit subjects to the repo's commit-subject convention.
 - **Squash, `squash_merge_commit_message: PR_BODY`:** the PR body
   becomes the commit body, and GitHub drops the branch's commit
   messages.
@@ -71,24 +70,24 @@ keeps. Then follow every case that matches the settings:
   - Each review fix is a new commit whose message states its why.
   - Resolve a conflict by merging the base into the branch.
 - **Merge commits:** every branch commit lands on the base branch.
-  - With `merge_commit_message` set to `PR_BODY` or `PR_TITLE`, the
-    merge commit also keeps that PR text: write the PR title and body
-    as for a `PR_BODY` squash.
+  - With `merge_commit_title: PR_TITLE`, or `merge_commit_message:
+    PR_BODY` or `PR_TITLE`, the merge commit also keeps that PR text:
+    write the PR title and body as for a `PR_BODY` squash.
   - Give each commit a message that stands alone.
   - Combine, reorder, and reword the commits into their final form
     before the first push.
-  - After the first push, each review fix is its own commit with its
-    own why.
+  - After the first push, each review fix is a new commit whose
+    message states its why.
   - Resolve a conflict by merging the base into the branch.
 - **Rebase:** every branch commit lands on the base branch.
   - Give each commit a message that stands alone, and make each commit
     pass the repo's checks.
   - Combine, reorder, and reword the commits into their final form
     before the first push.
-  - After the first push, each review fix is its own commit with its
-    own why.
-  - A conflict, or a fix to a pushed commit that fails the repo's
-    checks, needs a rebase and a force-push, so stop and ask the user.
+  - After the first push, each review fix is a new commit whose
+    message states its why.
+  - A conflict, or a pushed commit that fails the repo's checks, needs
+    a rebase and a force-push to fix, so stop and ask the user.
 - **More than one method allowed:** follow the method the repository
   states, such as in its contributing guide or PR template. Otherwise
   write text that stays correct under every allowed method: give each
@@ -263,9 +262,9 @@ Fix a red check:
 - Stop and ask when the same check fails three times or the fix needs
   a decision.
 
-Every fix lands as a new commit on a normal push. The watch ends at
-green, reported in one line; the user marks the PR ready and merges
-it.
+Every fix lands as a new commit on a normal push, except where the
+Merge method section says to stop and ask. The watch ends at green,
+reported in one line; the user marks the PR ready and merges it.
 
 ## Scaffold a repo template
 
