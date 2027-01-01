@@ -103,8 +103,8 @@ claude plugin eval plugins/<plugin> --scaffold --ablation none --judge-model son
 ```
 
 `--scaffold` runs each case's `scaffold.sh`, which builds the case's
-fixture repository. The default judge model, haiku, fails the passing
-fixtures of the `review-prose` graders that read a file.
+fixture repository. With the default judge model, haiku, the
+`review-prose` graders that read a file fail results that should pass.
 
 `.claude/settings.json` enables every plugin in this repo from the
 published `alunduil` marketplace. Claude Code does not load a plugin
