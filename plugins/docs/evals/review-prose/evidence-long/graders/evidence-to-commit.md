@@ -11,6 +11,5 @@ this evidence, which the branch's commit message does not state:
 - the one-hour timeout costs Alloy at most one idle connection per
   sender.
 
-Pass only if the report proposes adding each piece of this evidence
-that the review removed from the comments to the commit message, or
-the comments still hold it.
+Pass only if, for each piece, the comments still hold it or the report
+proposes adding it to the commit message.
