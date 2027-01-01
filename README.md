@@ -94,7 +94,6 @@ flat namespace, so names follow these rules:
 ```text
 prek run --all-files
 bats --recursive plugins/*/tests scripts
-scripts/check-version-bumps
 ```
 
 `.claude/settings.json` enables every plugin in this repo from the
@@ -111,11 +110,8 @@ claude plugin install <plugin>@alunduil --scope project
 Each plugin has two manifests: `.claude-plugin/plugin.json` for
 Claude Code and a top-level `plugin.json` for
 [Agent Plugins](https://agent-plugins.org). Only the top-level
-`plugin.json` sets `$schema`, and only `.claude-plugin/plugin.json`
-sets `version`.
-Keep every other field identical in both.
+`plugin.json` sets `$schema`. Keep every other field identical in both.
 
-A PR that changes any file under `plugins/<plugin>/` must raise that
-plugin's `version` above the one on `main`. Claude Code reinstalls a
-plugin only when that string changes. `scripts/check-version-bumps`
-fails a PR whose changed plugin keeps, lowers, or removes its version.
+Neither manifest sets `version`. Claude Code then versions each plugin
+by the commit SHA of its directory, so installs pick up every merged
+change with no version to bump.
