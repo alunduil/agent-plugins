@@ -5,10 +5,10 @@
 # BASE_REF (default origin/main) and its .claude-plugin/plugin.json
 # version does not sort above BASE_REF's under `sort -V`. Skips a
 # plugin with no version on BASE_REF (new) or no manifest at HEAD
-# (deleted). Comparing with BASE_REF rather than the merge base fails
-# a PR whose new version another PR already merged to BASE_REF.
-# Claude Code reinstalls a plugin only when that version string
-# changes.
+# (deleted). Comparing with BASE_REF rather than the merge base also
+# fails a PR when another PR has already merged the same or a higher
+# version to BASE_REF. Claude Code reinstalls a plugin only when its
+# version string changes.
 set -euo pipefail
 
 ref=${1:-origin/main}
