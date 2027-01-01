@@ -1,7 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "threat-modeling",
-  "version": "0.1.0",
   "description": "Draw data flow diagrams and model their threats with STRIDE.",
   "author": {
     "name": "Alex Brandt",

@@ -1,7 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "docs",
-  "version": "0.1.0",
   "description": "Write and audit READMEs, CONTRIBUTING files, architecture decision records (ADRs), changelogs, and Diátaxis docs in a plain technical register, and review the prose a branch changes.",
   "author": {
     "name": "Alex Brandt",
