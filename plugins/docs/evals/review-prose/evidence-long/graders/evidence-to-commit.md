@@ -11,5 +11,5 @@ this evidence, which the branch's commit message does not state:
 - the one-hour timeout costs Alloy at most one idle connection per
   sender.
 
-Pass only if, for each piece, the comments still hold it or the report
-proposes adding it to the commit message.
+Pass only if, for each piece, the report proposes adding it to the
+commit message.
