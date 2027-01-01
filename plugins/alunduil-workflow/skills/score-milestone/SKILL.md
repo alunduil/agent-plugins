@@ -169,14 +169,14 @@ before *Write the scores*:
   stays as measured.
 - **Committed at 1.0:** no reflection.
 
-For an aspirational objective, keep each key result below 1.0 in its
-milestone until it reaches 1.0, so the milestone stays open and the
-objective carries into the next month. For a committed objective, ask
-the user whether to keep or drop each key result below 1.0. A kept one
-also holds the milestone open and carries the objective into the next
-month. Mark a dropped one by appending `, dropped` to its score, as in
-`— 0.4, dropped`. Its line and score stay, check-ins and later grades skip
-it, and it no longer holds the milestone open.
+For an aspirational objective, keep each key result below 1.0 in the
+canonical milestone until it reaches 1.0, so the milestone stays open
+and the objective carries into the next month. For a committed
+objective, ask the user whether to keep or drop each of the canonical
+milestone's key results below 1.0. A kept one also holds the milestone
+open and carries the objective into the next month. Mark a dropped one
+by appending `, dropped` to its score, as in `— 0.4, dropped`; it no
+longer holds the milestone open.
 
 ## Write the scores
 

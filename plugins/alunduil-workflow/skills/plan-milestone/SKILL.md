@@ -30,8 +30,8 @@ aspirational ones (`U`), then by title. Work goes to the highest-ranked
 objective with an open, unblocked issue. An objective whose month hasn't
 been planned yet is a candidate: its milestone holds the objective and
 its issues, and its key results are written or rechecked when its month
-is planned. A candidate keeps the key results it had when it moved to a
-later month.
+is planned. An objective moved to a later month keeps its key results as
+a candidate.
 
 ## Shape
 
@@ -290,8 +290,9 @@ Run on the month's last day or after.
    in its canonical and supporting milestones. Set aside each one that,
    per *Assigning issues*, moves only key results marked `dropped`, or
    unblocks only issues that do. The objective's milestones close when
-   every open issue is set aside and every key result is at 1.0 or,
-   for a committed objective, marked `dropped`. Otherwise they stay open with
+   every open issue is set aside and every key result of the canonical
+   milestone is at 1.0 or, for a committed objective, marked
+   `dropped`. Otherwise they stay open with
    their other issues, and the objective carries into the plan for the
    month after the one being closed.
 3. Show the user the review per *Presenting milestones*, with
