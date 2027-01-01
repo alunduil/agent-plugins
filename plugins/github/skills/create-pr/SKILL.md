@@ -56,9 +56,10 @@ When proposing the PR, name the allowed methods and the text each one
 keeps.
 
 - **Squash, any message setting:** the squash commit's subject is the
-  PR title. With `squash_merge_commit_title: COMMIT_OR_PR_TITLE`, a
-  one-commit PR uses its commit's subject instead. Write the PR title
-  and the commit subjects to the repo's commit-subject convention.
+  PR title, a space, and `(#<N>)`. With
+  `squash_merge_commit_title: COMMIT_OR_PR_TITLE`, a one-commit PR uses
+  its commit's subject instead. Write the PR title and the commit
+  subjects to the repo's commit-subject convention.
 - **Squash, `squash_merge_commit_message: PR_BODY`:** the PR body
   becomes the squash commit's body, and GitHub drops the branch's
   commit messages except their `Co-authored-by:` trailers.
