@@ -28,7 +28,7 @@ The title's prefix ranks objectives by priority: an earlier month ranks
 higher, and within a month committed objectives (`C`) rank above
 aspirational ones (`U`), then by title. Work goes to the highest-ranked
 objective with an open, unblocked issue. An objective whose month hasn't
-been planned yet is a candidate: its milestone holds the objective and
+been planned yet is a candidate: its milestones hold the objective and
 its issues, and its key results are written or rechecked when its month
 is planned. An objective moved to a month not yet planned becomes a
 candidate and keeps its key results.
@@ -155,8 +155,8 @@ end. A candidate's title carries its provisional type.
   clear path yet. Expected average around 0.7, with high variance.
   Test: does it meet or exceed what its users would ask for?
   Keep each of the canonical milestone's key results until that key
-  result reaches 1.0; until then, leave the objective's milestones
-  open and carry the objective into the next month.
+  result reaches 1.0. While any is below 1.0, leave the objective's
+  milestones open and carry the objective into the next month.
   Dropping one for lack of progress hides a priority or capacity
   problem.
 

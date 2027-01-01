@@ -25,7 +25,7 @@ drops at grading is marked `dropped`, as in `— 0.4, dropped`, per
 grades skip it.
 
 Issues are the work that moves a key result. Score every key result,
-except one marked `dropped`, from its own check, whatever state its
+except those marked `dropped`, from its own check, whatever state its
 issues are in.
 
 Read [plan-milestone's SOURCES.md](../plan-milestone/SOURCES.md)
