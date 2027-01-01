@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds the case workspace: a repository whose `main` holds the listener
-# before the change, and whose checked-out branch adds one commit with the
-# <variant> fixture and the source repository's commit message.
+# before the branch's commit, and whose checked-out branch adds that commit
+# with the <variant> fixture and the source repository's commit message.
 set -euo pipefail
 
 variant="${1:?usage: build-repo.sh <short|long>}"
