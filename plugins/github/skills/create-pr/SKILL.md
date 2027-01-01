@@ -75,9 +75,28 @@ shows.
   Good: "Labeling pins `.../autolabeler@<sha>`, a subpath of the same
   action — not a typo."
 - **Verification** — *how we know it's correct.* A bullet per material
-  check beyond CI, past tense ("ran X, confirmed Y"). Skip trivial
-  steps. Omit the section when CI covers everything; unverified items
-  go in Gotchas.
+  check beyond CI, past tense ("ran X, confirmed Y"), stating its
+  result in one line. Skip trivial steps. Omit the section when CI
+  covers everything; unverified items go in Gotchas.
+
+Detail a reviewer may want but won't read in one pass, such as trial
+results, logs, and long command output, goes in a `<details>` block
+indented under the Verification bullet it supports. The `<summary>`
+names what the block holds. Summary and Gotchas stay fully visible.
+
+```markdown
+- Ran the trial five times; every round flagged the comment.
+
+  <details>
+  <summary>Per-round trial results</summary>
+
+  ...
+
+  </details>
+```
+
+GitHub renders Markdown inside the block only after a blank line
+following `</summary>`.
 
 ## House rules
 
@@ -227,7 +246,9 @@ HTML-comment prompts the author fills in and deletes:
 
 ## Verification
 
-<!-- One bullet per material check beyond CI, past tense.
+<!-- One bullet per material check beyond CI, past tense, with its
+     result in one line. Put logs and trial output in a <details>
+     block under the bullet.
      Delete this section if CI covers everything. -->
 
 -
