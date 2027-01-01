@@ -109,9 +109,10 @@ claude plugin install <plugin>@alunduil --scope project
 ```
 
 Each plugin has two manifests: `.claude-plugin/plugin.json` for
-Claude Code and `plugin.json` for
-[Agent Plugins](https://agent-plugins.org). Only `plugin.json` sets
-`$schema`, and only `.claude-plugin/plugin.json` sets `version`.
+Claude Code and a top-level `plugin.json` for
+[Agent Plugins](https://agent-plugins.org). Only the top-level
+`plugin.json` sets `$schema`, and only `.claude-plugin/plugin.json`
+sets `version`.
 Keep every other field identical in both.
 
 A PR that changes any file under `plugins/<plugin>/` must raise that
