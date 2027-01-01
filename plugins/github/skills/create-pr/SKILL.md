@@ -50,9 +50,10 @@ gh api repos/:owner/:repo --jq '{allow_squash_merge, allow_merge_commit, allow_r
 
 Follow every case below whose method the repo allows. For a squash,
 follow only the cases whose message setting matches. When the repo
-allows more than one method, the **More than one method allowed** case
-decides which cases apply and wins where those cases differ. When proposing
-the PR, name the allowed methods and the text each one keeps.
+allows more than one method, the **More than one method allowed**
+case decides which cases apply and wins where those cases differ.
+When proposing the PR, name the allowed methods and the text each one
+keeps.
 
 - **Squash, any message setting:** the squash commit's subject is the
   PR title. With `squash_merge_commit_title: COMMIT_OR_PR_TITLE`, a
