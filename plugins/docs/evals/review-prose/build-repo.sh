@@ -2,11 +2,9 @@
 # Builds the case workspace: a repository whose `main` holds the listener
 # before the change, and whose checked-out branch adds one commit with the
 # <variant> fixture and the source repository's commit message.
-#
-# Usage: build-repo.sh <short|long>
 set -euo pipefail
 
-variant="$1"
+variant="${1:?usage: build-repo.sh <short|long>}"
 fixtures="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/fixtures"
 target=terraform/alunduil/truenas_syslog.alloy.tftpl
 
