@@ -1,13 +1,14 @@
 ---
 name: create-pr
-description: Open a GitHub PR with a tight body — why this change, what'll surprise the reviewer, how we know it's correct — or add a pull_request_template to a repo. Use when asked to open, create, or draft a pull request, compose or regenerate a PR description, or scaffold a repo's PR template. Composes the Summary/Gotchas/Verification structure, detects an existing template first, and watches the PR until its checks pass and it merges cleanly.
+description: Open a GitHub PR with a tight body — why this change, what'll surprise the reviewer, how we know it's correct — or add a pull_request_template to a repo. Use when asked to open, create, or draft a pull request, compose or regenerate a PR description, or scaffold a repo's PR template. Reads the repo's merge settings to decide which text the merge keeps and how fixes and conflicts reach the branch, composes the Summary/Gotchas/Verification structure, detects an existing template first, and watches the PR until its checks pass and it merges cleanly.
 ---
 
 # Create PR
 
-Compose before opening. The body is the squash-merge commit
-context — write it for the reviewer first, the future reader of
-`git log` second.
+Compose before opening. The repo's merge settings decide which text
+`git log` keeps: the PR title and body, or the branch's commit
+messages. Write that text for the reviewer first and the future
+reader of `git log` second.
 
 ## GitHub API budget
 
@@ -38,6 +39,43 @@ gh api repos/:owner/:repo/pulls/<N> --jq '{title, body}'
 - Existing PR for the branch → iterate on it.
 - Find the issue this resolves (branch name, commit trailers, the
   task). A PR that closes one carries `Closes #<N>` in the body.
+
+## Merge method
+
+Read the merge settings before composing:
+
+```bash
+gh api repos/:owner/:repo --jq '{allow_squash_merge, allow_merge_commit, allow_rebase_merge, squash_merge_commit_title, squash_merge_commit_message, merge_commit_title, merge_commit_message}'
+```
+
+Name the allowed methods and the text each one keeps when proposing
+the PR. Then follow the method:
+
+- **Squash, `PR_TITLE` and `PR_BODY`:** the title and body become the
+  commit, and the branch's commit messages are dropped.
+  - The title is the final commit subject and follows the repo's
+    commit-subject convention.
+  - The body is the commit body. It states why, holds no separate
+    commit-message or squash-message section, and ends with every
+    trailer that must survive the merge, such as AI attribution.
+  - Each review fix is a new commit.
+  - Resolve a conflict by merging the base into the branch.
+- **Squash, `COMMIT_MESSAGES`:** the branch's commit messages become
+  the squash body, so they carry the why and the trailers. Fixes and
+  conflicts follow the `PR_BODY` squash.
+- **Merge commits:** every branch commit lands on the base branch.
+  - Give each commit a message that stands alone.
+  - Shape the commits before the first push.
+  - After the push, each review fix is its own commit with its own why.
+  - Resolve a conflict by merging the base into the branch.
+- **Rebase:** every commit lands on the base branch.
+  - Each commit stands alone and passes the repo's checks.
+  - Never merge the base into the branch. A conflict needs a rebase
+    and a force-push, so stop and ask the user.
+- **More than one method allowed:** follow the method the repository
+  states. Otherwise write text that holds under every allowed method:
+  commit messages and a PR body that each read as a record, and
+  conflicts handled as the strictest allowed method requires.
 
 ## Detect repo template
 
@@ -109,7 +147,8 @@ Push the branch, then open with the PR-create tool
 
 - `title` — imperative subject that names the outcome and parses on
   first read.
-- `body` — the blocks above, ending with `Closes #<N>`.
+- `body` — the blocks above, then `Closes #<N>`, then any trailers
+  the merge method requires.
 - `head`, `base` — this branch and the repo's default branch; neither
   is inferred.
 - `draft: true` — the `require-draft-pr` hook blocks the MCP call
@@ -178,8 +217,10 @@ Act on the result the loop prints:
   head means workflows didn't fire: find out why before calling it
   green. A repo whose checks all run outside GitHub Actions never
   settles; read its checks directly. Fix any red check as below.
-- **`conflict`** → `git fetch origin` and `git merge origin/<base>`
-  into the branch, resolve, run the repo's sensors, push, watch again.
+- **`conflict`** → when the merge method allows it, `git fetch
+  origin` and `git merge origin/<base>` into the branch, resolve, run
+  the repo's sensors, push, watch again. On a rebase-only repo, stop
+  and ask.
 - **`closed`** → end the watch.
 - **`timed out`** → stop and ask.
 
@@ -202,7 +243,8 @@ Fix a red check:
 - Stop and ask when the same check fails three times or the fix needs
   a decision.
 
-Every fix lands as a new commit on a normal push. The watch ends at
+Every fix lands as a new commit on a normal push, with a message the
+merge method calls for. The watch ends at
 green, reported in one line; the user marks the PR ready and merges it.
 
 ## Scaffold a repo template
@@ -239,11 +281,13 @@ it already uses `PULL_REQUEST_TEMPLATE.md` for other GitHub files.
 ## Procedure
 
 1. Pre-flight: existing PR? what's in `main..HEAD`? which issue closes?
-2. Detect a repo template; fill it, else use the standard structure.
-3. Compose the three blocks; surface non-obvious choices.
-4. Open as a draft with `Closes #<N>`; capture the URL.
-5. Assign the PR.
-6. Watch until green; fix failures and conflicts, then watch again.
-7. Iterating later → check the live title and body for edits, then
+2. Read the merge settings; pick the text the merge keeps.
+3. Detect a repo template; fill it, else use the standard structure.
+4. Compose the three blocks; surface non-obvious choices.
+5. Open as a draft with `Closes #<N>`; capture the URL.
+6. Assign the PR.
+7. Watch until green; fix failures and conflicts as the merge method
+   allows, then watch again.
+8. Iterating later → check the live title and body for edits, then
    regenerate the whole body and retitle if needed. Watch again after
    the push.
