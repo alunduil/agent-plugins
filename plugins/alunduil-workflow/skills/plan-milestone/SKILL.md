@@ -285,20 +285,22 @@ Run on the month's last day or after.
    closed when all its key results reached their targets during that
    month. Then grade every objective titled with that month with the
    `score-milestone` skill.
-2. For each objective titled with that month, take out of its
-   canonical and supporting milestones each open issue that moves only
-   key results marked `dropped`, per *Assigning issues*. List the open
-   issues left in those milestones. Close those milestones
-   only when there are none, every key result of an aspirational
+2. For each objective titled with that month, list the open issues
+   in its canonical and supporting milestones. Mark for removal each
+   one that, per *Assigning issues*, moves or unblocks only key results
+   marked `dropped`. Close those milestones only when every other
+   issue is closed, every key result of an aspirational
    objective is at 1.0, and, for a committed objective, every key
    result below 1.0 is marked `dropped`.
    Otherwise leave them open with their issues in place, and carry
    the objective into the plan for the month after the one being
    closed.
 3. Show the user the review per *Presenting milestones*, with
-   whether each objective's milestones close. Wait for a yes before
-   closing.
-4. Close the supporting milestones, then the canonical one.
+   whether each objective's milestones close and which issues leave
+   them. Wait for a yes before changing either.
+4. Remove the marked issues from their milestones. For each objective
+   whose milestones the user agreed to close, close its supporting
+   milestones, then its canonical one.
 5. Plan the month after the one being closed.
 
 ## Operations
