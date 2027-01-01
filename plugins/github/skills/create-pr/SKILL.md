@@ -56,9 +56,9 @@ When proposing the PR, name the allowed methods and the text each one
 keeps.
 
 - **Squash, any message setting:** the squash commit's subject is the
-  PR title, a space, and `(#<N>)`. With
+  PR title, a space, and the PR number as `(#<N>)`. With
   `squash_merge_commit_title: COMMIT_OR_PR_TITLE`, a one-commit PR uses
-  its commit's subject instead. Write the PR title and the commit
+  its commit's subject in place of the PR title. Write the PR title and the commit
   subjects to the repo's commit-subject convention.
 - **Squash, `squash_merge_commit_message: PR_BODY`:** the PR body
   becomes the squash commit's body, and GitHub drops the branch's
@@ -239,7 +239,7 @@ Act on the result the loop prints:
   head means workflows didn't fire: find out why before calling it
   green. A repo whose checks all run outside GitHub Actions never
   settles; read its checks directly. Fix any red check as below.
-- **`conflict`** → resolve it as the Merge method section directs.
+- **`conflict`** → follow the Merge method section's conflict rule.
   To merge the base, run `git fetch origin` and `git merge
   origin/<base>` on the branch, fix the conflicting files, run the
   repo's sensors, push, and watch again.
