@@ -7,8 +7,9 @@ description: Score a monthly OKR GitHub milestone's key results 0.0–1.0 agains
 
 A milestone titled `YYYY-MMT: <objective>` holds one objective. `T` is
 its type: `C` for committed, `U` for aspirational. A title with no
-letter is committed. Its description lists the key results that measure
-it, each ending with its latest score and ticked when that score is 1.0:
+letter is committed. The milestone's description lists the key results
+that measure the objective, each ending with its latest score and ticked
+when that score is 1.0:
 
 ```markdown
 As measured by:
@@ -170,13 +171,13 @@ before *Write the scores*:
 - **Committed at 1.0:** no reflection.
 
 For an aspirational objective, keep each key result below 1.0 in the
-canonical milestone until it reaches 1.0, so the milestone stays open
-and the objective carries into the next month. For a committed
+canonical milestone until it reaches 1.0, so the objective's milestones
+stay open and the objective carries into the next month. For a committed
 objective, ask the user whether to keep or drop each of the canonical
-milestone's key results below 1.0. A kept one also holds the milestone
-open and carries the objective into the next month. Mark a dropped one
-by appending `, dropped` to its score, as in `— 0.4, dropped`; it no
-longer holds the milestone open.
+milestone's key results below 1.0. A kept one also holds the objective's
+milestones open and carries the objective into the next month. Mark a
+dropped one by appending `, dropped` to its score, as in `— 0.4,
+dropped`; it no longer holds them open.
 
 ## Write the scores
 

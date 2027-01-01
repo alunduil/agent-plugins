@@ -30,8 +30,8 @@ aspirational ones (`U`), then by title. Work goes to the highest-ranked
 objective with an open, unblocked issue. An objective whose month hasn't
 been planned yet is a candidate: its milestone holds the objective and
 its issues, and its key results are written or rechecked when its month
-is planned. An objective moved to a later month keeps its key results as
-a candidate.
+is planned. An objective moved to a later month becomes a candidate and
+keeps its key results.
 
 ## Shape
 
@@ -154,8 +154,9 @@ end. A candidate's title carries its provisional type.
 - **Aspirational:** the end state worth reaching, even without a
   clear path yet. Expected average around 0.7, with high variance.
   Test: does it meet or exceed what its users would ask for?
-  Until a key result reaches 1.0, keep it in its milestone, leave
-  that milestone open, and carry the objective into the next month.
+  Until a key result of the canonical milestone reaches 1.0, keep it,
+  leave the objective's milestones open, and carry the objective into
+  the next month.
   Dropping one for lack of progress hides a priority or capacity
   problem.
 
