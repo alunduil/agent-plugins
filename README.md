@@ -88,8 +88,8 @@ flat namespace, so names follow these rules:
 
 ## Develop
 
-`mise install` installs the `prek` and `claude` versions `mise.toml`
-pins. These commands run the checks CI runs:
+`mise install` installs the `prek`, `bats`, and `claude` versions
+`mise.toml` pins. These commands run the checks CI runs:
 
 ```text
 prek run --all-files
@@ -108,11 +108,13 @@ claude plugin marketplace add alunduil/agent-plugins
 claude plugin install <plugin>@alunduil --scope project
 ```
 
-Each plugin has two manifests with the same metadata:
-`.claude-plugin/plugin.json` for Claude Code and `plugin.json` for
-[Agent Plugins](https://agent-plugins.org). Edit both.
+Each plugin has two manifests: `.claude-plugin/plugin.json` for
+Claude Code and `plugin.json` for
+[Agent Plugins](https://agent-plugins.org). They share every field
+except `version`, which only `.claude-plugin/plugin.json` sets. Edit
+both.
 
-Only `.claude-plugin/plugin.json` sets `version`. Claude Code
-reinstalls a plugin only when that string changes, so a PR that
-changes any file under `plugins/<plugin>/` raises that plugin's
-version. `scripts/check-version-bumps` fails the PR when it doesn't.
+A PR that changes any file under `plugins/<plugin>/` must raise that
+plugin's `version` above the one on `main`. Claude Code reinstalls a
+plugin only when that string changes. `scripts/check-version-bumps`
+fails a PR whose changed plugin keeps or lowers its version.

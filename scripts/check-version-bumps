@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Usage: check-version-bumps [BASE_REF]
 #
-# Fails when a plugin's files differ from the merge base with BASE_REF
-# (default origin/main) and its .claude-plugin/plugin.json version is
-# not higher than the base's. Claude Code reinstalls a plugin only when
-# that version string changes.
+# Fails when a plugin's files differ from the merge base of HEAD and
+# BASE_REF (default origin/main) and its .claude-plugin/plugin.json
+# version does not sort above the base's under `sort -V`. Claude Code
+# reinstalls a plugin only when that version string changes. Skips a
+# plugin with no version at the base (new) or no manifest at HEAD
+# (deleted).
 set -euo pipefail
 
 base=$(git merge-base "${1:-origin/main}" HEAD)
