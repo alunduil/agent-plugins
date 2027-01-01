@@ -3,12 +3,13 @@
 #
 # Fails when a plugin's files differ from the merge base of HEAD and
 # BASE_REF (default origin/main) and its .claude-plugin/plugin.json
-# version does not sort above BASE_REF's under `sort -V`. Skips a
-# plugin with no version on BASE_REF (new) or no manifest at HEAD
-# (deleted). Comparing with BASE_REF rather than the merge base also
-# fails a PR when another PR has already merged the same or a higher
-# version to BASE_REF. Claude Code reinstalls a plugin only when its
-# version string changes.
+# version does not sort above BASE_REF's under `sort -V`, which orders
+# plain X.Y.Z versions but puts 1.0.0-rc1 above 1.0.0. Skips a plugin
+# with no version on BASE_REF (new) or no manifest at HEAD (deleted);
+# a renamed plugin is both, so it is skipped too. Comparing with
+# BASE_REF rather than the merge base also fails a PR when another PR
+# has already merged the same or a higher version to BASE_REF. Claude
+# Code reinstalls a plugin only when its version string changes.
 set -euo pipefail
 
 base_ref=${1:-origin/main}
