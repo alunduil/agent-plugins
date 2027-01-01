@@ -18,8 +18,10 @@ As measured by:
 ```
 
 A key result ending `— deliverable` or `— observation` keeps that suffix; append
-the score after it: `— deliverable, 1.0`. A key result marked
-`dropped` keeps its score; check-ins and later grades skip it.
+the score after it: `— deliverable, 1.0`. A key result the user
+drops at grading is marked `dropped`, as in `— 0.4, dropped`, per
+*Reflect on the result*. It keeps its score, and check-ins and later
+grades skip it.
 
 Issues are the work that moves a key result. Score every key result
 from its own check, whatever state its issues are in.

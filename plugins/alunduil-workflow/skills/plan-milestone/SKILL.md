@@ -258,8 +258,8 @@ For the month being planned:
 2. Take the objectives carried from the month before the one being
    planned, then the highest-ranked candidates, until the plan meets
    *Velocity*. Move each taken objective to the month being planned.
-3. Remove each key result marked `dropped` (its score ends
-   `, dropped`, per `score-milestone`). Set each objective's
+3. Remove each key result marked `dropped` (its line ends
+   `, dropped`, per the `score-milestone` skill). Set each objective's
    type, and write its key results or recheck existing ones, until
    they pass every test in *Writing the objective*, *Writing
    key results*, and *Committed or aspirational*.
@@ -290,9 +290,8 @@ Run on the month's last day or after.
    in its canonical and supporting milestones. Set aside each one that,
    per *Assigning issues*, moves only key results marked `dropped`, or
    unblocks only issues that do. The objective's milestones close when
-   every open issue is set aside, every key result of an aspirational
-   objective is at 1.0, and, for a committed objective, every key
-   result below 1.0 is marked `dropped`. Otherwise they stay open with
+   every open issue is set aside and every key result is at 1.0 or,
+   for a committed objective, marked `dropped`. Otherwise they stay open with
    their other issues, and the objective carries into the plan for the
    month after the one being closed.
 3. Show the user the review per *Presenting milestones*, with
