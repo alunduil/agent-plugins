@@ -73,9 +73,11 @@ keeps.
   - Each review fix is a new commit whose message states its why.
   - Resolve a conflict by merging the base into the branch.
 - **Merge commits:** every branch commit lands on the base branch.
-  - When `merge_commit_title` is `PR_TITLE`, or `merge_commit_message`
-    is `PR_BODY` or `PR_TITLE`, the merge commit also keeps that PR
-    text. Write the PR title and body as for a `PR_BODY` squash.
+  - When `merge_commit_title` or `merge_commit_message` is
+    `PR_TITLE`, the merge commit keeps the PR title: write it to the
+    repo's commit-subject convention.
+  - When `merge_commit_message` is `PR_BODY`, the merge commit keeps
+    the PR body: write it as for a `PR_BODY` squash.
   - Give each commit a message that stands alone.
   - Combine, reorder, and reword the commits into their final form
     before the first push.
