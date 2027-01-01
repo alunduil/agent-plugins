@@ -53,18 +53,20 @@ keeps. Then follow the case that matches the settings:
 
 - **Squash:** the squash commit's subject is the PR title, or, with
   `squash_merge_commit_title` set to `COMMIT_OR_PR_TITLE`, a one-commit
-  PR's commit subject. Write both to the repo's commit-subject
-  convention.
-- **Squash, `PR_BODY`:** the body becomes the commit body, and the
-  branch's commit messages are dropped.
+  PR's commit subject. Write the PR title and the commit subjects to
+  the repo's commit-subject convention.
+- **Squash, `squash_merge_commit_message: PR_BODY`:** the body
+  becomes the commit body, and the branch's commit messages are
+  dropped.
   - The body states why, holds no separate commit-message or
     squash-message section, and ends with any attribution line the
     merge must keep. GitHub appends the commits' `Co-authored-by:`
     trailers to the squash commit itself.
   - Each review fix is a new commit.
   - Resolve a conflict by merging the base into the branch.
-- **Squash, `COMMIT_MESSAGES`:** the branch's commit messages become
-  the squash body, so they carry the why and the trailers.
+- **Squash, `squash_merge_commit_message: COMMIT_MESSAGES`:** the
+  branch's commit messages become the squash body, so they carry the
+  why and any attribution trailers.
   - Each review fix is a new commit whose message states its why.
   - Resolve a conflict by merging the base into the branch.
 - **Merge commits:** every branch commit lands on the base branch.
@@ -77,8 +79,8 @@ keeps. Then follow the case that matches the settings:
   - After the push, each review fix is its own commit with its own why.
   - Resolve a conflict by merging the base into the branch.
 - **Rebase:** every commit lands on the base branch.
-  - Each commit has a message that stands alone and passes the repo's
-    checks.
+  - Give each commit a message that stands alone, and make each commit
+    pass the repo's checks.
   - Combine, reorder, and reword the commits into their final form
     before the first push.
   - After the push, each review fix is its own commit with its own why.
@@ -162,7 +164,7 @@ Push the branch, then open with the PR-create tool
 - `title` — imperative subject that names the outcome and parses on
   first read.
 - `body` — the blocks above, then `Closes #<N>`, then, when the merge
-  keeps the body, the trailers that must survive the merge.
+  keeps the body, any attribution line the merge must keep.
 - `head`, `base` — this branch and the repo's default branch; neither
   is inferred.
 - `draft: true` — the `require-draft-pr` hook blocks the MCP call
@@ -232,9 +234,9 @@ Act on the result the loop prints:
   green. A repo whose checks all run outside GitHub Actions never
   settles; read its checks directly. Fix any red check as below.
 - **`conflict`** → resolve it as the Merge method section directs.
-  To merge the base, `git fetch origin` and `git merge origin/<base>`
-  into the branch, resolve, run the repo's sensors, push, watch
-  again.
+  To merge the base, run `git fetch origin` and `git merge
+  origin/<base>` on the branch, fix the conflicting files, run the
+  repo's sensors, push, and watch again.
 - **`closed`** → end the watch.
 - **`timed out`** → stop and ask.
 
@@ -300,8 +302,8 @@ it already uses `PULL_REQUEST_TEMPLATE.md` for other GitHub files.
 4. Compose the three blocks; surface non-obvious choices.
 5. Open as a draft with `Closes #<N>`; capture the URL.
 6. Assign the PR.
-7. Watch until green; fix failures and conflicts as the Merge method
-   section directs, then watch again.
+7. Watch until green; fix failures; resolve conflicts as the Merge
+   method section directs; then watch again.
 8. Iterating later → check the live title and body for edits, then
    regenerate the whole body and retitle if needed. Watch again after
    the push.
