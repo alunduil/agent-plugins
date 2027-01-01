@@ -81,7 +81,7 @@ Name every machine, repository, and date: a hostname in place of
 of "today". The issue is read later, from another context.
 
 Evidence a reader opens only to check a claim, such as logs,
-trial output, and long quotes, goes in a `<details>` block under the
+trial results, and long quotes, goes in a `<details>` block under the
 sentence that cites it. The `<summary>` names what the block holds:
 
 ```markdown
@@ -95,8 +95,8 @@ The hook rejects the call with the error below.
 </details>
 ```
 
-GitHub renders Markdown inside the block only after a blank line
-following `</summary>`.
+GitHub renders Markdown inside the block only when a blank line
+follows `</summary>`.
 
 ## Labels and milestones
 

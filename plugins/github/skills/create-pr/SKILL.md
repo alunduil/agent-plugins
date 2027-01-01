@@ -55,7 +55,8 @@ Absent → use the structure below.
 
 Three short blocks. A reviewer should grasp all three in one read; a
 block whose visible text runs past a few lines is carrying detail the
-diff already shows, or detail that belongs in a `<details>` block.
+diff already shows, or, in Verification, detail that belongs in a
+`<details>` block.
 
 - **Summary** — *why this change.* Prose, 1-2 sentences leading with
   the user-visible outcome ("X now works"), not the diff ("set Y to
@@ -96,8 +97,8 @@ names what the block holds. Summary and Gotchas stay fully visible.
   </details>
 ```
 
-GitHub renders Markdown inside the block only after a blank line
-following `</summary>`.
+GitHub renders Markdown inside the block only when a blank line
+follows `</summary>`.
 
 ## House rules
 
@@ -249,7 +250,8 @@ HTML-comment prompts the author fills in and deletes:
 
 <!-- One bullet per material check beyond CI, past tense, with its
      result in one line. Put trial results, logs, and long command
-     output in a <details> block under the bullet.
+     output in a <details> block under the bullet, with a <summary>
+     naming what it holds.
      Delete this section if CI covers everything. -->
 
 -
