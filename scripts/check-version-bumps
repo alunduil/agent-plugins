@@ -3,24 +3,26 @@
 #
 # Fails when a plugin's files differ from the merge base of HEAD and
 # BASE_REF (default origin/main) and its .claude-plugin/plugin.json
-# version does not sort above the base's under `sort -V`. Claude Code
-# reinstalls a plugin only when that version string changes. Skips a
-# plugin with no version at the base (new) or no manifest at HEAD
-# (deleted).
+# version does not sort above BASE_REF's under `sort -V`. Comparing
+# with BASE_REF rather than the merge base fails a PR whose bump
+# another merge already used. Claude Code reinstalls a plugin only when
+# that version string changes. Skips a plugin with no version on
+# BASE_REF (new) or no manifest at HEAD (deleted).
 set -euo pipefail
 
-base=$(git merge-base "${1:-origin/main}" HEAD)
+ref=${1:-origin/main}
+base=$(git merge-base "$ref" HEAD)
 status=0
 
 while read -r plugin; do
   manifest=plugins/$plugin/.claude-plugin/plugin.json
   [[ -f $manifest ]] || continue
-  old=$(git show "$base:$manifest" 2>/dev/null | jq -r '.version // empty') || true
+  old=$(git show "$ref:$manifest" 2>/dev/null | jq -r '.version // empty') || true
   [[ -n $old ]] || continue
   new=$(jq -r '.version // empty' "$manifest")
   highest=$(printf '%s\n%s\n' "$old" "$new" | sort -V | tail -n 1)
   if [[ -z $new || $new == "$old" || $highest != "$new" ]]; then
-    echo "$manifest: plugin changed since $base; raise version above $old (now ${new:-unset})" >&2
+    echo "$manifest: plugin changed; raise version above $old, the version on $ref (now ${new:-unset})" >&2
     status=1
   fi
 done < <(git diff --name-only "$base" HEAD -- plugins | cut -d / -f 2 | sort -u)
