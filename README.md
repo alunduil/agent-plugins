@@ -112,9 +112,9 @@ Each plugin has two manifests: `.claude-plugin/plugin.json` for
 Claude Code and `plugin.json` for
 [Agent Plugins](https://agent-plugins.org). Only `plugin.json` sets
 `$schema`, and only `.claude-plugin/plugin.json` sets `version`.
-Change every other field in both.
+Keep every other field identical in both.
 
 A PR that changes any file under `plugins/<plugin>/` must raise that
 plugin's `version` above the one on `main`. Claude Code reinstalls a
 plugin only when that string changes. `scripts/check-version-bumps`
-fails a PR whose changed plugin keeps or lowers its version.
+fails a PR whose changed plugin keeps, lowers, or removes its version.
