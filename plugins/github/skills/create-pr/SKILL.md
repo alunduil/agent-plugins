@@ -72,25 +72,22 @@ keeps.
   to carry the why and any attribution trailers.
   - Each review fix is a new commit whose message states its why.
   - Resolve a conflict by merging the base into the branch.
-- **Merge commits:** every branch commit lands on the base branch.
-  - When `merge_commit_title` or `merge_commit_message` is
-    `PR_TITLE`, the merge commit keeps the PR title: write it to the
-    repo's commit-subject convention.
-  - When `merge_commit_message` is `PR_BODY`, the merge commit keeps
-    the PR body: write it as for a `PR_BODY` squash.
+- **Merge commits or rebase:** every branch commit lands on the base
+  branch.
   - Give each commit a message that stands alone.
   - Combine, reorder, and reword the commits into their final form
     before the first push.
   - After the first push, each review fix is a new commit whose
     message states its why.
+- **Merge commits:**
+  - When `merge_commit_title` or `merge_commit_message` is
+    `PR_TITLE`, the merge commit keeps the PR title: write it to the
+    repo's commit-subject convention.
+  - When `merge_commit_message` is `PR_BODY`, the merge commit keeps
+    the PR body: write it as for a `PR_BODY` squash.
   - Resolve a conflict by merging the base into the branch.
-- **Rebase:** every branch commit lands on the base branch.
-  - Give each commit a message that stands alone, and make each commit
-    pass the repo's checks.
-  - Combine, reorder, and reword the commits into their final form
-    before the first push.
-  - After the first push, each review fix is a new commit whose
-    message states its why.
+- **Rebase:**
+  - Make each commit pass the repo's checks.
   - Stop and ask the user on a conflict or on a pushed commit that
     fails the repo's checks: fixing either needs a rebase and a
     force-push.
