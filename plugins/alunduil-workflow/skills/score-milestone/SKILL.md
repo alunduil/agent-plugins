@@ -25,7 +25,8 @@ drops at grading is marked `dropped`, as in `— 0.4, dropped`, per
 grades skip it.
 
 Issues are the work that moves a key result. Score every key result
-from its own check, whatever state its issues are in.
+not marked `dropped` from its own check, whatever state its issues are
+in.
 
 Read [plan-milestone's SOURCES.md](../plan-milestone/SOURCES.md)
 before changing a rule; it gives each rule's source, or the reason it
@@ -172,12 +173,12 @@ before *Write the scores*:
 - **Committed at 1.0:** no reflection.
 
 For an aspirational objective, keep each of the canonical milestone's
-key results until it reaches 1.0, so the objective's milestones stay
-open and the objective carries into the next month. For a committed
-objective, ask the user whether to keep or drop each of the canonical
-milestone's key results below 1.0. A kept one also holds the objective's
-milestones open and carries the objective into the next month. Mark a
-dropped one by appending `, dropped` to its score, as in
+key results until that key result reaches 1.0, so the objective's
+milestones stay open and the objective carries into the next month. For
+a committed objective, ask the user whether to keep or drop each of the
+canonical milestone's key results below 1.0. A kept one also holds the
+objective's milestones open and carries the objective into the next
+month. Mark a dropped one by appending `, dropped` to its score, as in
 `— 0.4, dropped`; it no longer holds the objective's milestones open.
 
 ## Write the scores
