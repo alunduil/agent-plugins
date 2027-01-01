@@ -54,9 +54,9 @@ Absent → use the structure below.
 ## Body structure (no template)
 
 Three short blocks. A reviewer should grasp all three in one read; a
-block whose visible text runs past a few lines is carrying detail the
-diff already shows, or, in Verification, detail that belongs in a
-`<details>` block.
+block whose visible text, outside any collapsed `<details>` block,
+runs past a few lines is carrying detail the diff already shows, or,
+in Verification, detail that belongs in a `<details>` block.
 
 - **Summary** — *why this change.* Prose, 1-2 sentences leading with
   the user-visible outcome ("X now works"), not the diff ("set Y to
@@ -80,10 +80,14 @@ diff already shows, or, in Verification, detail that belongs in a
   result in one line. Skip trivial steps. Omit the section when CI
   covers everything; unverified items go in Gotchas.
 
-Detail a reviewer opens only to check a result, such as trial
-results, logs, and long command output, goes in a `<details>` block
-indented under the Verification bullet it supports. The `<summary>`
-names what the block holds. Summary and Gotchas stay fully visible.
+## Collapsed detail
+
+Trial results, logs, long command output, and other detail a reviewer
+reads only to check a result go in a `<details>` block. Indent the
+block under the bullet that states that check's result: in
+Verification, or in the template section that lists checks. The
+`<summary>` names what the block holds. Summary and Gotchas stay fully
+visible.
 
 ```markdown
 - Ran five rounds of the review-prose trial; every round flagged the
@@ -250,8 +254,9 @@ HTML-comment prompts the author fills in and deletes:
 
 <!-- One bullet per material check beyond CI, past tense, with its
      result in one line. Put trial results, logs, and long command
-     output in a <details> block under the bullet, with a <summary>
-     naming what it holds.
+     output in a <details> block indented under the bullet, with a
+     <summary> naming what it holds and a blank line after
+     </summary>.
      Delete this section if CI covers everything. -->
 
 -

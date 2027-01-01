@@ -80,9 +80,12 @@ Name every machine, repository, and date: a hostname in place of
 "this host", `owner/repo#N` in place of "here", `2026-11-14` in place
 of "today". The issue is read later, from another context.
 
-Evidence a reader opens only to check a claim, such as logs,
-trial results, and long quotes, goes in a `<details>` block under the
-sentence that cites it. The `<summary>` names what the block holds:
+## Collapsed evidence
+
+Logs, trial results, long quotes, and other evidence a reader reads
+only to check a claim go in a `<details>` block under the sentence
+that cites it, in a template's fields too. The `<summary>` names what
+the block holds:
 
 ```markdown
 The hook rejects the call with the error below.
