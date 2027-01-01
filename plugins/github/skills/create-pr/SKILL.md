@@ -60,15 +60,15 @@ keeps.
   one-commit PR uses its commit's subject instead. Write the PR title
   and the commit subjects to the repo's commit-subject convention.
 - **Squash, `squash_merge_commit_message: PR_BODY`:** the PR body
-  becomes the commit body, and GitHub drops the branch's commit
-  messages except their `Co-authored-by:` trailers.
+  becomes the squash commit's body, and GitHub drops the branch's
+  commit messages except their `Co-authored-by:` trailers.
   - The body states why and holds no separate commit-message or
     squash-message section.
   - Each review fix is a new commit.
   - Resolve a conflict by merging the base into the branch.
 - **Squash, `squash_merge_commit_message: COMMIT_MESSAGES`:** the
-  branch's commit messages become the squash body. Write them to carry
-  the why and any attribution trailers.
+  branch's commit messages become the squash commit's body. Write them
+  to carry the why and any attribution trailers.
   - Each review fix is a new commit whose message states its why.
   - Resolve a conflict by merging the base into the branch.
 - **Merge commits:** every branch commit lands on the base branch.
