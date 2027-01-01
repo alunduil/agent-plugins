@@ -1,6 +1,6 @@
 ---
 name: create-pr
-description: Open a GitHub PR with a tight body — why this change, what'll surprise the reviewer, how we know it's correct — or add a pull_request_template to a repo. Use when asked to open, create, or draft a pull request, compose or regenerate a PR description, or scaffold a repo's PR template. Follows the repo's merge method, composes the Summary/Gotchas/Verification structure, detects an existing template first, and watches the PR until its checks pass and it merges cleanly.
+description: Open a GitHub PR with a tight body — why this change, what'll surprise the reviewer, how we know it's correct — or add a pull_request_template to a repo. Use when asked to open, create, or draft a pull request, compose or regenerate a PR description, or scaffold a repo's PR template. Follows the repo's merge method, composes the Summary/Gotchas/Verification structure, detects an existing template, and watches the PR until its checks pass and it merges cleanly.
 ---
 
 # Create PR
@@ -49,19 +49,20 @@ gh api repos/:owner/:repo --jq '{allow_squash_merge, allow_merge_commit, allow_r
 ```
 
 When proposing the PR, name the allowed methods and the text each one
-keeps. Then follow the case that matches the settings:
+keeps. Then follow every case that matches the settings:
 
-- **Squash:** the squash commit's subject is the PR title, or, with
-  `squash_merge_commit_title` set to `COMMIT_OR_PR_TITLE`, a one-commit
-  PR's commit subject. Write the PR title and the commit subjects to
-  the repo's commit-subject convention.
-- **Squash, `squash_merge_commit_message: PR_BODY`:** the body
-  becomes the commit body, and the branch's commit messages are
-  dropped.
+- **Squash, any message setting:** the squash commit's subject is the
+  PR title, or, with `squash_merge_commit_title` set to
+  `COMMIT_OR_PR_TITLE`, a one-commit PR's commit subject. Write the PR
+  title and the commit subjects to the repo's commit-subject
+  convention.
+- **Squash, `squash_merge_commit_message: PR_BODY`:** the PR body
+  becomes the commit body, and GitHub drops the branch's commit
+  messages.
   - The body states why, holds no separate commit-message or
     squash-message section, and ends with any attribution line the
-    merge must keep. GitHub appends the commits' `Co-authored-by:`
-    trailers to the squash commit itself.
+    session's instructions require. GitHub appends the commits'
+    `Co-authored-by:` trailers to the squash commit itself.
   - Each review fix is a new commit.
   - Resolve a conflict by merging the base into the branch.
 - **Squash, `squash_merge_commit_message: COMMIT_MESSAGES`:** the
@@ -70,22 +71,24 @@ keeps. Then follow the case that matches the settings:
   - Each review fix is a new commit whose message states its why.
   - Resolve a conflict by merging the base into the branch.
 - **Merge commits:** every branch commit lands on the base branch.
-  - With `merge_commit_title` set to `PR_TITLE` and
-    `merge_commit_message` set to `PR_BODY`, the merge commit also
-    keeps the PR title and body: write them as for a `PR_BODY` squash.
+  - With `merge_commit_message` set to `PR_BODY` or `PR_TITLE`, the
+    merge commit also keeps that PR text: write the PR title and body
+    as for a `PR_BODY` squash.
   - Give each commit a message that stands alone.
   - Combine, reorder, and reword the commits into their final form
     before the first push.
-  - After the push, each review fix is its own commit with its own why.
+  - After the first push, each review fix is its own commit with its
+    own why.
   - Resolve a conflict by merging the base into the branch.
-- **Rebase:** every commit lands on the base branch.
+- **Rebase:** every branch commit lands on the base branch.
   - Give each commit a message that stands alone, and make each commit
     pass the repo's checks.
   - Combine, reorder, and reword the commits into their final form
     before the first push.
-  - After the push, each review fix is its own commit with its own why.
-  - A conflict needs a rebase and a force-push, so stop and ask the
-    user.
+  - After the first push, each review fix is its own commit with its
+    own why.
+  - A conflict, or a fix to a pushed commit that fails the repo's
+    checks, needs a rebase and a force-push, so stop and ask the user.
 - **More than one method allowed:** follow the method the repository
   states, such as in its contributing guide or PR template. Otherwise
   write text that stays correct under every allowed method: give each
@@ -164,7 +167,8 @@ Push the branch, then open with the PR-create tool
 - `title` — imperative subject that names the outcome and parses on
   first read.
 - `body` — the blocks above, then `Closes #<N>`, then, when the merge
-  keeps the body, any attribution line the merge must keep.
+  keeps the body, any attribution line the session's instructions
+  require.
 - `head`, `base` — this branch and the repo's default branch; neither
   is inferred.
 - `draft: true` — the `require-draft-pr` hook blocks the MCP call
