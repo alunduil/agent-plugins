@@ -1,6 +1,6 @@
 ---
 name: score-milestone
-description: Score a monthly OKR GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Use when asked to score or grade a milestone or a month's OKRs, review OKR progress, run the weekly check-in, or record a month-end result.
+description: Score a monthly OKR GitHub milestone's key results 0.0–1.0 against each one's own check, and record the scores once the user confirms. Use when asked to score or grade a milestone or a month's OKRs, review OKR progress, run the weekly check-in, pick the issues to work on next, or record a month-end result.
 ---
 
 # Score milestone
@@ -24,9 +24,9 @@ drops at grading is marked `dropped`, as in `— 0.4, dropped`, per
 *Reflect on the result*. It keeps its score, and check-ins and later
 grades skip it.
 
-Issues are the work that moves a key result. Score every key result
-not marked `dropped` from its own check, whatever state its issues are
-in.
+Issues are the work that moves a key result. Score every key result,
+except one marked `dropped`, from its own check, whatever state its
+issues are in.
 
 Read [plan-milestone's SOURCES.md](../plan-milestone/SOURCES.md)
 before changing a rule; it gives each rule's source, or the reason it

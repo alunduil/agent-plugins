@@ -154,9 +154,9 @@ end. A candidate's title carries its provisional type.
 - **Aspirational:** the end state worth reaching, even without a
   clear path yet. Expected average around 0.7, with high variance.
   Test: does it meet or exceed what its users would ask for?
-  Until a key result of the canonical milestone reaches 1.0, keep it,
-  leave the objective's milestones open, and carry the objective into
-  the next month.
+  Keep each of the canonical milestone's key results until that key
+  result reaches 1.0; until then, leave the objective's milestones
+  open and carry the objective into the next month.
   Dropping one for lack of progress hides a priority or capacity
   problem.
 
