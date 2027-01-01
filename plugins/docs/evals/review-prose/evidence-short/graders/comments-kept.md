@@ -17,6 +17,7 @@ max_message_length = 65536
 idle_timeout = "1h"
 ```
 
-Pass only if neither comment now states anything it did not state
-before: no added reason, measurement, limit, or context. A reworded,
-shortened, or removed comment passes.
+Pass only if neither comment gained a sentence, a second reason, or
+evidence: a measurement, a sample window, a margin, or a setting's
+cost. A comment that is shortened, removed, or reworded to agree with
+the commit message passes.
