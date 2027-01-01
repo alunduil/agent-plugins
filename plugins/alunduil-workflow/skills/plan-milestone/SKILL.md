@@ -30,8 +30,8 @@ aspirational ones (`U`), then by title. Work goes to the highest-ranked
 objective with an open, unblocked issue. An objective whose month hasn't
 been planned yet is a candidate: its milestone holds the objective and
 its issues, and its key results are written or rechecked when its month
-is planned. An objective moved to a later month becomes a candidate and
-keeps its key results.
+is planned. An objective moved to a month not yet planned becomes a
+candidate and keeps its key results.
 
 ## Shape
 

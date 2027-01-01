@@ -128,11 +128,12 @@ date.
   `Rescored` line with the postmortem's answer to the obstacles
   question, once *Reflect on the result* has it:
   `Scored 0.8 on 2026-11-30: <reason>.`
-- The latest `Scored` or `Rescored` line is the title month's score, and
-  plan-milestone's velocity check reads it, so leave every `Scored` and
-  `Rescored` line unchanged once written. A carried milestone's later
-  grade adds a line below the earlier ones with the new due date:
-  `Rescored 0.9 on 2026-12-31.` Each later month adds another.
+- Each `Scored` or `Rescored` line is the score for the month of its
+  date, and plan-milestone's velocity check reads the latest one, so
+  leave every `Scored` and `Rescored` line unchanged once written. A
+  carried milestone's later grade adds a line below the earlier ones
+  with the new due date: `Rescored 0.9 on 2026-12-31.` Each later month
+  adds another.
 
 Later months are planned from these scores, so record each as
 measured. Show the user how to read the objective's score for its
@@ -176,8 +177,8 @@ stay open and the objective carries into the next month. For a committed
 objective, ask the user whether to keep or drop each of the canonical
 milestone's key results below 1.0. A kept one also holds the objective's
 milestones open and carries the objective into the next month. Mark a
-dropped one by appending `, dropped` to its score, as in `— 0.4,
-dropped`; it no longer holds them open.
+dropped one by appending `, dropped` to its score, as in
+`— 0.4, dropped`; it no longer holds the objective's milestones open.
 
 ## Write the scores
 
