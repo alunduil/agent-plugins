@@ -12,7 +12,7 @@ target=terraform/alunduil/truenas_syslog.alloy.tftpl
 
 git init --quiet --initial-branch=main
 # The eval gives the workspace a fresh HOME with no git identity, and the
-# skill under test commits its round.
+# commits below need one.
 git config user.name eval
 git config user.email eval@example.invalid
 mkdir -p "$(dirname "$target")"
